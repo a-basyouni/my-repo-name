@@ -1,0 +1,15 @@
+{
+  "timestamp": "20261018_154853",
+  "scenes": [
+    "scene-0969",
+    "scene-0926",
+    "scene-0916"
+  ],
+  "n": 5,
+  "mean_attacked": 2.0,
+  "mean_cleanswap": 0.0,
+  "mean_reset": 1.0,
+  "victims_erased_attacked": 5,
+  "victims_erased_cleanswap": 0,
+  "victims_erased_reset": 3
+}

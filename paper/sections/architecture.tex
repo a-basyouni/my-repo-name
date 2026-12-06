@@ -1,0 +1,79 @@
+\section{Architecture-Specificity}
+\label{sec:arch}
+
+A single-model result invites the objection that it is a quirk of JDT3D. We run the identical
+attack against a structurally different victim: a CenterPoint detector~\cite{centerpoint}
+followed by a greedy velocity tracker (tracking-by-detection), which keeps no learned
+per-object state and re-runs the detector every frame. Over 113 two-wheeler victims on the same
+scenes, none are erased on the clean follow frames (Figure~\ref{fig:modelcmp}). The victim is
+lost only during the dirty window, while injected points still linger in the 10-sweep buffer,
+and it reappears as soon as the input is clean.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\dfigw]{fig_model_comparison}
+\caption{The same ray-constrained attack on two trackers. JDT3D (carried-query) erases
+two-wheelers after the attack ends. CenterPoint (tracking-by-detection) erases none in our
+experiments, because it re-detects the victims it tracks as soon as the input is clean.}
+\label{fig:modelcmp}
+\end{figure}
+
+In our experiments the persistent-erasure effect follows from carrying an object hypothesis
+across frames and re-scoring it, rather than re-detecting it. JDT3D is derived from
+MUTR3D~\cite{mutr3d} and shares the MOTR-style mechanism~\cite{motr2022} with other
+tracking-by-attention models~\cite{pftrack,streampetr,dqtrack,adatrack,startrack}, and FADE's
+2D-MOT results~\cite{fade} show the same class of state corruption in that family, so we expect
+LiDAR TBP trackers to be susceptible for the same reason. We do not claim to have verified this:
+we evaluate one LiDAR carried-query tracker, because no second LiDAR TBP tracker has released
+code and weights at the time of writing (SCATR~\cite{scatr}, from the same group, is the natural
+second victim once its repository is populated). We therefore state the claim at three levels:
+what we demonstrate on JDT3D, what the shared mechanism and the CenterPoint control suggest may
+generalize, and what remains untested, namely a second LiDAR TBP tracker and camera--LiDAR
+fusion. The CenterPoint result is evidence of immunity for that tested baseline and setup, not a
+proof for all tracking-by-detection systems.
+
+\subsection{Isolating the carried state as the cause}
+\label{sec:causal}
+
+The CenterPoint comparison contrasts two architectures, but it leaves open whether the residual
+erasure in JDT3D is caused by the attacked carried state or by some other difference between the
+two runs. We test this directly inside one model, holding everything else fixed. At the first
+clean follow frame we take the tracker's internal carried state (the propagated track-query
+tensors: per-query features, reference positions, scores, ages, and track identities) and
+intervene on it in three ways, then let JDT3D run forward on the same clean input. In the \emph{attacked} condition we
+leave the carried state as the spoof left it. In the \emph{clean-swap} condition we overwrite it
+with the state from an unattacked run of the same scene up to the same frame, changing only the
+carried query and nothing in the input. In the \emph{reset} condition we drop the carried state
+entirely, forcing re-detection. We run this intervention on a dedicated sample of twenty-three erased
+two-wheeler victims across the victim-bearing scenes. Because it requires extracting and substituting the
+tracker's full internal state, it is a focused experiment rather than the headline erased
+population of \S\ref{sec:eval}. Across these twenty-three, the attacked condition loses the
+victim for a mean of $2.52$ follow frames (all 23 erased), the clean-swap condition loses it
+for $0.0$ frames (none of the 23 erased), and the reset condition for a mean of $2.87$ frames
+(17 of 23 still erased), as Table~\ref{tab:causal} summarizes. Swapping in the clean carried state, with the sensor input held
+identical to the attacked run, removes the erasure completely in every one of the 23 cases.
+Because the intervention replaces the whole carried-state bundle, it isolates the carried state,
+rather than the current input, as the mediator of the failure. It is an oracle causal control, not
+a deployable defense. Resetting the state is not a clean recovery: it fully restores six of the
+23 but leaves the rest erased for longer on average than the attack itself, because a dropped
+track must be re-acquired from scratch. This is consistent with the mechanism in
+Section~\ref{sec:attack}.
+
+\begin{table}[t]
+\centering
+\caption{Causal control on the carried state (23 erased two-wheeler victims). The follow-frame sensor
+input is identical across all three conditions, so only the carried query differs. Swapping in the
+clean carried state removes the erasure entirely, isolating the carried query as the cause. Resetting
+the state does not recover it, because a dropped track must be re-acquired.}
+\label{tab:causal}
+\begin{tabular}{lcc}
+\toprule
+Condition & Erased & Mean residual (frames) \\
+\midrule
+Attacked (carried state corrupted)   & 23/23          & 2.52 \\
+Clean-swap (carried state replaced)  & \textbf{0/23}  & \textbf{0.0} \\
+Reset (carried state dropped)        & 17/23          & 2.87 \\
+\bottomrule
+\end{tabular}
+\end{table}
+

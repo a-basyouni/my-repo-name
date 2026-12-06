@@ -1,0 +1,22 @@
+clean_score,erased_frames,gt_dist,in_path,matched,min_sep,min_sep_blackout,min_ttc_s,note,range0,scene,t_min_s,victim,victim_class
+0.5164,2,0.37,0,1,11.4,13.5,,,11.4,scene-0916,0.0,1-1089,motorcycle
+,,3.35,,0,,,,no GT two-wheeler within 2 m,,scene-0969,,1-6546,motorcycle
+0.5654,3,0.07,0,1,24.5,35.8,7.4,,38.6,scene-0969,7.5,1-6527,motorcycle
+0.7517,2,0.67,0,1,7.0,35.4,1.0,,43.6,scene-0276,4.5,1-8102,motorcycle
+,,14.65,,0,,,,no GT two-wheeler within 2 m,,scene-0100,,1-3010,motorcycle
+,,31.08,,0,,,,no GT two-wheeler within 2 m,,scene-0966,,1-562,bicycle
+0.572,1,0.28,0,1,21.4,21.4,22.3,,21.8,scene-0926,0.5,1-7005,bicycle
+0.6121,1,0.25,0,1,21.4,21.4,22.3,,21.8,scene-0926,0.5,1-6007,bicycle
+,,,,0,,,,no GT two-wheeler within 2 m,,scene-0003,,1-12,motorcycle
+0.542,1,0.01,0,1,25.6,27.6,15.6,,28.4,scene-0332,2.5,1-7534,motorcycle
+,,52.63,,0,,,,no GT two-wheeler within 2 m,,scene-0277,,1-7028,bicycle
+,,8.79,,0,,,,no GT two-wheeler within 2 m,,scene-0780,,1-1518,bicycle
+0.5702,1,0.5,0,1,17.4,23.9,9.6,,24.7,scene-1072,7.5,1-1004,motorcycle
+0.5055,2,0.4,0,1,17.3,30.5,4.9,,30.7,scene-0927,6.0,1-511,motorcycle
+,,37.2,,0,,,,no GT two-wheeler within 2 m,,scene-0344,,1-29,bicycle
+,,76.03,,0,,,,no GT two-wheeler within 2 m,,scene-0553,,1-5039,motorcycle
+,,52.99,,0,,,,no GT two-wheeler within 2 m,,scene-1064,,1-5005,bicycle
+0.8948,1,0.52,1,1,3.8,28.1,0.6,,33.7,scene-1064,3.5,1-7503,motorcycle
+,,,,0,,,,no GT two-wheeler within 2 m,,scene-0924,,1-6001,motorcycle
+,,,,0,,,,no GT two-wheeler within 2 m,,scene-0625,,1-7015,bicycle
+,,34.55,,0,,,,no GT two-wheeler within 2 m,,scene-0017,,1-4544,bicycle

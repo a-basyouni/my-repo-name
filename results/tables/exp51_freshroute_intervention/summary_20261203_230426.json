@@ -1,0 +1,68 @@
+{
+  "timestamp": "20261203_230426",
+  "tau_f_sweep": [
+    0.4,
+    0.35,
+    0.3,
+    0.25,
+    0.2,
+    0.16,
+    0.12
+  ],
+  "active": 0.4,
+  "fp": [
+    {
+      "tau_f": 0.4,
+      "added_per_frame": 0.0,
+      "added_total": 0,
+      "phantom": 0,
+      "phantom_frac": null
+    },
+    {
+      "tau_f": 0.35,
+      "added_per_frame": 0.366,
+      "added_total": 2144,
+      "phantom": 2060,
+      "phantom_frac": 0.961
+    },
+    {
+      "tau_f": 0.3,
+      "added_per_frame": 1.107,
+      "added_total": 6478,
+      "phantom": 6280,
+      "phantom_frac": 0.969
+    },
+    {
+      "tau_f": 0.25,
+      "added_per_frame": 2.707,
+      "added_total": 15843,
+      "phantom": 15513,
+      "phantom_frac": 0.979
+    },
+    {
+      "tau_f": 0.2,
+      "added_per_frame": 6.292,
+      "added_total": 36819,
+      "phantom": 36266,
+      "phantom_frac": 0.985
+    },
+    {
+      "tau_f": 0.16,
+      "added_per_frame": 12.718,
+      "added_total": 74426,
+      "phantom": 73589,
+      "phantom_frac": 0.989
+    },
+    {
+      "tau_f": 0.12,
+      "added_per_frame": 27.719,
+      "added_total": 162214,
+      "phantom": 160965,
+      "phantom_frac": 0.992
+    }
+  ],
+  "fp_meta": {
+    "n_scenes": 150,
+    "n_key_frames": 5852
+  }
+}

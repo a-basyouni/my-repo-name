@@ -1,0 +1,18 @@
+{
+  "timestamp": "20261125_194201",
+  "version": "v1.0-trainval",
+  "match_m": 2.0,
+  "n_victims": 54,
+  "gt_supported": 34,
+  "gt_support_rate": 0.63,
+  "by_class": {
+    "motorcycle": {
+      "n": 23,
+      "gt_supported": 18
+    },
+    "bicycle": {
+      "n": 31,
+      "gt_supported": 16
+    }
+  }
+}

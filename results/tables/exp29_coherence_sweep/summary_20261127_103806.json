@@ -1,0 +1,49 @@
+{
+  "timestamp": "20261127_103806",
+  "n_victims": 28,
+  "ramp_sweeps": 3,
+  "thresh_m": 0.3,
+  "real_car_floor": 0.087,
+  "coherence_levels": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    1.0
+  ],
+  "curve": {
+    "0.0": {
+      "erasure_rate": 0.571,
+      "persistence_inconsistency": 0.246,
+      "undetectable": false
+    },
+    "0.25": {
+      "erasure_rate": 0.571,
+      "persistence_inconsistency": 0.228,
+      "undetectable": false
+    },
+    "0.5": {
+      "erasure_rate": 0.536,
+      "persistence_inconsistency": 0.178,
+      "undetectable": false
+    },
+    "0.75": {
+      "erasure_rate": 0.464,
+      "persistence_inconsistency": 0.11,
+      "undetectable": false
+    },
+    "0.9": {
+      "erasure_rate": 0.429,
+      "persistence_inconsistency": 0.052,
+      "undetectable": true
+    },
+    "1.0": {
+      "erasure_rate": 0.393,
+      "persistence_inconsistency": 0.0,
+      "undetectable": true
+    }
+  },
+  "sweet_spot_levels": [],
+  "note": "Trade-off curve: erasure vs detector inconsistency across coherence c. \"undetectable\" = persistence inconsistency <= real-car floor 0.087. A sweet spot (undetectable AND potent) would mean temporal detection is evadable; its absence means detection bounds the attacker."
+}

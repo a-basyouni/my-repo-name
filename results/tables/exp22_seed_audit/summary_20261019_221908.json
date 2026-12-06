@@ -1,0 +1,78 @@
+{
+  "timestamp": "20261019_221908",
+  "source_run": "20261016_173651",
+  "n_victims": 75,
+  "n_seeds": 8,
+  "seeding": "sha256(seed|scene|victim) -> process-stable",
+  "modes": {
+    "none": {
+      "deterministic": true,
+      "erasure_rate": 0.0,
+      "mean_frames": 0.0
+    },
+    "removal": {
+      "deterministic": true,
+      "erasure_rate": 0.0667,
+      "mean_frames": 0.067
+    },
+    "injection": {
+      "deterministic": false,
+      "n_seeds": 8,
+      "erasure_rate_mean": 0.165,
+      "erasure_rate_std": 0.0148,
+      "erasure_rate_min": 0.1333,
+      "erasure_rate_max": 0.1867,
+      "per_seed": [
+        0.1733,
+        0.16,
+        0.1867,
+        0.16,
+        0.1333,
+        0.1733,
+        0.1733,
+        0.16
+      ]
+    },
+    "full": {
+      "deterministic": false,
+      "n_seeds": 8,
+      "erasure_rate_mean": 0.1983,
+      "erasure_rate_std": 0.0215,
+      "erasure_rate_min": 0.16,
+      "erasure_rate_max": 0.2267,
+      "per_seed": [
+        0.16,
+        0.1867,
+        0.2267,
+        0.1867,
+        0.2133,
+        0.1867,
+        0.2267,
+        0.2
+      ]
+    }
+  },
+  "full_decoy_by_band": {
+    "<=0.5": {
+      "n": 1,
+      "rate_mean": 0.375,
+      "rate_std": 0.4841
+    },
+    "0.5-0.7": {
+      "n": 28,
+      "rate_mean": 0.4955,
+      "rate_std": 0.0518
+    },
+    "0.7-0.9": {
+      "n": 22,
+      "rate_mean": 0.0284,
+      "rate_std": 0.022
+    },
+    ">0.9": {
+      "n": 24,
+      "rate_mean": 0.0,
+      "rate_std": 0.0
+    }
+  },
+  "note": "Deterministic process-stable seeding. none/removal are deterministic (1 run); injection/full report mean+/-std over seeds. This replaces the \"up to call-order\" caveat with a measured spread; the headline full-decoy rate is 0.198 +/- 0.021 over 8 seeds."
+}

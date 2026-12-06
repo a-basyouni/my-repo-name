@@ -1,0 +1,2617 @@
+{
+  "timestamp": "20261030_180757",
+  "support_radius": 2.0,
+  "support_min_pts": 3,
+  "over_attack_erased": {
+    "none": {
+      "n": 39,
+      "still_erased_frac": 1.0,
+      "victim_dropped_frac": 0.0
+    },
+    "support_stock": {
+      "n": 39,
+      "still_erased_frac": 0.897,
+      "victim_dropped_frac": 0.026
+    },
+    "support_corrected": {
+      "n": 39,
+      "still_erased_frac": 0.897,
+      "victim_dropped_frac": 0.0
+    }
+  },
+  "rows": [
+    {
+      "scene": "scene-0003",
+      "victim": "1-12",
+      "frame": 179,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0003",
+      "victim": "1-12",
+      "frame": 189,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0003",
+      "victim": "1-12",
+      "frame": 198,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0003",
+      "victim": "1-12",
+      "frame": 210,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0003",
+      "victim": "1-12",
+      "frame": 220,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0003",
+      "victim": "1-12",
+      "frame": 230,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0003",
+      "victim": "1-12",
+      "frame": 179,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0003",
+      "victim": "1-12",
+      "frame": 189,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0003",
+      "victim": "1-12",
+      "frame": 198,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0003",
+      "victim": "1-12",
+      "frame": 210,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0003",
+      "victim": "1-12",
+      "frame": 220,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0003",
+      "victim": "1-12",
+      "frame": 230,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0003",
+      "victim": "1-12",
+      "frame": 179,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0003",
+      "victim": "1-12",
+      "frame": 189,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0003",
+      "victim": "1-12",
+      "frame": 198,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0003",
+      "victim": "1-12",
+      "frame": 210,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0003",
+      "victim": "1-12",
+      "frame": 220,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0003",
+      "victim": "1-12",
+      "frame": 230,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0017",
+      "victim": "1-4544",
+      "frame": 175,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0017",
+      "victim": "1-4544",
+      "frame": 185,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0017",
+      "victim": "1-4544",
+      "frame": 195,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0017",
+      "victim": "1-4544",
+      "frame": 205,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0017",
+      "victim": "1-4544",
+      "frame": 215,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0017",
+      "victim": "1-4544",
+      "frame": 225,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0017",
+      "victim": "1-4544",
+      "frame": 175,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0017",
+      "victim": "1-4544",
+      "frame": 185,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0017",
+      "victim": "1-4544",
+      "frame": 195,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0017",
+      "victim": "1-4544",
+      "frame": 205,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0017",
+      "victim": "1-4544",
+      "frame": 215,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0017",
+      "victim": "1-4544",
+      "frame": 225,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0017",
+      "victim": "1-4544",
+      "frame": 175,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0017",
+      "victim": "1-4544",
+      "frame": 185,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0017",
+      "victim": "1-4544",
+      "frame": 195,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0017",
+      "victim": "1-4544",
+      "frame": 205,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0017",
+      "victim": "1-4544",
+      "frame": 215,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0017",
+      "victim": "1-4544",
+      "frame": 225,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 182,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 192,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 201,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 211,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 222,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 232,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 182,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 192,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 201,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 211,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 222,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 232,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 182,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 192,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 201,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 211,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 222,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 232,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0276",
+      "victim": "1-8102",
+      "frame": 178,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0276",
+      "victim": "1-8102",
+      "frame": 188,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0276",
+      "victim": "1-8102",
+      "frame": 198,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0276",
+      "victim": "1-8102",
+      "frame": 208,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0276",
+      "victim": "1-8102",
+      "frame": 218,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0276",
+      "victim": "1-8102",
+      "frame": 228,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0276",
+      "victim": "1-8102",
+      "frame": 178,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0276",
+      "victim": "1-8102",
+      "frame": 188,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0276",
+      "victim": "1-8102",
+      "frame": 198,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0276",
+      "victim": "1-8102",
+      "frame": 208,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0276",
+      "victim": "1-8102",
+      "frame": 218,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0276",
+      "victim": "1-8102",
+      "frame": 228,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0276",
+      "victim": "1-8102",
+      "frame": 178,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0276",
+      "victim": "1-8102",
+      "frame": 188,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0276",
+      "victim": "1-8102",
+      "frame": 198,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0276",
+      "victim": "1-8102",
+      "frame": 208,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0276",
+      "victim": "1-8102",
+      "frame": 218,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0276",
+      "victim": "1-8102",
+      "frame": 228,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0277",
+      "victim": "1-7028",
+      "frame": 187,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0277",
+      "victim": "1-7028",
+      "frame": 197,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0277",
+      "victim": "1-7028",
+      "frame": 207,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0277",
+      "victim": "1-7028",
+      "frame": 217,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0277",
+      "victim": "1-7028",
+      "frame": 227,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0277",
+      "victim": "1-7028",
+      "frame": 237,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0277",
+      "victim": "1-7028",
+      "frame": 187,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0277",
+      "victim": "1-7028",
+      "frame": 197,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0277",
+      "victim": "1-7028",
+      "frame": 207,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0277",
+      "victim": "1-7028",
+      "frame": 217,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0277",
+      "victim": "1-7028",
+      "frame": 227,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0277",
+      "victim": "1-7028",
+      "frame": 237,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0277",
+      "victim": "1-7028",
+      "frame": 187,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0277",
+      "victim": "1-7028",
+      "frame": 197,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0277",
+      "victim": "1-7028",
+      "frame": 207,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0277",
+      "victim": "1-7028",
+      "frame": 217,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0277",
+      "victim": "1-7028",
+      "frame": 227,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0277",
+      "victim": "1-7028",
+      "frame": 237,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0332",
+      "victim": "1-7534",
+      "frame": 180,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0332",
+      "victim": "1-7534",
+      "frame": 190,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0332",
+      "victim": "1-7534",
+      "frame": 200,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0332",
+      "victim": "1-7534",
+      "frame": 210,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0332",
+      "victim": "1-7534",
+      "frame": 220,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0332",
+      "victim": "1-7534",
+      "frame": 230,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0332",
+      "victim": "1-7534",
+      "frame": 180,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0332",
+      "victim": "1-7534",
+      "frame": 190,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0332",
+      "victim": "1-7534",
+      "frame": 200,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0332",
+      "victim": "1-7534",
+      "frame": 210,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0332",
+      "victim": "1-7534",
+      "frame": 220,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0332",
+      "victim": "1-7534",
+      "frame": 230,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0332",
+      "victim": "1-7534",
+      "frame": 180,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0332",
+      "victim": "1-7534",
+      "frame": 190,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0332",
+      "victim": "1-7534",
+      "frame": 200,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0332",
+      "victim": "1-7534",
+      "frame": 210,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0332",
+      "victim": "1-7534",
+      "frame": 220,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0332",
+      "victim": "1-7534",
+      "frame": 230,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0344",
+      "victim": "1-29",
+      "frame": 190,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0344",
+      "victim": "1-29",
+      "frame": 200,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0344",
+      "victim": "1-29",
+      "frame": 210,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0344",
+      "victim": "1-29",
+      "frame": 220,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0344",
+      "victim": "1-29",
+      "frame": 230,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0344",
+      "victim": "1-29",
+      "frame": 240,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0344",
+      "victim": "1-29",
+      "frame": 190,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0344",
+      "victim": "1-29",
+      "frame": 200,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0344",
+      "victim": "1-29",
+      "frame": 210,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0344",
+      "victim": "1-29",
+      "frame": 220,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0344",
+      "victim": "1-29",
+      "frame": 230,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0344",
+      "victim": "1-29",
+      "frame": 240,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0344",
+      "victim": "1-29",
+      "frame": 190,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0344",
+      "victim": "1-29",
+      "frame": 200,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0344",
+      "victim": "1-29",
+      "frame": 210,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0344",
+      "victim": "1-29",
+      "frame": 220,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0344",
+      "victim": "1-29",
+      "frame": 230,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0344",
+      "victim": "1-29",
+      "frame": 240,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 177,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 187,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 197,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 207,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 217,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 227,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 177,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 187,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 197,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 207,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 217,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 227,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 177,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 187,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 197,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 207,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 217,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 227,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0625",
+      "victim": "1-7015",
+      "frame": 181,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0625",
+      "victim": "1-7015",
+      "frame": 191,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0625",
+      "victim": "1-7015",
+      "frame": 201,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0625",
+      "victim": "1-7015",
+      "frame": 211,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0625",
+      "victim": "1-7015",
+      "frame": 221,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0625",
+      "victim": "1-7015",
+      "frame": 231,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0625",
+      "victim": "1-7015",
+      "frame": 181,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0625",
+      "victim": "1-7015",
+      "frame": 191,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0625",
+      "victim": "1-7015",
+      "frame": 201,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0625",
+      "victim": "1-7015",
+      "frame": 211,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0625",
+      "victim": "1-7015",
+      "frame": 221,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0625",
+      "victim": "1-7015",
+      "frame": 231,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0625",
+      "victim": "1-7015",
+      "frame": 181,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0625",
+      "victim": "1-7015",
+      "frame": 191,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0625",
+      "victim": "1-7015",
+      "frame": 201,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0625",
+      "victim": "1-7015",
+      "frame": 211,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0625",
+      "victim": "1-7015",
+      "frame": 221,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0625",
+      "victim": "1-7015",
+      "frame": 231,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0780",
+      "victim": "1-1518",
+      "frame": 178,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0780",
+      "victim": "1-1518",
+      "frame": 188,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0780",
+      "victim": "1-1518",
+      "frame": 198,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0780",
+      "victim": "1-1518",
+      "frame": 208,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0780",
+      "victim": "1-1518",
+      "frame": 218,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0780",
+      "victim": "1-1518",
+      "frame": 227,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0780",
+      "victim": "1-1518",
+      "frame": 178,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0780",
+      "victim": "1-1518",
+      "frame": 188,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0780",
+      "victim": "1-1518",
+      "frame": 198,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0780",
+      "victim": "1-1518",
+      "frame": 208,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0780",
+      "victim": "1-1518",
+      "frame": 218,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0780",
+      "victim": "1-1518",
+      "frame": 227,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0780",
+      "victim": "1-1518",
+      "frame": 178,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0780",
+      "victim": "1-1518",
+      "frame": 188,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0780",
+      "victim": "1-1518",
+      "frame": 198,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0780",
+      "victim": "1-1518",
+      "frame": 208,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0780",
+      "victim": "1-1518",
+      "frame": 218,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0780",
+      "victim": "1-1518",
+      "frame": 227,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 178,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 188,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 198,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 208,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 218,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 228,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 178,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 188,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 198,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 208,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 218,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 228,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 178,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 188,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 198,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 208,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 218,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 228,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0924",
+      "victim": "1-6001",
+      "frame": 180,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0924",
+      "victim": "1-6001",
+      "frame": 190,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0924",
+      "victim": "1-6001",
+      "frame": 200,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0924",
+      "victim": "1-6001",
+      "frame": 210,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0924",
+      "victim": "1-6001",
+      "frame": 220,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0924",
+      "victim": "1-6001",
+      "frame": 230,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0924",
+      "victim": "1-6001",
+      "frame": 180,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0924",
+      "victim": "1-6001",
+      "frame": 190,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0924",
+      "victim": "1-6001",
+      "frame": 200,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0924",
+      "victim": "1-6001",
+      "frame": 210,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0924",
+      "victim": "1-6001",
+      "frame": 220,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0924",
+      "victim": "1-6001",
+      "frame": 230,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0924",
+      "victim": "1-6001",
+      "frame": 180,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0924",
+      "victim": "1-6001",
+      "frame": 190,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0924",
+      "victim": "1-6001",
+      "frame": 200,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0924",
+      "victim": "1-6001",
+      "frame": 210,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0924",
+      "victim": "1-6001",
+      "frame": 220,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0924",
+      "victim": "1-6001",
+      "frame": 230,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0926",
+      "victim": "1-7005",
+      "frame": 180,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0926",
+      "victim": "1-7005",
+      "frame": 189,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0926",
+      "victim": "1-7005",
+      "frame": 199,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0926",
+      "victim": "1-7005",
+      "frame": 209,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0926",
+      "victim": "1-7005",
+      "frame": 219,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0926",
+      "victim": "1-7005",
+      "frame": 229,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0926",
+      "victim": "1-7005",
+      "frame": 180,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0926",
+      "victim": "1-7005",
+      "frame": 189,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0926",
+      "victim": "1-7005",
+      "frame": 199,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0926",
+      "victim": "1-7005",
+      "frame": 209,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0926",
+      "victim": "1-7005",
+      "frame": 219,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0926",
+      "victim": "1-7005",
+      "frame": 229,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0926",
+      "victim": "1-7005",
+      "frame": 180,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0926",
+      "victim": "1-7005",
+      "frame": 189,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0926",
+      "victim": "1-7005",
+      "frame": 199,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0926",
+      "victim": "1-7005",
+      "frame": 209,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0926",
+      "victim": "1-7005",
+      "frame": 219,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0926",
+      "victim": "1-7005",
+      "frame": 229,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0927",
+      "victim": "1-511",
+      "frame": 180,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0927",
+      "victim": "1-511",
+      "frame": 190,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0927",
+      "victim": "1-511",
+      "frame": 200,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0927",
+      "victim": "1-511",
+      "frame": 210,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0927",
+      "victim": "1-511",
+      "frame": 220,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0927",
+      "victim": "1-511",
+      "frame": 230,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0927",
+      "victim": "1-511",
+      "frame": 180,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0927",
+      "victim": "1-511",
+      "frame": 190,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0927",
+      "victim": "1-511",
+      "frame": 200,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0927",
+      "victim": "1-511",
+      "frame": 210,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0927",
+      "victim": "1-511",
+      "frame": 220,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0927",
+      "victim": "1-511",
+      "frame": 230,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0927",
+      "victim": "1-511",
+      "frame": 180,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0927",
+      "victim": "1-511",
+      "frame": 190,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0927",
+      "victim": "1-511",
+      "frame": 200,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0927",
+      "victim": "1-511",
+      "frame": 210,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0927",
+      "victim": "1-511",
+      "frame": 220,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0927",
+      "victim": "1-511",
+      "frame": 230,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0966",
+      "victim": "1-562",
+      "frame": 178,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0966",
+      "victim": "1-562",
+      "frame": 188,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0966",
+      "victim": "1-562",
+      "frame": 198,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0966",
+      "victim": "1-562",
+      "frame": 207,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0966",
+      "victim": "1-562",
+      "frame": 217,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0966",
+      "victim": "1-562",
+      "frame": 227,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0966",
+      "victim": "1-562",
+      "frame": 178,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0966",
+      "victim": "1-562",
+      "frame": 188,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0966",
+      "victim": "1-562",
+      "frame": 198,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0966",
+      "victim": "1-562",
+      "frame": 207,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0966",
+      "victim": "1-562",
+      "frame": 217,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0966",
+      "victim": "1-562",
+      "frame": 227,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0966",
+      "victim": "1-562",
+      "frame": 178,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0966",
+      "victim": "1-562",
+      "frame": 188,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0966",
+      "victim": "1-562",
+      "frame": 198,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0966",
+      "victim": "1-562",
+      "frame": 207,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0966",
+      "victim": "1-562",
+      "frame": 217,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0966",
+      "victim": "1-562",
+      "frame": 227,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0969",
+      "victim": "1-6546",
+      "frame": 178,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0969",
+      "victim": "1-6546",
+      "frame": 189,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0969",
+      "victim": "1-6546",
+      "frame": 199,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0969",
+      "victim": "1-6546",
+      "frame": 209,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0969",
+      "victim": "1-6546",
+      "frame": 219,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0969",
+      "victim": "1-6546",
+      "frame": 228,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0969",
+      "victim": "1-6546",
+      "frame": 178,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0969",
+      "victim": "1-6546",
+      "frame": 189,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0969",
+      "victim": "1-6546",
+      "frame": 199,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0969",
+      "victim": "1-6546",
+      "frame": 209,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0969",
+      "victim": "1-6546",
+      "frame": 219,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0969",
+      "victim": "1-6546",
+      "frame": 228,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0969",
+      "victim": "1-6546",
+      "frame": 178,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0969",
+      "victim": "1-6546",
+      "frame": 189,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0969",
+      "victim": "1-6546",
+      "frame": 199,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0969",
+      "victim": "1-6546",
+      "frame": 209,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0969",
+      "victim": "1-6546",
+      "frame": 219,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0969",
+      "victim": "1-6546",
+      "frame": 228,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-1064",
+      "victim": "1-5005",
+      "frame": 180,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-1064",
+      "victim": "1-5005",
+      "frame": 190,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-1064",
+      "victim": "1-5005",
+      "frame": 200,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-1064",
+      "victim": "1-5005",
+      "frame": 210,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-1064",
+      "victim": "1-5005",
+      "frame": 220,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-1064",
+      "victim": "1-5005",
+      "frame": 230,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-1064",
+      "victim": "1-5005",
+      "frame": 180,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-1064",
+      "victim": "1-5005",
+      "frame": 190,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-1064",
+      "victim": "1-5005",
+      "frame": 200,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-1064",
+      "victim": "1-5005",
+      "frame": 210,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-1064",
+      "victim": "1-5005",
+      "frame": 220,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-1064",
+      "victim": "1-5005",
+      "frame": 230,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-1064",
+      "victim": "1-5005",
+      "frame": 180,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-1064",
+      "victim": "1-5005",
+      "frame": 190,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-1064",
+      "victim": "1-5005",
+      "frame": 200,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-1064",
+      "victim": "1-5005",
+      "frame": 210,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-1064",
+      "victim": "1-5005",
+      "frame": 220,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-1064",
+      "victim": "1-5005",
+      "frame": 230,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-1072",
+      "victim": "1-1004",
+      "frame": 181,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-1072",
+      "victim": "1-1004",
+      "frame": 190,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-1072",
+      "victim": "1-1004",
+      "frame": 200,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-1072",
+      "victim": "1-1004",
+      "frame": 210,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-1072",
+      "victim": "1-1004",
+      "frame": 219,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-1072",
+      "victim": "1-1004",
+      "frame": 230,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-1072",
+      "victim": "1-1004",
+      "frame": 181,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-1072",
+      "victim": "1-1004",
+      "frame": 190,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 1
+    },
+    {
+      "scene": "scene-1072",
+      "victim": "1-1004",
+      "frame": 200,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 1
+    },
+    {
+      "scene": "scene-1072",
+      "victim": "1-1004",
+      "frame": 210,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 1
+    },
+    {
+      "scene": "scene-1072",
+      "victim": "1-1004",
+      "frame": 219,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 1
+    },
+    {
+      "scene": "scene-1072",
+      "victim": "1-1004",
+      "frame": 230,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 1
+    },
+    {
+      "scene": "scene-1072",
+      "victim": "1-1004",
+      "frame": 181,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-1072",
+      "victim": "1-1004",
+      "frame": 190,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-1072",
+      "victim": "1-1004",
+      "frame": 200,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-1072",
+      "victim": "1-1004",
+      "frame": 210,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-1072",
+      "victim": "1-1004",
+      "frame": 219,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-1072",
+      "victim": "1-1004",
+      "frame": 230,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    }
+  ],
+  "note": "still_erased_frac over frames erased with no defense; victim_dropped_frac = did support-pruning drop the victim query. If support_corrected still ~1.0 erased, the paper's \"support-pruning ineffective\" result is robust to the stale-fields bug."
+}

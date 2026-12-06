@@ -1,0 +1,26 @@
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# LaTeX build artifacts (keep main.pdf)
+paper/main.aux
+paper/main.log
+paper/main.out
+paper/main.toc
+paper/main.fls
+paper/main.fdb_latexmk
+paper/main.synctex.gz
+paper/main.bbl
+paper/main.blg
+
+# OS / editor
+.DS_Store
+*.swp
+
+# Large / licensed data and weights are external, never commit them
+data/
+*.pth
+*.pkl
+*.ckpt

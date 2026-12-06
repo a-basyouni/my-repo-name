@@ -1,0 +1,65 @@
+{
+  "timestamp": "20261017_203620",
+  "scenes": [
+    "scene-0969",
+    "scene-0926",
+    "scene-0916",
+    "scene-0276",
+    "scene-0100",
+    "scene-0966",
+    "scene-0003",
+    "scene-0332",
+    "scene-0277",
+    "scene-0780",
+    "scene-1072",
+    "scene-0927",
+    "scene-0344",
+    "scene-0553",
+    "scene-1064",
+    "scene-0924",
+    "scene-0625",
+    "scene-0017",
+    "scene-0104",
+    "scene-0271"
+  ],
+  "n_follow": 6,
+  "configs": [
+    "stock",
+    "max_age=1",
+    "max_age=2",
+    "max_age=3",
+    "point_support_r2"
+  ],
+  "by_config": {
+    "stock": {
+      "victims": 43,
+      "mean_erased_frames": 0.744,
+      "max_erased_frames": 6,
+      "victims_still_erased": 16
+    },
+    "max_age=1": {
+      "victims": 43,
+      "mean_erased_frames": 0.953,
+      "max_erased_frames": 6,
+      "victims_still_erased": 13
+    },
+    "max_age=2": {
+      "victims": 43,
+      "mean_erased_frames": 0.465,
+      "max_erased_frames": 6,
+      "victims_still_erased": 13
+    },
+    "max_age=3": {
+      "victims": 43,
+      "mean_erased_frames": 0.558,
+      "max_erased_frames": 6,
+      "victims_still_erased": 12
+    },
+    "point_support_r2": {
+      "victims": 43,
+      "mean_erased_frames": 0.581,
+      "max_erased_frames": 6,
+      "victims_still_erased": 13
+    }
+  }
+}

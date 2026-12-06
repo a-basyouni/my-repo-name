@@ -1,0 +1,53 @@
+{
+  "timestamp": "20261201_092056",
+  "scenes": [
+    "scene-0003",
+    "scene-0017",
+    "scene-0100",
+    "scene-0276",
+    "scene-0277",
+    "scene-0332",
+    "scene-0344",
+    "scene-0553",
+    "scene-0625",
+    "scene-0629",
+    "scene-0633",
+    "scene-0636",
+    "scene-0770",
+    "scene-0777",
+    "scene-0780",
+    "scene-0916",
+    "scene-0921",
+    "scene-0924",
+    "scene-0926",
+    "scene-0927",
+    "scene-0966",
+    "scene-0968",
+    "scene-0969",
+    "scene-1064",
+    "scene-1072"
+  ],
+  "defence": {
+    "max_age": 3
+  },
+  "n_follow": 6,
+  "n_victims": 28,
+  "n_erased_under_stock": 28,
+  "over_stock_erased": {
+    "erased_stock": {
+      "total_frames": 76,
+      "mean_frames": 2.714,
+      "victims_still_erased": 28
+    },
+    "erased_nonadaptive_def": {
+      "total_frames": 56,
+      "mean_frames": 2.0,
+      "victims_still_erased": 19
+    },
+    "erased_adaptive_def": {
+      "total_frames": 70,
+      "mean_frames": 2.5,
+      "victims_still_erased": 24
+    }
+  }
+}

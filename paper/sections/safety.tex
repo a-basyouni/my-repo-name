@@ -1,0 +1,103 @@
+\section{Safety Consequence: A Duration-Sensitivity Analysis}
+\label{sec:safety}
+
+A perception error matters for security only if it can change a driving outcome, so we ask a
+sensitivity question: how does a planner's safety margin depend on the duration of a perception
+blackout, and where do the erasures we measure fall on that curve? A full sensor-to-actuation
+simulation is impractical for this victim, because CARLA~\cite{carla} does not run on our hardware
+and would introduce a LiDAR domain gap for a model trained on real sweeps, so we decouple perception
+from planning and inject the measured fault, a road user erased for a given number of frames, into a
+reactive planner acting on the perceived track stream, in the spirit of closed-loop planning
+benchmarks~\cite{nuplan}. We report the safe outcomes alongside the unsafe ones, and we separate what
+we measure from what we parameterize. On the logged ego paths, replaying the actual erasures of
+confirmed real two-wheelers leaves the planner safe, because those erasures are short (0.5 to 1.5\,s)
+and, as Figure~\ref{fig:safetydist} shows, never place the object in the ego's immediate path during
+its blackout. What we parameterize is the consequence when an erasure of a given length does fall on
+an in-path crosser, which we study on a real crossing geometry.
+
+The one scene in our sample with that geometry is scene-1064, where a real motorcyclist crosses the
+stopped ego's path and approaches to 3.8\,m. Because the tracker follows road users all around the
+ego and not only ahead, most matched objects stay off the path and this crossing is the exception. We
+use its measured geometry to parameterize the consequence by blackout duration. A predictive yield
+and autonomous-braking planner drives the ego along its recorded path, forecasting the crossing and
+holding if a conflict is predicted (forecast horizon 3\,s, conflict corridor 3\,m, maximum
+deceleration 4\,m/s$^2$, cruise 8\,m/s, pull-out acceleration 1.5\,m/s$^2$). With clean perception the
+planner sees the crossing two-wheeler and holds, with a closest pass of 3.37\,m and no collision.
+Under a blackout of $\sim$3\,s, the length of the longest erasures over all tracks rather than this
+object's own, the two-wheeler is removed from the planner's input, the ego pulls out blind, and the
+gap collapses to 1.34\,m, a collision under a 2\,m collision radius. A stateless perceiver matches the
+clean run, so the cause is the carried-state residual and not the attack during its active window.
+
+This is a consequence demonstration parameterized by blackout duration, not a realized erasure of this
+object. The $\sim$3\,s blackout is the measured tail across erased tracks (\S\ref{sec:eval}), and in
+our deterministic audit the longest erasures fall on low-confidence tracks. Scene-1064's own confirmed
+two-wheeler is erased for a single key frame (0.5\,s), and no confirmed real two-wheeler in our sample
+is erased for more than three (1.5\,s). The collision therefore requires a blackout longer than any we
+observed on a confirmed road user, placed on a crossing we did observe. The duration sweep below is
+what connects the two.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\dfigw]{fig_safety}
+\caption{Closed-loop consequence on the real scene-1064 pull-out, parameterized by blackout duration.
+With clean perception the planner yields and passes at 3.0 to 3.4\,m. Under an injected $\sim$3\,s
+blackout, longer than this object's own 0.5\,s erasure, the crossing two-wheeler is hidden (shaded),
+the ego pulls out blind, and the gap collapses into a collision. A stateless perceiver matches the
+clean run. The crossing geometry is measured and the blackout duration is swept.}
+\label{fig:safety}
+\end{figure}
+
+A sensitivity sweep (Figure~\ref{fig:safetysweep}) shows the result is not a knife-edge, across two
+crossing geometries. In the real scene-1064 pull-out (A), clean perception yields safely at every
+pull-out speed we tried, and under attack a collision appears once the blackout exceeds about 2 to 3\,s,
+sooner for more aggressive pull-outs. We add a second geometry (B): an ego already travelling at an
+urban speed with an autonomous-braking planner, and a cyclist crossing ahead. The real scene-1064
+geometry does not fit a moving ego, so this in-path variant is constructed rather than data-anchored,
+and we read it only as a duration-sensitivity map. Clean perception brakes in time at every speed,
+while a blackout placed at the braking-reaction window turns a would-be-avoided crossing into a
+collision once it reaches 1.5\,s at 50\,km/h, 2.0\,s at 40\,km/h, and 3.0\,s at 30\,km/h, with 20\,km/h
+staying safe. The
+$\sim$3\,s tail over erased tracks (\S\ref{sec:eval}) sits in the collision regime. The 1.5\,s maximum for
+confirmed real two-wheelers reaches it only in the constructed geometry at 50\,km/h. These are focused consequence demonstrations, one real-anchored (A) and one constructed (B),
+parameterized by blackout duration, not estimates of an overall collision-rate increase. A lateral
+controller is left to future work (\S\ref{sec:disc}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\dfigw]{fig_safety_sweep}
+\caption{Closed-loop sensitivity across two crossing geometries. (A) The real scene-1064 pull-out:
+minimum ego--two-wheeler gap against perception-blackout duration, for several pull-out accelerations.
+(B) A constructed moving-car crossing: minimum gap for several ego speeds. Clean perception never
+collides in either geometry. The gap crosses the 2\,m collision threshold once the blackout is long enough. The $\sim$3\,s
+tail over erased tracks sits in the collision regime, and the 1.5\,s maximum for confirmed real
+two-wheelers reaches it only in (B) at 50\,km/h.}
+\label{fig:safetysweep}
+\end{figure}
+
+\paragraph{How often is an erased VRU in a dangerous geometry?} Figure~\ref{fig:safetydist} is the
+exposure measurement behind the scope stated above, across the 9 ground-truth--matched erased
+two-wheelers rather than only scene-1064. Most stay well clear of the ego: the
+median minimum ego--VRU separation over the 8\,s horizon is 21.4\,m, because the tracker follows
+road users all around the ego, not only in its path. A tail is close, though: the minimum
+separation reaches 7.0\,m, and the longitudinal time-to-collision proxy tail reaches
+1.0\,s (median 9.6\,s over the seven closing cases). Crucially, these close approaches happen while
+the object is visible: during the measured erasure windows no matched real object comes within
+10\,m of the ego. Erasing a confirmed real two-wheeler
+therefore does not, on these logged ego paths, place it inside the ego's immediate path during the
+blackout. The collision in Figure~\ref{fig:safety} arises in the counterfactual pull-out, where the
+ego actively moves into the space the erased object is crossing. Sustained in-path-and-close erasure
+of a real object is not observed in our sample, which is why we treat the closed-loop result as a
+duration-parameterized consequence demonstration rather than a collision-rate estimate. Even without
+a realized collision on a logged path, a persistent failure to report a real road user on fully clean
+input is a meaningful perception-integrity vulnerability, and the sweep bounds the driving consequence
+it would carry in an in-path crossing.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\dfigw]{fig_safety_dist}
+\caption{Safety geometry across the 9 ground-truth--matched erased two-wheelers. Bars: minimum
+ego--VRU separation over the 8\,s horizon, sorted. Dots: minimum separation during the perception
+blackout. The closest overall approach (7.0\,m) happens while the object is visible, and no
+matched real object comes within 10\,m of the ego during its blackout.}
+\label{fig:safetydist}
+\end{figure}

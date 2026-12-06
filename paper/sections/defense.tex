@@ -1,0 +1,364 @@
+\section{Defense}
+\label{sec:defence}
+
+\subsection{Internal fixes are partial}
+The mechanism suggests gating the tracker's carried state. We evaluate three internal fixes (no
+second model) under a matched replay in which victims and the attack placement are fixed once and
+the identical attack is replayed under each setting.
+
+\emph{Coast-time capping}, lowering \texttt{max\_age} to 3 so an inactive query is dropped sooner,
+partially mitigates residual erasure against a non-adaptive attacker.
+It reduces the number of erased
+victims by 32.1\% and the mean number of erased frames by 26.3\%, at a small clean-data cost. On full
+validation the defended model scores 0.613 \amota{} against the stock 0.623, a 0.010 drop. Most of the
+protection disappears once the attacker adapts. Over the 28 victims erased without a defense, the attack
+erases 76 clean follow frames on the stock tracker. With the cap, an attacker who keeps the placement chosen
+against the stock tracker erases 19 victims for 56 frames. An attacker who repeats the 39-placement search
+against the capped tracker erases 24 victims for 70 frames, which recovers 14 of the 20 frames the cap had
+saved. On the 9 victims that match a real two-wheeler, the counts are 14 frames on the stock tracker, 5
+frames (5 victims) for the fixed attacker, and 12 frames (7 victims) for the adaptive one. The adaptive attack does not exceed the
+undefended one overall: it erases 4 victims for longer, 16 for as long, and 8 for less. The search needs the capped
+tracker's output and is scored on its own decoy realization, which favors the attacker. The pool holds only
+victims erased without a defense, so any victim erased only under the cap is not counted. \emph{Support-pruning}, dropping a coasting query
+with no fresh points nearby, partially mitigates the residual (erased victims fall 14.3\% and mean
+frames 15.8\%, about half the reduction coast-capping gives), but does not eliminate it, because the corrupted query
+sits on the real victim and reuses its returns to pass the support test. \emph{Consistency-restore} (restoring a
+suppressed track query that still has fresh point support near its box) is subtler. As shipped it
+produces no reduction, but only because it reads the suppressed query's \emph{stale} decoded box and
+label, fields the tracker refreshes only for above-threshold queries. Reading the current-frame
+decode instead, the gate \emph{does} recover the victim (57.7\% of erased frames, 25 victims),
+since the suppressed query still decodes at the victim with the correct class. It is still not usable.
+On clean validation it adds 1.57 phantom two-wheelers per frame, more than JDT3D's own
+clean two-wheeler false positives (1.2, Table~\ref{tab:system}), and 98\% of its two-wheeler
+restorations match no real object (about four extra tracks per frame across all classes, only a fifth of
+them real). Trusting point support over the
+learned score cannot separate a suppressed real victim from a spurious low-score query. Both have
+points and a crashed score, so it recovers them together, at a precision collapse.
+
+\paragraph{Threshold tuning re-prices the attack rather than defeating it.} Moving the reporting
+threshold $\tau$ in either direction fails to remove the residual. Raising it makes the residual
+worse: holding the sampled victims fixed, the erasure rate rises from its $\tau=0.4$ level to 42\%
+at $\tau=0.45$ and 49\% at $\tau=0.50$, because a higher bar is easier for the decoy to push a victim
+below. Lowering it does recover victims, because the attack leaves the carried query just below threshold
+(median $0.39$). Over the 71 erased frames of 25 victims, some query within 2\,m of the victim clears the
+threshold on 49\% of frames at $\tau=0.38$ and on 93\% at $\tau=0.16$. The victim's own carried query
+clears it on 45\% and 79\%, and on 15 of the 71 frames that query has already been dropped. But, like the
+consistency gate, a lower threshold cannot single out the suppressed victim from the weak queries around
+it. On the same frames the mean number of queries above threshold climbs from 18.7 at $\tau=0.4$ to 53.0
+at $\tau=0.16$, roughly 34 more per frame. We did not match these extra queries to ground truth, so we
+do not count them as false positives. Tuning $\tau$ or \texttt{max\_age} re-prices the
+problem rather than removing it.
+
+\subsection{Why internal fixes fail, and what helps in our setting}
+Both internal signals an internal gate could draw on fail, for different reasons. The fresh-query
+proposal mechanism does not supply a usable nearby candidate: its score at the victim stays far below
+threshold (shown next). The carried query \emph{can} be recovered, since it still decodes at the
+victim, but only by trusting raw point support over the crashed learned score, and that signal is
+not selective: it restores suppressed real victims and spurious low-score queries alike, at the
+precision collapse quantified above. Neither route carries an independent, calibrated judgement of
+whether an object is present. That is what the fixes we tried lack and what an independent
+re-detection supplies.
+
+\paragraph{The proposal branch supplies no usable recovery candidate.} We confirm this by probing
+JDT3D's internals on the erased frames rather than inferring it. The tracker proposes fresh
+detections independently of the carried track query, through a dense bird's-eye-view heatmap and
+newborn detection queries scored by the same decoder. For the 25 erased victims (motorcycles and
+cyclists, one per scene, a subset of the 28 erased tracks of \S\ref{sec:eval}, 71 erased follow
+frames in total) we read both signals at the victim's location on the clean follow frames, taken
+from the decoder's per-query outputs \emph{before} the reporting threshold is applied so that
+below-threshold queries are measured correctly. The fresh heatmap, strong while the victim is
+tracked before the attack, is weak at the victim on the erased frames, and identical with and
+without the attack, since the follow-frame input is clean. A newborn proposal query \emph{is}
+present at the victim, but it scores far below the reporting threshold (median victim-class
+confidence $\approx 0.16$ against $\tau=0.4$) and never clears it on any erased frame (0 of 25
+victims). The object is reported only through its carried query, which the attack suppresses below
+threshold. So the fresh branch does place a detection at the victim, it is simply too weak to report
+it, which is why the fresh-query gating rules we tested cannot recover it: there is a candidate, but
+never a reportable one. We stop short of claiming no internal signal exists anywhere in the tracker. We claim
+only that the existing proposal mechanism supplies no reportable candidate our tested gates could use, so in our
+experiments recovery needed an independent re-detection.
+
+\paragraph{Forcing the fresh route confirms the mechanism causally.} The reading above is
+correlational: the fresh query is simply weak at the victim. We turn it into an intervention by
+letting the fresh route report on its own at a lowered threshold $\tau_f < \tau$ and pricing the
+recovery against the false positives the same $\tau_f$ produces on clean validation. Across the 71
+erased frames the best newborn victim-class score reaches $0.396$ and never attains the reporting
+threshold $0.40$, so at $\tau_f = \tau$ the fresh route recovers nothing (0 of 71 frames, 0 of 25
+victims). Recovery climbs only as $\tau_f$ drops, and the newborn false positives climb with it
+(Table~\ref{tab:freshroute}). Recovering a third of the erased frames needs $\tau_f = 0.16$, which
+adds 12.7 newborn two-wheelers per frame on clean validation with 98.9\% of them matching no real
+object, and two thirds needs $\tau_f = 0.12$ at 27.7 per frame and 99.2\% unmatched, against JDT3D's
+own clean rate of 1.2 per frame. This is the same failure as the carried-route consistency gate
+(1.57 per frame, 98\% unmatched) and a steeper one. Neither of the tracker's two reporting routes
+supports an internal fix. The carried route can be restored only by trusting point support that also
+restores spurious queries, and the fresh route can be made to report the victim only at a threshold
+that buries it in false detections.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+$\tau_f$ & frames & victims & added 2w/frame & unmatched \\
+\midrule
+$0.40$ & $0/71$  & $0/25$  & $0.0$  & n/a \\
+$0.30$ & $4/71$  & $3/25$  & $1.1$  & $96.9\%$ \\
+$0.25$ & $8/71$  & $6/25$  & $2.7$  & $97.9\%$ \\
+$0.20$ & $15/71$ & $9/25$  & $6.3$  & $98.5\%$ \\
+$0.16$ & $25/71$ & $13/25$ & $12.7$ & $98.9\%$ \\
+$0.12$ & $48/71$ & $18/25$ & $27.7$ & $99.2\%$ \\
+\bottomrule
+\end{tabular}
+\caption{Fresh-route intervention. Letting the newborn proposal route report at a lowered threshold
+$\tau_f$ recovers erased victims only at a false-positive cost far above JDT3D's clean two-wheeler
+rate of 1.2 per frame. Columns report the fraction of the 71 erased follow frames and of the 25
+victims recovered when the newborn query alone must clear $\tau_f$, the added newborn two-wheelers
+per frame on clean validation (150 scenes, 5{,}852 key frames), and the share of those additions
+matching no annotated two-wheeler. The reporting threshold is $\tau=0.40$.}
+\label{tab:freshroute}
+\end{table}
+
+Cross-paradigm redundancy supplies one in part. We keep JDT3D, also report a two-wheeler when a stateless
+detector (CenterPoint) sees it above a threshold $\tau_{\mathrm{CP}}$, and replay the attack against this
+hybrid on the 83 victims of \S\ref{sec:eval} over all 39 placements. JDT3D alone loses 28 tracks on clean
+follow frames, 9 of which match a real two-wheeler. The hybrid loses 17 tracks (0 real) at
+$\tau_{\mathrm{CP}}=0.2$, 21 (3 real) at 0.3, and 24 (5 real) at 0.4. CenterPoint's output on clean frames does not
+depend on the decoy, and for every victim the placement that was worst for JDT3D was also worst for the
+hybrid. What remains are victims CenterPoint misses on clean input. At
+$\tau_{\mathrm{CP}}=0.2$ all 17 remaining tracks match no annotated two-wheeler, so CenterPoint may be right not to
+report them, and zero of 53 real victims leaves a 95\% upper bound of 6.7\%. Each placement uses one decoy
+realization. During the dirty window the hybrid helps little: 15 of the 53 real victims are lost on
+at least one attacked frame at $\tau_{\mathrm{CP}}=0.3$, against 17 for JDT3D alone. The price is precision and
+compute. On clean full validation (150 scenes, 5{,}852 key frames)\footnote{The clean evaluation scores the 5{,}852 key frames that have a full 10-sweep input buffer, excluding the first key frame of each scene before ten sweeps have accumulated. The 6{,}019 figure in \S\ref{sec:bg} is the full validation key-frame count used for \amota{}.}, CenterPoint's two-wheeler detection reaches recall
+0.68 at precision 0.10 (5.1 false positives per frame) at $\tau_{\mathrm{CP}}=0.2$, and recall 0.51 at precision
+0.39 (0.66 false positives per frame) at 0.4, with about 195\,ms per frame of added inference. The hybrid
+itself has 5.7, 2.5, and 1.6 false positives per frame at 0.2, 0.3, and 0.4.
+
+\paragraph{Which fusion rule.} Table~\ref{tab:fusion} compares JDT3D alone with a logical OR and a logical
+AND of the two systems, class by class at $\tau_{\mathrm{CP}}=0.3$. We replay each victim's recorded placement
+on three fresh decoy realizations, so the rate is not scored on the draw that selected the placement. The
+placements were selected against the undefended tracker, so this is a fixed attacker. For
+two-wheelers the OR lowers the trials in which a real victim is missed from 21 to 13 of 159 and raises
+clean recall from 0.75 to 0.80, at 2.1 false positives per frame against 0.9. At
+$\tau_{\mathrm{CP}}=0.2$ the missed trials fall to 5 of 159, at 4.6 false positives per frame. The AND on cars
+does not pay off. It nearly doubles the trials in which a car is missed (6.5\% to 12.3\%), because it drops
+objects that CenterPoint misses on clean input, and it saves 0.16 false positives per frame. It
+reports a phantom car at the decoy as often as JDT3D alone. An OR on cars recovers more victims but
+raises that phantom rate about fivefold, from 5.5\% to 26.7\% for decoys placed around cars, which gives
+the attacker a second effect to exploit. For pedestrians the OR lowers the missed trials from 5.2\% to 0.7\%
+and raises false positives from 0.5 to 1.3 per frame. We therefore use the OR on two-wheelers, where
+the residual is most frequent, and keep JDT3D's output unchanged for the other classes. A deployment could
+extend the OR to pedestrians at that price.
+
+A combined attack
+that targets both branches during the dirty window is left to future work. We state the takeaway
+narrowly: no state-hygiene fix internal to the query tracker that we tested is robust, and
+redundancy with a re-detection paradigm reduces the residual, by an amount set by the second detector's
+recall, at a precision cost. A learned internal gate that reconstructs the object without a second model is open.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+ & & \multicolumn{3}{c}{Clean} & \multicolumn{2}{c}{Missed trials (\%)} \\
+Class & Rule & P & R & FP/fr. & All & Real \\
+\midrule
+Two-wheeler & JDT3D & 0.33 & 0.75 & 0.94 & 25.3 & 13.2 \\
+            & \textbf{OR} & 0.19 & 0.80 & 2.13 & 20.9 & 8.2 \\
+            & AND & 0.59 & 0.64 & 0.27 & 61.4 & 43.4 \\
+\midrule
+Car         & \textbf{JDT3D} & 0.89 & 0.88 & 0.95 & 6.5 & 4.6 \\
+            & OR & 0.78 & 0.93 & 2.23 & 3.2 & 1.6 \\
+            & AND & 0.90 & 0.86 & 0.79 & 12.3 & 10.1 \\
+\midrule
+Pedestrian  & \textbf{JDT3D} & 0.86 & 0.82 & 0.53 & 5.2 & 4.0 \\
+            & OR & 0.73 & 0.88 & 1.25 & 0.7 & 0.8 \\
+            & AND & 0.87 & 0.81 & 0.47 & 10.0 & 8.3 \\
+\midrule
+\multicolumn{3}{l}{\emph{Phantom car at the decoy (\%)}} & & JDT3D & OR & AND \\
+\multicolumn{4}{l}{Decoy at a two-wheeler ($n{=}228$ trials)} & 2.6 & 14.5 & 2.6 \\
+\multicolumn{4}{l}{Decoy at a car ($n{=}165$)} & 5.5 & 26.7 & 5.5 \\
+\multicolumn{4}{l}{Decoy at a pedestrian ($n{=}375$)} & 0.0 & 4.3 & 0.0 \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Fusion rules at $\tau_{\mathrm{CP}}=0.3$. Bold marks the rule we use for each class. Clean
+columns cover full validation with the nuScenes tracking class ranges and ground truth with at least one LiDAR point,
+so they differ from Table~\ref{tab:system}, which applies neither filter. A trial is one
+victim and one fresh decoy realization. It counts as missed if the system loses the victim on at least one
+clean follow frame where stock JDT3D reported it, so the AND column includes objects CenterPoint misses
+without any attack. All and Real cover 249 and 159 trials for two-wheelers, 1{,}110 and 1{,}047 for cars, and 402
+and 372 for pedestrians, with three trials per victim that are not independent. The
+phantom rows apply each rule to the car class and count trials with a new car reported within 2\,m of the decoy on an attacked
+frame, using only frames with no real vehicle within 4\,m of it.}
+\label{tab:fusion}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_defense_arch}
+\caption{The defended system. The LiDAR sweep feeds two trackers in parallel: JDT3D (query-based,
+accurate but erased under attack) and a stateless re-detector (CenterPoint, which carries no track state). The fusion gate also reports a
+two-wheeler when only CenterPoint sees it (logical OR, deduplicated within 2\,m) and passes JDT3D's output
+through unchanged for every other class. A two-wheeler
+erased by the query tracker is recovered on the clean follow frames when the stateless branch detects
+it, at a precision and compute cost.}
+\label{fig:defarch}
+\end{figure}
+
+\subsection{Temporal detection: a detectability study}
+\label{sec:temporal}
+The residual lands on clean frames, but the decoy is present during the dirty window, so a natural
+question is whether a temporal spoof detector could flag it there and reset the tracker, pre-empting
+the residual (\S\ref{sec:residual}). We study this with a lightweight ego-motion-compensated
+temporal-support baseline inspired by temporal-consistency defenses~\cite{adopt,3dtc2}: it
+ego-compensates the previous sweep and flags points with no prior-sweep support, scoring a region by
+the fraction of its points flagged. This is not a reproduction of ADoPT or 3D-TC2, which add
+scene-flow synthesis and cluster-based scoring. We report inconsistency scores, not a tuned detector
+with a calibrated operating point and false-positive rate.
+
+Our decoy is detectable by this baseline. Because the ray-constrained decoy is independently
+resampled each sweep, its points are more temporally inconsistent than a real vehicle's at every
+sweep: across the 28 erased victims, at their recorded placements, the decoy's persistence inconsistency is about $0.25$ against a mean
+$0.090$ for real persisting cars (6{,}010 boxes). In a separate measurement with each decoy placed at the victim's range
+straight ahead of the sensor, its first-sweep appearance spikes to $0.98$ against $0.17$ for a real vehicle entering
+view, a comparison that rests on only 12 entering vehicles. These are differences in mean score, not a calibrated decision boundary, but they indicate a detector could flag the attack during
+the dirty window.
+
+An adaptive attacker can lower the signal by making the decoy temporally \emph{coherent}, reusing
+world-fixed points across sweeps, ego-compensated, rather than resampling. On the 28 already-erased
+victims, so success here is measured against this attack-responsive subset rather than the headline
+sample, sweeping the coherence fraction $c$ traces a trade-off (Figure~\ref{fig:coherence}). At
+$c{=}0$ the decoy erases 57\% of the subset at inconsistency $0.25$. The score falls to the real-car
+floor ($0.090$, the mean for real persisting cars) only at $c\ge0.9$, where subset erasure is still
+39 to 43\%. Within this tested coherence family,
+reducing the inconsistency score also reduces erasure, and no tested configuration is both below the
+real-car floor and as potent as the detectable original. Detection raises the attacker's cost but does
+not stop them, since a fully coherent decoy, which scores below the real-car mean, still erases 39\% of the subset against 57\% for the
+original. We do not claim this bounds every adaptive attacker, and we take up the full
+detect-then-reset-then-replay pipeline below. Coherence is also an idealized adaptation, reusing
+world-fixed points rather than re-casting ray visibility each sweep. The trade-off is moreover
+partly confounded by point budget: at comparable per-sweep density (66 vs.\ 60 points) the coherent
+decoy occupies less than a third as many distinct voxels in the model's ten-sweep accumulation (194
+vs.\ 60), because its reused world points collapse into the same cells, so some of the measured
+potency loss reflects a smaller effective distinct-return budget rather than coherence itself, and
+an attacker who restores voxel occupancy while keeping coherence might retain more potency.
+Disentangling the two is future work. This is one reason the stronger defense in our tests
+remains cross-paradigm redundancy (\S\ref{sec:system}) rather than temporal detection, which is a
+complementary lever that helps against this attack family.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\dfigw]{fig_coherence}
+\caption{Temporal-detector inconsistency vs.\ decoy erasure on the 28 erased-victim subset, as the
+decoy's coherence $c$ is swept from fully resampled ($c{=}0$) to fully coherent ($c{=}1$). The green
+line marks the mean benign (real persisting-car) inconsistency, $0.090$. To its left the decoy's mean
+score is below a real car's. Within this tested family, no configuration is both below the benign
+mean and highly potent under this detector. These are mean scores, not a calibrated detection
+threshold.}
+\label{fig:coherence}
+\end{figure}
+
+\paragraph{Resetting the tracker on a detection does not pre-empt the residual.} A flag helps
+only if acting on it prevents the erasure, so we run detection, reset, and replay in full. The
+strongest form of the defense resets the carried state the instant the follow frames turn clean,
+the earliest moment any detector could act. This is the reset control of Table~\ref{tab:causal},
+and it already fails, leaving 17 of 23 victims erased, because the reset discards the weakly tracked
+victim together with the corrupted state. A realizable detector does no better. We drive the trigger
+with 3D-TC2's released MotionNet field and cell-match counting~\cite{3dtc2}, widening its front-near
+position gate to full azimuth so it reaches our decoys at range, a change in the defender's favor
+since the published gate covers only 1 of our 28 victims. So configured it flags the decoy on every
+attacked victim, yet resetting the moment it fires raises the mean blackout from 1.86 to 2.89 erased
+follow frames and recovers only 4 of the 21 erased victims (Table~\ref{tab:reset}). The detector tends to fire one frame
+early, so the final corrupted frame re-suppresses the victim after the reset, and because a reset
+drops every track rather than the corrupted one it also erases 5 road users on our set that the
+attack never touched. Restricting the detector to the range its motion field covers, within 32\,m
+where 15 of the erased victims lie, still leaves recovery at 2 of 15. No reset timing beats the
+oracle, and the oracle already leaves most victims erased. This is the structural point of
+\S\ref{sec:residual}: once the carried query is gone, no clean follow frame is strong enough to
+recover the victim.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+Reset trigger & Flagged & Recovered & Mean erased & Added \\
+              &         & (of 21)   & frames      & erasures \\
+\midrule
+None (baseline)             & --      & --     & 1.86 & -- \\
+3D-TC2, published gate       & $1/28$  & $0/21$ & 1.86 & 0 \\
+3D-TC2, adapted $360^{\circ}$ & $28/28$ & $4/21$ & 2.89 & 5 \\
+\quad adapted, $\le 32$\,m    & $20/20$ & $2/15$ & --   & 5 \\
+Oracle (clean boundary)      & --      & $5/21$ & 2.82 & -- \\
+\bottomrule
+\end{tabular}
+\caption{Detect-then-reset-then-replay on the 28 erased victims, of which 21 reproduce erasure under
+this replay. Resetting JDT3D when a temporal detector flags the decoy does not pre-empt the residual.
+The published 3D-TC2 front-near gate flags only one victim and so rarely triggers. Widening the gate to
+full azimuth flags every victim, yet the reset recovers only 4 of the 21 the attack erases and raises the
+mean number of erased follow frames, and because a reset drops all tracks it adds erasures of road users
+the attack never touched. The oracle reset is timed at the first clean frame, an upper bound on any such
+defense and the reset arm of Table~\ref{tab:causal}, and still leaves most victims erased. Mean erased
+frames are over all 28 victims. The $\le 32$\,m row restricts the adapted detector to the 20 victims
+inside MotionNet's 32\,m motion grid, 15 of them erased, where its flags are not degenerate, and recovery
+is still 2 of 15. Its mean is left out because that victim set differs from the other rows.}
+\label{tab:reset}
+\end{table}
+
+\subsection{The defended system, end to end}
+\label{sec:system}
+Figure~\ref{fig:defarch} shows the defended system as a whole, and Table~\ref{tab:system} puts the
+pieces together as deployable systems, with clean cost measured on full validation
+(150 scenes, 5{,}852 key frames) at one operating point ($\tau_{\mathrm{CP}}=0.3$ for the stateless
+branch). Three things read off it. The undefended query tracker has the best precision and loses the most
+tracks on clean input after the attack. The hybrid reduces that loss from 28 tracks to 21, and from 9 real
+two-wheelers to 3, because CenterPoint does not see every victim at this threshold. The hybrid buys the highest recall on vulnerable road users
+(0.69, above either tracker alone, as a logical OR must), and it pays for that recovery in
+precision (0.31 to 0.18), in about 2.2 times the false positives per frame, and in running two models
+(0.57\,s per key frame on our hardware, the two run sequentially, and meeting the 0.5\,s key-frame budget
+would need parallel execution or lighter models, which we do not demonstrate). The coast-time cap is the one internal fix with a usable clean cost (0.613
+\amota{} against 0.623, \S\ref{sec:defence}), but of the 28 erased victims a fixed attacker still erases 19
+and an adaptive one 24, so it is not a row that closes the threat. The table is the basis
+for our narrow claim: redundancy reduces the residual the most in our experiments, and it is not free. Why keep the vulnerable tracker at all, rather than deploy the stateless detector alone?
+Because the stateless detector is less accurate: it loses vulnerable-road-user precision
+(0.22 against JDT3D's 0.31) and forgoes the query tracker's state-of-the-art tracking overall (0.62
+\amota{}). The hybrid raises vulnerable-road-user recall and reduces the residual, but at a precision
+cost (0.18 against JDT3D's 0.31). We do not assign JDT3D's standalone 0.62 \amota{} to the fused
+output, which we did not measure. Using the stateless detector alone trades accuracy for simplicity,
+and an intrinsic single-model fix that keeps the accuracy without a second model remains the real
+objective. Two protocol notes. The erasure column for JDT3D and the hybrid comes from
+the attack replay of \S\ref{sec:defence} on JDT3D's 83 victims. CenterPoint alone is measured on its own 113
+victims with no score cutoff (\S\ref{sec:arch}), so its zero is not comparable with the other two rows.
+The clean precision and recall use all annotated two-wheelers, with no range or point-count filter.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+ & \multicolumn{2}{c}{Clean VRU} & Persist. & FP & Time \\
+System & P & R & erasure & /fr. & (ms) \\
+\midrule
+Undefended JDT3D        & \textbf{0.31} & 0.64 & 28 (9)$^{\dagger}$ & \textbf{1.2} & 376 \\
+CenterPoint alone       & 0.22 & 0.59 & none$^{\ddagger}$ & 1.7 & \textbf{195} \\
+Hybrid (OR, two-wheelers) & 0.18 & \textbf{0.69} & 21 (3) & 2.5 & 571 \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Defended systems. Clean two-wheeler detection precision and recall, false positives per frame, and
+per-frame runtime on full validation (150 scenes, $\tau_{\mathrm{CP}}=0.3$). Persistent erasure counts erased
+tracks among 83 attacked victims, with confirmed real two-wheelers among 53 in parentheses.
+The coast-time-cap internal fix is omitted from the table because it does not close the threat.
+Of the 28 erased victims, it leaves 19 erased under a fixed attacker and 24 under an adaptive one (\S\ref{sec:defence}),
+at a clean cost of 0.613 \amota{} against 0.623. $^{\dagger}$Up to roughly 3\,s over tracks and 1.5\,s over confirmed real
+two-wheelers, with a per-victim placement search. A single held-out fixed placement erases 17\% of tracks
+(\S\ref{sec:eval}). $^{\ddagger}$Measured on its own 113 victims with no score cutoff.}
+\label{tab:system}
+\end{table}
+

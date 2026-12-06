@@ -1,0 +1,6 @@
+scene,victim,victim_class,clean_score,range_m,attacked_below,attacked_lost,cleanswap_below,cleanswap_lost,reset_below,reset_lost
+scene-0969,1-6546,motorcycle,0.469,39.1,3,3,0,0,3,3
+scene-0969,1-6527,motorcycle,0.565,38.6,3,3,0,0,0,0
+scene-0926,1-7005,bicycle,0.572,21.6,1,1,0,0,1,1
+scene-0926,1-6007,bicycle,0.612,21.7,1,1,0,0,1,1
+scene-0916,1-1089,motorcycle,0.516,11.7,2,2,0,0,0,0

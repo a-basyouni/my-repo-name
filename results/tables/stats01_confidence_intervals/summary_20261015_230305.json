@@ -1,0 +1,20 @@
+{
+ "timestamp": "20261015_230305",
+ "source_runs": {
+  "exp03_jdt3d_recovery": "20261013_151523",
+  "exp04_jdt3d_state_swap": "20261013_163411",
+  "exp05_jdt3d_position_search": "20261013_172552"
+ },
+ "n_scenes": {
+  "exp03_jdt3d_recovery": 10,
+  "exp04_jdt3d_state_swap": 10,
+  "exp05_jdt3d_position_search": 7
+ },
+ "resampling_unit": "scene",
+ "interval": "percentile",
+ "n_boot": 10000,
+ "level": 0.95,
+ "seed": 0,
+ "diff_threshold": 0.001,
+ "n_statistics": 89
+}

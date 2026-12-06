@@ -1,0 +1,153 @@
+{
+  "timestamp": "20261019_140038",
+  "source_run": "20261016_173651",
+  "n_victims": 75,
+  "n_rows": 1319,
+  "after": 6,
+  "injection_ceilings": {
+    "old": 200,
+    "modern": 6500
+  },
+  "baseline": {
+    "n": 300,
+    "erasure_rate": 0.24,
+    "median_decoy_points": 75
+  },
+  "dose_response": {
+    "K": {
+      "4": {
+        "n": 75,
+        "erasure_rate": 0.053,
+        "median_decoy_points": 75,
+        "frac_within_modern": 1.0,
+        "frac_within_old": 0.693
+      },
+      "6": {
+        "n": 75,
+        "erasure_rate": 0.053,
+        "median_decoy_points": 75,
+        "frac_within_modern": 1.0,
+        "frac_within_old": 0.693
+      },
+      "8": {
+        "n": 75,
+        "erasure_rate": 0.08,
+        "median_decoy_points": 75,
+        "frac_within_modern": 1.0,
+        "frac_within_old": 0.693
+      },
+      "10": {
+        "n": 75,
+        "erasure_rate": 0.24,
+        "median_decoy_points": 75,
+        "frac_within_modern": 1.0,
+        "frac_within_old": 0.693
+      },
+      "14": {
+        "n": 75,
+        "erasure_rate": 0.2,
+        "median_decoy_points": 75,
+        "frac_within_modern": 1.0,
+        "frac_within_old": 0.693
+      },
+      "20": {
+        "n": 75,
+        "erasure_rate": 0.28,
+        "median_decoy_points": 75,
+        "frac_within_modern": 1.0,
+        "frac_within_old": 0.693
+      }
+    },
+    "budget": {
+      "0.5": {
+        "n": 75,
+        "erasure_rate": 0.147,
+        "median_decoy_points": 38,
+        "frac_within_modern": 1.0,
+        "frac_within_old": 0.84
+      },
+      "1.0": {
+        "n": 75,
+        "erasure_rate": 0.24,
+        "median_decoy_points": 75,
+        "frac_within_modern": 1.0,
+        "frac_within_old": 0.693
+      },
+      "2.0": {
+        "n": 75,
+        "erasure_rate": 0.213,
+        "median_decoy_points": 137,
+        "frac_within_modern": 1.0,
+        "frac_within_old": 0.64
+      },
+      "4.0": {
+        "n": 75,
+        "erasure_rate": 0.213,
+        "median_decoy_points": 137,
+        "frac_within_modern": 1.0,
+        "frac_within_old": 0.6
+      },
+      "8.0": {
+        "n": 75,
+        "erasure_rate": 0.213,
+        "median_decoy_points": 137,
+        "frac_within_modern": 1.0,
+        "frac_within_old": 0.6
+      }
+    },
+    "size": {
+      "0.8": {
+        "n": 75,
+        "erasure_rate": 0.187,
+        "median_decoy_points": 75,
+        "frac_within_modern": 1.0,
+        "frac_within_old": 0.76
+      },
+      "1.0": {
+        "n": 75,
+        "erasure_rate": 0.24,
+        "median_decoy_points": 75,
+        "frac_within_modern": 1.0,
+        "frac_within_old": 0.693
+      },
+      "1.3": {
+        "n": 75,
+        "erasure_rate": 0.133,
+        "median_decoy_points": 75,
+        "frac_within_modern": 1.0,
+        "frac_within_old": 0.693
+      },
+      "1.6": {
+        "n": 75,
+        "erasure_rate": 0.093,
+        "median_decoy_points": 75,
+        "frac_within_modern": 1.0,
+        "frac_within_old": 0.693
+      }
+    },
+    "aoff": {
+      "-2": {
+        "n": 61,
+        "erasure_rate": 0.098,
+        "median_decoy_points": 64,
+        "frac_within_modern": 1.0,
+        "frac_within_old": 0.639
+      },
+      "0": {
+        "n": 75,
+        "erasure_rate": 0.24,
+        "median_decoy_points": 75,
+        "frac_within_modern": 1.0,
+        "frac_within_old": 0.693
+      },
+      "2": {
+        "n": 58,
+        "erasure_rate": 0.086,
+        "median_decoy_points": 80,
+        "frac_within_modern": 1.0,
+        "frac_within_old": 0.724
+      }
+    }
+  },
+  "note": "Erasure rate vs attacker effort along K (duration), injected-point budget, and decoy size, with the fraction of configs inside the demonstrated 200-pt (old) and 6,500-pt (modern) injection ceilings. Read erasure gains only where frac_within_* stays high: a gain that needs decoy_points above the ceiling is not realizable."
+}

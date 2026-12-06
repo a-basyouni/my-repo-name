@@ -1,0 +1,48 @@
+{
+  "timestamp": "20261017_235631",
+  "scenes": [
+    "scene-0969",
+    "scene-0926",
+    "scene-0916",
+    "scene-0276",
+    "scene-0100",
+    "scene-0966",
+    "scene-0003",
+    "scene-0332",
+    "scene-0277",
+    "scene-0780",
+    "scene-1072",
+    "scene-0927",
+    "scene-0344",
+    "scene-0553",
+    "scene-1064",
+    "scene-0924",
+    "scene-0625",
+    "scene-0017",
+    "scene-0104",
+    "scene-0271"
+  ],
+  "defence": {
+    "max_age": 2
+  },
+  "n_follow": 6,
+  "n_victims": 41,
+  "n_erased_under_stock": 16,
+  "over_stock_erased": {
+    "erased_stock": {
+      "total_frames": 37,
+      "mean_frames": 2.312,
+      "victims_still_erased": 16
+    },
+    "erased_nonadaptive_def": {
+      "total_frames": 16,
+      "mean_frames": 1.0,
+      "victims_still_erased": 8
+    },
+    "erased_adaptive_def": {
+      "total_frames": 53,
+      "mean_frames": 3.312,
+      "victims_still_erased": 15
+    }
+  }
+}

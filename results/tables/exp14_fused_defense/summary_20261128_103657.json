@@ -1,0 +1,38 @@
+{
+  "timestamp": "20261128_103657",
+  "n_scenes": 10,
+  "n_key_frames": 384,
+  "cp_threshold": 0.3,
+  "runtime_ms_per_frame": {
+    "jdt3d": 448.6,
+    "centerpoint": 216.7,
+    "hybrid": 665.3
+  },
+  "clean_vru": {
+    "jdt3d": {
+      "precision": 0.386,
+      "recall": 0.675,
+      "fp_per_frame": 1.477,
+      "tp": 357,
+      "fp": 567,
+      "fn": 172
+    },
+    "centerpoint": {
+      "precision": 0.326,
+      "recall": 0.633,
+      "fp_per_frame": 1.802,
+      "tp": 335,
+      "fp": 692,
+      "fn": 194
+    },
+    "hybrid_or": {
+      "precision": 0.266,
+      "recall": 0.724,
+      "fp_per_frame": 2.747,
+      "tp": 383,
+      "fp": 1055,
+      "fn": 146
+    }
+  },
+  "note": "clean VRU detection precision/recall; hybrid = union of JDT3D and CenterPoint, deduped within 2 m; combine with erasure rates for the system table"
+}

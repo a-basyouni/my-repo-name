@@ -1,0 +1,27 @@
+{
+  "n_scenes": 30,
+  "frames": 1191,
+  "stock": {
+    "tp": 18791,
+    "fp": 4637,
+    "fn": 11415,
+    "precision": 0.8021,
+    "recall": 0.6221
+  },
+  "gate_restorations": {
+    "per_frame": 5.251,
+    "tp_per_frame": 1.198,
+    "fp_per_frame": 4.053,
+    "restoration_precision": 0.2282,
+    "recall_gain_abs": 0.0472
+  },
+  "vru": {
+    "stock_tp": 617,
+    "stock_fn": 463,
+    "restored_tp": 31,
+    "restored_fp": 1770,
+    "recall_before": 0.5713,
+    "recall_after": 0.6
+  },
+  "note": "Clean val, gate OFF for the stock output; corrected-gate restorations computed per frame (suppressed track queries at current decode with >=6 pts in 1.6 m). restoration_precision = fraction of restored tracks that match a stock-missed GT. High fp_per_frame / low restoration_precision => the corrected gate pays a precision cost like lowering tau; low fp / high precision => a cheap intrinsic defense."
+}

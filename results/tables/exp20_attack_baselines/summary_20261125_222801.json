@@ -1,0 +1,25 @@
+{
+  "timestamp": "20261125_222801",
+  "source_run": "20261120_124924",
+  "n_victims": 83,
+  "modes": [
+    "none",
+    "removal",
+    "injection",
+    "full"
+  ],
+  "remove_radius_m": 1.2,
+  "erasure_rate": {
+    "none": 0.0,
+    "removal": 0.096,
+    "injection": 0.241,
+    "full": 0.277
+  },
+  "mean_frames": {
+    "none": 0.0,
+    "removal": 0.19,
+    "injection": 0.61,
+    "full": 0.67
+  },
+  "note": "Clean-follow erasure by perturbation mode on identical victims/placements. \"removal\" drops the victim returns (no decoy); \"injection\"/\"full\" inject the decoy without/with occlusion. A residual under full/injection but not removal shows the persistence is the carried-query hijack, not mere disappearance."
+}

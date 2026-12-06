@@ -1,0 +1,17 @@
+# Python dependencies for the reclat code.
+# Python 3.10. The victim models (JDT3D, CenterPoint) and nuScenes are external;
+# install mmdet3d/mmengine to match the JDT3D checkpoint you use.
+#
+# torch/mmdet3d versions must match your CUDA and the JDT3D weights, so they are
+# left unpinned here. The original runs used the `reclat` conda environment with
+# a CUDA-enabled torch build.
+
+numpy
+matplotlib
+nuscenes-devkit
+pyquaternion
+
+# Installed to match the victim tracker and detector (version per your setup):
+torch
+mmengine
+mmdet3d

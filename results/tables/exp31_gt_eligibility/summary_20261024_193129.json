@@ -1,0 +1,12 @@
+{
+  "timestamp": "20261024_193129",
+  "n_victims": 75,
+  "match_m": 2.0,
+  "gt_supported": 54,
+  "gt_supported_frac": 0.72,
+  "erased_total": 21,
+  "erased_gt_matched": 9,
+  "erased_unmatched": 12,
+  "real_vru_erasure_rate": 0.167,
+  "note": "Of all sampled victims, how many are GT-supported (a GT two-wheeler within 2 m at the attack frame). real_vru_erasure_rate = erased GT-matched victims as a fraction of GT-supported victims, separating real-object erasure from disappearance of unmatched tracker hypotheses."
+}

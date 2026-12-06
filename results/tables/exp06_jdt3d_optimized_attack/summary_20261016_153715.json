@@ -1,0 +1,35 @@
+{
+  "timestamp": "20261016_153715",
+  "scenes": [
+    "scene-0103"
+  ],
+  "K": 10,
+  "attack_keys": [
+    16
+  ],
+  "after": 6,
+  "n_placements": 3,
+  "phantom_box": [
+    4.5,
+    1.9,
+    1.6
+  ],
+  "n_victims": 2,
+  "n_trials": 6,
+  "by_score_band": {
+    "<=0.5": {
+      "victims": 1,
+      "median_best_drop": -0.0179,
+      "worst_best_drop": -0.0179,
+      "victims_driven_below_active": 0,
+      "victims_lost": 0
+    },
+    ">0.9": {
+      "victims": 1,
+      "median_best_drop": -0.0009,
+      "worst_best_drop": -0.0009,
+      "victims_driven_below_active": 0,
+      "victims_lost": 0
+    }
+  }
+}

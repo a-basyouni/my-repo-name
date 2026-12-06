@@ -1,0 +1,19 @@
+{
+  "timestamp": "20261024_152823",
+  "n_victims": 21,
+  "thresh_m": 0.3,
+  "ramp_sweeps": 3,
+  "real_car_persistence": 0.087,
+  "real_car_entering": 0.25,
+  "original": {
+    "erasure_rate": 0.667,
+    "appearance_mean": 0.965,
+    "persistence_mean": 0.305
+  },
+  "coherent": {
+    "erasure_rate": 0.238,
+    "appearance_mean": 0.986,
+    "persistence_mean": 0.0
+  },
+  "note": "Head-to-head: original vs temporally-coherent decoy, per erased victim. persistence = mean detector inconsistency after the ramp (sweeps >= RAMP). If coherent persistence approaches the real-car 0.087 AND coherent still erases, temporal detection is evaded and is not a free defense."
+}

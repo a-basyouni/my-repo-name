@@ -1,0 +1,94 @@
+{
+  "timestamp": "20261130_203022",
+  "n_scenes": 150,
+  "n_key_frames": 5852,
+  "cp_threshold": 0.3,
+  "runtime_ms_per_frame": {
+    "jdt3d": 375.9,
+    "centerpoint": 194.8,
+    "hybrid": 570.7
+  },
+  "clean_vru_by_cp_threshold": {
+    "0.2": {
+      "centerpoint": {
+        "precision": 0.097,
+        "recall": 0.676,
+        "fp_per_frame": 5.137,
+        "tp": 3237,
+        "fp": 30061,
+        "fn": 1550
+      },
+      "hybrid_or": {
+        "precision": 0.095,
+        "recall": 0.727,
+        "fp_per_frame": 5.68,
+        "tp": 3479,
+        "fp": 33239,
+        "fn": 1308
+      }
+    },
+    "0.3": {
+      "centerpoint": {
+        "precision": 0.215,
+        "recall": 0.587,
+        "fp_per_frame": 1.749,
+        "tp": 2810,
+        "fp": 10235,
+        "fn": 1977
+      },
+      "hybrid_or": {
+        "precision": 0.181,
+        "recall": 0.689,
+        "fp_per_frame": 2.547,
+        "tp": 3297,
+        "fp": 14905,
+        "fn": 1490
+      }
+    },
+    "0.4": {
+      "centerpoint": {
+        "precision": 0.389,
+        "recall": 0.512,
+        "fp_per_frame": 0.658,
+        "tp": 2451,
+        "fp": 3851,
+        "fn": 2336
+      },
+      "hybrid_or": {
+        "precision": 0.251,
+        "recall": 0.664,
+        "fp_per_frame": 1.62,
+        "tp": 3180,
+        "fp": 9483,
+        "fn": 1607
+      }
+    }
+  },
+  "clean_vru": {
+    "jdt3d": {
+      "precision": 0.31,
+      "recall": 0.64,
+      "fp_per_frame": 1.163,
+      "tp": 3062,
+      "fp": 6806,
+      "fn": 1725
+    },
+    "centerpoint": {
+      "precision": 0.215,
+      "recall": 0.587,
+      "fp_per_frame": 1.749,
+      "tp": 2810,
+      "fp": 10235,
+      "fn": 1977
+    },
+    "hybrid_or": {
+      "precision": 0.181,
+      "recall": 0.689,
+      "fp_per_frame": 2.547,
+      "tp": 3297,
+      "fp": 14905,
+      "fn": 1490
+    }
+  },
+  "note": "clean VRU detection precision/recall; hybrid = union of JDT3D and CenterPoint, deduped within 2 m; combine with erasure rates for the system table"
+}

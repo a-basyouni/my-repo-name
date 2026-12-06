@@ -1,0 +1,3 @@
+scene,victim,vclass,gt,clean_score,n_follow,best_pidx,audit_frames,jd_fixed,cp_clean_miss_0.2,hyb_fixed_0.2,hyb_adaptive_0.2,dirty_hyb_adaptive_0.2,cp_clean_miss_0.3,hyb_fixed_0.3,hyb_adaptive_0.3,dirty_hyb_adaptive_0.3,cp_clean_miss_0.4,hyb_fixed_0.4,hyb_adaptive_0.4,dirty_hyb_adaptive_0.4,dirty_jd_adaptive
+scene-0003,1-12,motorcycle,0,0.5762,6,20,1,1,1,1,1,2,1,1,1,2,1,1,1,2,2
+scene-0003,1-1532,bicycle,0,0.6172,6,0,0,0,1,0,0,1,3,0,0,1,5,0,0,1,1

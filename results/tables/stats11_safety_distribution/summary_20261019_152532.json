@@ -1,0 +1,27 @@
+{
+  "timestamp": "20261019_152532",
+  "n_erased": 20,
+  "n_matched": 17,
+  "min_sep_m": {
+    "median": 20.9,
+    "min": 3.8,
+    "max": 43.7
+  },
+  "within_overall": {
+    "2.0": 0,
+    "5.0": 1,
+    "10.0": 3
+  },
+  "within_blackout": {
+    "2.0": 0,
+    "5.0": 1,
+    "10.0": 1
+  },
+  "collision_geometry_during_blackout": 0,
+  "min_ttc_s": {
+    "median": 7.4,
+    "min": 0.6,
+    "n": 11
+  },
+  "note": "Distribution of safety-relevant geometry over the erased two-wheelers. \"within_blackout\" counts victims whose minimum ego separation during the erasure window falls under each threshold; these are the operationally dangerous cases. Most erased VRUs stay far from the ego; scene-1064 is the worked collision case."
+}

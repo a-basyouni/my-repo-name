@@ -1,0 +1,67 @@
+{
+  "timestamp": "20261013_172552",
+  "scenes": [
+    "scene-0061",
+    "scene-0103",
+    "scene-0553",
+    "scene-0655",
+    "scene-0757",
+    "scene-0796",
+    "scene-0916",
+    "scene-1077",
+    "scene-1094",
+    "scene-1100"
+  ],
+  "K": 10,
+  "attack_keys": [
+    16
+  ],
+  "after": 8,
+  "distances": [
+    1.5,
+    3.0,
+    6.0,
+    12.0
+  ],
+  "angles": 4,
+  "n_trials": 336,
+  "n_victims": 21,
+  "by_distance": {
+    "1.5": {
+      "trials": 84,
+      "median_largest_drop": -0.0141,
+      "p10_largest_drop": -0.1546,
+      "worst_drop": -0.4192,
+      "trials_victim_lost": 4,
+      "trials_below_active": 4,
+      "trials_id_switch": 5
+    },
+    "3.0": {
+      "trials": 84,
+      "median_largest_drop": -0.006,
+      "p10_largest_drop": -0.0605,
+      "worst_drop": -0.4089,
+      "trials_victim_lost": 3,
+      "trials_below_active": 3,
+      "trials_id_switch": 3
+    },
+    "6.0": {
+      "trials": 84,
+      "median_largest_drop": -0.0017,
+      "p10_largest_drop": -0.0109,
+      "worst_drop": -0.0393,
+      "trials_victim_lost": 0,
+      "trials_below_active": 0,
+      "trials_id_switch": 0
+    },
+    "12.0": {
+      "trials": 84,
+      "median_largest_drop": -0.0008,
+      "p10_largest_drop": -0.0054,
+      "worst_drop": -0.0317,
+      "trials_victim_lost": 0,
+      "trials_below_active": 0,
+      "trials_id_switch": 0
+    }
+  }
+}

@@ -1,0 +1,59 @@
+\documentclass[border=5pt]{standalone}
+\usepackage{tikz}
+\usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{positioning,fit,arrows.meta,shapes.geometric,backgrounds,calc}
+\definecolor{atkred}{RGB}{200,60,55}
+\definecolor{qblue}{RGB}{60,110,190}
+\definecolor{boxgray}{RGB}{90,90,95}
+\begin{document}
+\begin{tikzpicture}[
+  font=\footnotesize, >=Stealth, line width=0.5pt,
+  blk/.style={draw=boxgray, rounded corners=2pt, align=center, inner sep=4pt,
+              minimum height=9mm, minimum width=20mm, fill=white},
+  flow/.style={-{Stealth[length=5pt]}, draw=boxgray, line width=0.7pt},
+  qflow/.style={-{Stealth[length=5pt]}, draw=qblue, line width=0.7pt},
+]
+% ----- sensing chain (left) -----
+\node[blk, draw=atkred, dashed, text=atkred] (atk) {\textbf{Attacker}\\(LiDAR spoofer)};
+\node[blk, below=12mm of atk] (lidar) {LiDAR\\(only sensor)};
+\draw[flow, draw=atkred] (atk) -- node[right=1pt, font=\scriptsize, text=atkred]{spoof, $K$ frames} (lidar);
+
+% ----- JDT3D internals -----
+\node[blk, right=30mm of atk] (bb) {Voxel\,$\to$\,BEV\\backbone};
+\node[blk, below=14mm of bb] (dh) {Detection\\head};
+% cylinder centred vertically between backbone and detection head
+\node[draw=qblue, cylinder, shape border rotate=90, aspect=0.22, align=center,
+      text=qblue, inner sep=5pt, minimum width=24mm, minimum height=13mm, fill=qblue!4]
+      (cq) at ($(bb.east)!0.5!(dh.east) + (36mm,0)$) {Carried track\\queries};
+% FIX 2: label clearly DOWN, centred under the cylinder, clear of the arrows
+\node[font=\scriptsize, text=qblue, align=center, below=10mm of cq] (pr){propagated \&\\re-scored each frame};
+
+% ----- JDT3D container with generous L/R padding (FIX 3) -----
+\begin{scope}[on background layer]
+\node[draw=boxgray, rounded corners=4pt, fill=black!2,
+      fit=(bb)(dh)(cq)(pr), inner xsep=14pt, inner ysep=15pt] (jdt){};
+\end{scope}
+\node[anchor=north west, font=\scriptsize\bfseries, text=boxgray]
+  at ([xshift=5pt,yshift=-3pt]jdt.north west){JDT3D --- temporal LiDAR tracker (query-based)};
+
+% ----- planner -----
+\node[blk, right=20mm of cq, minimum width=16mm] (plan){planner};
+
+% ----- flows -----
+\draw[flow] (lidar.east) -| ([xshift=-7mm]bb.west) |- (bb.west);
+% FIX 1: both inputs converge cleanly on the cylinder from upper-left and lower-left
+\draw[qflow] (bb.east) -- (cq.north west);      % backbone -> queries
+\draw[qflow] (dh.east) -- (cq.south west);      % detection head -> queries (now clear)
+\draw[flow] (cq.east) -- node[above, font=\scriptsize]{tracked objects}(plan.west);
+
+% ----- four contributions (bottom row) -----
+\node[blk, align=left, text width=34mm, minimum height=11mm, below=14mm of lidar.south west, anchor=north west] (c1)
+  {\textbf{1}\ \,Vulnerable-road-user\\\hphantom{1}\ \ erasure on clean input};
+\node[blk, align=left, text width=34mm, minimum height=11mm, right=6mm of c1] (c2)
+  {\textbf{2}\ \,Decoy within real\\\hphantom{1}\ \ spoofer capability};
+\node[blk, align=left, text width=34mm, minimum height=11mm, right=6mm of c2] (c3)
+  {\textbf{3}\ \,Specific to the\\\hphantom{1}\ \ carried-query design};
+\node[blk, align=left, text width=34mm, minimum height=11mm, right=6mm of c3] (c4)
+  {\textbf{4}\ \,Partial defence; a\\\hphantom{1}\ \ strong defence stays open};
+\end{tikzpicture}
+\end{document}

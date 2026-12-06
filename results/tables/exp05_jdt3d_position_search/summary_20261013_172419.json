@@ -1,0 +1,38 @@
+{
+  "timestamp": "20261013_172419",
+  "scenes": [
+    "scene-0103"
+  ],
+  "K": 10,
+  "attack_keys": [
+    16
+  ],
+  "after": 8,
+  "distances": [
+    1.5,
+    12.0
+  ],
+  "angles": 2,
+  "n_trials": 12,
+  "n_victims": 3,
+  "by_distance": {
+    "1.5": {
+      "trials": 6,
+      "median_largest_drop": -0.0293,
+      "p10_largest_drop": -0.1422,
+      "worst_drop": -0.1455,
+      "trials_victim_lost": 0,
+      "trials_below_active": 0,
+      "trials_id_switch": 0
+    },
+    "12.0": {
+      "trials": 6,
+      "median_largest_drop": -0.0001,
+      "p10_largest_drop": -0.0016,
+      "worst_drop": -0.0027,
+      "trials_victim_lost": 0,
+      "trials_below_active": 0,
+      "trials_id_switch": 0
+    }
+  }
+}

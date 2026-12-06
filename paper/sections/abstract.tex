@@ -1,0 +1,25 @@
+\begin{abstract}
+\noindent
+Security analyses of LiDAR perception mostly measure failure \emph{while} a spoofing attack is active. We study
+what happens \emph{after} it stops. Query-based (``tracking-by-attention'') trackers carry a learned query for each
+object and re-score it every frame without re-detecting the object. On JDT3D~\cite{jdt3d}, a state-of-the-art tracker
+of this kind that we reproduce at 0.62 \amota{} on nuScenes, a brief physically modeled spoof beside a road user,
+within demonstrated spoofer capability, corrupts this query. The tracked object then stays dropped on clean input,
+after the spoof has stopped and the sensor buffer has cleared. On confirmed real two-wheelers, the safety-relevant
+population, the attack erases 17.0\% (9 of 53) at a per-victim placement search and 11.6\% on held-out decoy
+realizations, for a median of 0.5\,s and at most 1.5\,s. Counting every sampled track, including the lower-confidence
+tracker hypotheses a query-based tracker also carries, the rate rises to 33.7\% (23.2\% held-out) and the tail reaches
+about three seconds, an upper bound whose longest erasures fall on unmatched hypotheses rather than on confirmed road
+users. The effect concentrates on weakly tracked objects, reaching 66.7\% in the moderate-confidence band, and it
+persists because a sparse road user is detected too weakly on any single frame to be reported without its carried
+query. A tracking-by-detection baseline (CenterPoint~\cite{centerpoint}) re-detects the victims it tracks and is never
+persistently erased in our experiments. In a closed-loop scenario on a real crossing geometry, an injected blackout
+parameterized by its duration turns a safe pass into a collision once it is long enough, a consequence demonstration
+rather than a measured real-object outcome, because the collision uses a blackout longer than any erasure we observed
+on a confirmed road user. Each internal state-hygiene fix we test is partial: under coast-time capping, the one with a
+usable clean cost, an adaptive attacker still erases 24 of the 28 tracks erased without a defense. Cross-paradigm
+redundancy reduces the residual at a precision cost that grows with the protection. A temporal-support score is higher
+for the active attack than for benign persisting objects, and on the attack-responsive subset lowering it also
+reduced potency, partly through a smaller point budget. Resetting the tracker when a temporal detector
+flags the spoof does not pre-empt the residual.
+\end{abstract}

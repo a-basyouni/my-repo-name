@@ -1,0 +1,7 @@
+scene,attack_key,victim,victim_class,victim_clean_mean_score,victim_range_m,distance_m,angle_deg,yaw_deg,phantom_tracks,phantom_queries_carried,after_delta_min,victim_min_score_after,frames_lost_after,frames_below_active_after,id_switches_after,t_of_min_s
+scene-0103,16,1-2025,pedestrian,0.4616,32.0,0.0,0,0,0,0,-0.0179,0.4229,0,0,0,0.5
+scene-0103,16,1-2025,pedestrian,0.4616,32.0,1.5,0,0,0,0,-0.0177,0.4225,0,0,0,0.5
+scene-0103,16,1-2025,pedestrian,0.4616,32.0,1.5,180,0,0,0,-0.0156,0.424,0,0,0,0.5
+scene-0103,16,1-1026,car,0.9665,9.8,0.0,0,0,0,0,-0.0001,0.9647,0,0,0,2.55
+scene-0103,16,1-1026,car,0.9665,9.8,1.5,0,0,0,0,-0.0009,0.9635,0,0,0,0.5
+scene-0103,16,1-1026,car,0.9665,9.8,1.5,180,0,0,0,-0.0005,0.964,0,0,0,0.5

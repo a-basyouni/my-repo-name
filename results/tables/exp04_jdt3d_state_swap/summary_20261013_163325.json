@@ -1,0 +1,66 @@
+{
+  "timestamp": "20261013_163325",
+  "scenes": [
+    "scene-0103"
+  ],
+  "arms": [
+    "attacked",
+    "minus_phantom",
+    "plus_phantom",
+    "clean_swap"
+  ],
+  "runs": [
+    {
+      "scene": "scene-0103",
+      "attack_key": 16,
+      "K": 1,
+      "arm": "attacked",
+      "phantom_queries": 1,
+      "queries_attacked": 59,
+      "queries_clean": 58,
+      "max_score_change": 0.0066,
+      "output_differs_s": 4.05,
+      "frames_with_track_flip": 0,
+      "followed_s": 4.05
+    },
+    {
+      "scene": "scene-0103",
+      "attack_key": 16,
+      "K": 1,
+      "arm": "minus_phantom",
+      "phantom_queries": 1,
+      "queries_attacked": 59,
+      "queries_clean": 58,
+      "max_score_change": 0.0016,
+      "output_differs_s": 1.0,
+      "frames_with_track_flip": 0,
+      "followed_s": 4.05
+    },
+    {
+      "scene": "scene-0103",
+      "attack_key": 16,
+      "K": 1,
+      "arm": "plus_phantom",
+      "phantom_queries": 1,
+      "queries_attacked": 59,
+      "queries_clean": 58,
+      "max_score_change": 0.0065,
+      "output_differs_s": 4.05,
+      "frames_with_track_flip": 0,
+      "followed_s": 4.05
+    },
+    {
+      "scene": "scene-0103",
+      "attack_key": 16,
+      "K": 1,
+      "arm": "clean_swap",
+      "phantom_queries": 1,
+      "queries_attacked": 59,
+      "queries_clean": 58,
+      "max_score_change": 0.0,
+      "output_differs_s": 0.0,
+      "frames_with_track_flip": 0,
+      "followed_s": 4.05
+    }
+  ]
+}

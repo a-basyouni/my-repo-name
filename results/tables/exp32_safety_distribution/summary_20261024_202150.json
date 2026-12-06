@@ -1,0 +1,30 @@
+{
+  "timestamp": "20261024_202150",
+  "match_m": 2.0,
+  "n_erased": 21,
+  "n_matched": 9,
+  "n_unmatched": 12,
+  "min_sep_m": {
+    "median": 17.4,
+    "min": 3.8,
+    "max": 25.6
+  },
+  "within_overall": {
+    "2.0": 0,
+    "5.0": 1,
+    "10.0": 2
+  },
+  "within_blackout": {
+    "2.0": 0,
+    "5.0": 0,
+    "10.0": 0
+  },
+  "collision_geometry_during_blackout": 0,
+  "n_closing": 8,
+  "min_ttc_s": {
+    "median": 8.5,
+    "min": 0.6,
+    "n": 8
+  },
+  "note": "Safety geometry over the deterministic erased two-wheelers, matched to GT by actual 2D position within 2 m (supersedes stats_11 range matching). Only GT-matched victims contribute geometry; unmatched erased hypotheses are counted (n_unmatched), not plotted."
+}

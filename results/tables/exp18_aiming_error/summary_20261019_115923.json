@@ -1,0 +1,42 @@
+{
+  "timestamp": "20261019_115923",
+  "run": "20261016_173651",
+  "n_victims": 20,
+  "offsets_m": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.5
+  ],
+  "dirs": 6,
+  "erasure_rate_by_offset": {
+    "0.0": {
+      "erasure_rate": 0.7,
+      "n": 20
+    },
+    "0.25": {
+      "erasure_rate": 0.675,
+      "n": 120
+    },
+    "0.5": {
+      "erasure_rate": 0.633,
+      "n": 120
+    },
+    "0.75": {
+      "erasure_rate": 0.558,
+      "n": 120
+    },
+    "1.0": {
+      "erasure_rate": 0.483,
+      "n": 120
+    },
+    "1.5": {
+      "erasure_rate": 0.4,
+      "n": 120
+    }
+  },
+  "half_life_offset_m": 1.5,
+  "note": "Erasure rate vs decoy aiming-error radius. The attack tolerates up to half_life_offset_m of placement error before the erasure rate falls below half its no-error value."
+}

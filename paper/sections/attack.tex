@@ -1,0 +1,76 @@
+\section{Attack}
+\label{sec:attack}
+
+\subsection{How an object leaves the output}
+Reading JDT3D's tracking code, the reporting rule is simple. An object appears in the output
+only if its fresh score this frame is at least the reporting threshold $\tau = 0.4$. The
+fresh score is the per-query classification confidence recomputed from the current frame, the
+sigmoid of the detection head's class logit for that query after the spatial-temporal
+reasoning module, not a value inherited from past frames. The carried query contributes its
+position and features, but the score that decides reporting is re-derived each frame. A
+carried query whose fresh score falls below $\tau$ is immediately absent from the output. Its
+state is kept (inactive) for up to $\texttt{max\_age}=7$ frames so the identity can resume,
+but during those frames the object is gone. The attack does not need to delete the query. It
+only needs to hold the fresh score below $\tau$ across the clean frames after the spoof ends.
+
+This vulnerable state is common in benign driving. Matching the clean tracker output to
+ground truth on full validation (the nuScenes tracking matching rule, 2\,m gate), about a
+third of all tracked objects pass through a band within $0.05$ of the threshold at least once
+during their track. That is why the attack is effective and also why a naive detector of
+``low-scoring tracks'' would fire constantly.
+
+\subsection{A ray-constrained decoy}
+A diagnostic attack can move a real car's points rigidly to a new place, but the density then
+no longer matches the range, which a density check would flag. We build a physically plausible
+decoy instead. We model the sensor from a real sweep (per-beam elevation and the azimuth step),
+place a car-sized box ($4.5\times1.9\times1.6$\,m) at the target, and emit a return only where
+a real ray would strike it, using a vectorized ray--oriented-box intersection. We cap the return
+count at a real car's 90th-percentile count for that range, measured on nuScenes, and occlude
+the real points behind the box on the same rays. On validation, a cast car matches a real car's
+beam count and range profile, and the density falls from about $10^3$ returns at 8\,m to a few
+tens at 40\,m, as a real vehicle does.
+
+\subsection{Attack procedure}
+We inject the decoy for $K=10$ sweeps, ending just before a key frame, then stop. From the
+timestamps this spoof spans 0.45--0.50\,s. Injected points then linger in the tracker's 10-sweep
+buffer, so the first \emph{fully} clean tracker input is the key frame 0.5\,s after the last
+modified sweep, and all follow frames are at or after it. The residual we report is therefore
+measured after both the spoof has stopped and the buffer has cleared, the stronger of the two
+possible claims. For each victim we run a query-access search over 39 decoy
+placements around the victim (distance $0$ contributes one placement per orientation, and the
+two nonzero distances $1.5$ and $3$\,m contribute six bearings each, so
+$1{\times}3 + 2{\times}6{\times}3 = 39$)
+and keep the placement that most reduces the victim's \emph{reported} confidence on the clean key
+frames after the attack ends, where a victim no longer reported at all counts as confidence zero.
+The selection objective therefore reads only the tracker's reported output, consistent with the
+query-access (black-box) threat model. The below-threshold fresh score of a suppressed query (used in
+\S\ref{sec:eval} as the \texttt{frames\_below\_active} diagnostic) is recorded only after the
+placement is chosen and is never an input to the search. \S\ref{sec:eval} also reports a
+reduced-knowledge variant that uses a
+single fixed placement for all victims. We split the key frames by the tracker's own 10-sweep
+input buffer: a key frame is \emph{dirty} if its buffer still contains any injected sweep, and
+\emph{follow} if its input is entirely clean. Every erasure number in this paper is measured on
+follow frames, so the effect is carried tracker state and not residual input (and ``follow''
+means after \emph{every} input sweep is clean, not merely after the physical spoof stops, which
+is the stronger claim). The erasure metric is object-level: on each follow frame we search all
+reported boxes of the victim's class, and the victim counts as present only if some box, under
+any track identity, scores at least $\tau$ within 2\,m of its position. A victim is erased when
+no identity reports it, not merely when its original query is suppressed, so the metric also
+accounts for whether a fresh query re-detects the object under a new identity. Victims are
+objects tracked persistently (same identity) across the whole window in the clean run. Within
+each scene they are sampled evenly across the clean-confidence range, so results are reported
+per confidence band, and \S\ref{sec:pop} reweights them to a population rate.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_filmstrip}
+\caption{The attack on a ground-truth-confirmed victim (scene-0969, a motorcycle at 39\,m, LiDAR bird's-eye view,
+the tracker's 10-sweep input). Before the attack the tracker reports the motorcycle (green box,
+fresh score 0.58). A car-sized decoy (orange) is injected at its position for 0.5\,s, then stopped. On the
+clean follow frames LiDAR returns remain at the motorcycle (blue), yet the tracker reports no box (red
+dashed) for three key frames, about 1.5\,s, before it recovers (green, $t=2.1$\,s). The sensor
+input is fully clean throughout the follow frames, so the erasure is carried tracker state, not
+residual input.}
+\label{fig:filmstrip}
+\end{figure*}
+

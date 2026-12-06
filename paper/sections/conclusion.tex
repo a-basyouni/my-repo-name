@@ -1,0 +1,13 @@
+\section{Conclusion}
+\label{sec:conc}
+A brief, ray-constrained LiDAR spoof, within the capability of demonstrated spoofers, can corrupt a query-based tracker's carried state so
+that a tracked two-wheeler is erased from the output for up to three seconds after the attack
+ends, on clean sensor data, and a confirmed real road user for up to 1.5\,s, with a path to a collision demonstrated on a real crossing geometry
+under a blackout as long as the longest track erasures. The
+effect follows from the carry-and-rescore design and is absent from the tracking-by-detection
+baseline we tested. The erased road users are detected too weakly per frame to be reported without
+the carried query, so suppressing it leaves nothing to recover them. The state-hygiene fixes we tested inside the tracker
+are partial or unselective, and an attacker who adapts to coast-time capping recovers most of the erasure it prevents. Redundancy with a
+re-detection paradigm reduces the residual, limited by the second detector's recall and paid for in precision. As query-based perception
+becomes standard, the error that outlives the attack is a quantity worth defending.
+

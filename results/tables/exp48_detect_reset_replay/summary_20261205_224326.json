@@ -1,0 +1,19 @@
+{
+  "timestamp": "20261205_224326",
+  "scenes": [
+    "scene-0969",
+    "scene-0100",
+    "scene-0629"
+  ],
+  "n": 3,
+  "detection_coverage": 1.0,
+  "detection_coverage_in_gate": 0.0,
+  "mean_noDef": 3.67,
+  "mean_detReset": 4.0,
+  "mean_oracleReset": 4.0,
+  "erased_noDef": 3,
+  "erased_detReset": 3,
+  "erased_oracleReset": 3,
+  "recovered_by_detReset": 0,
+  "recovered_by_oracleReset": 0
+}

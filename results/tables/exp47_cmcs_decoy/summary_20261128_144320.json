@@ -1,0 +1,8 @@
+{
+  "timestamp": "20261128_144320",
+  "n_victims": 28,
+  "decoy_flag_rate": 0.929,
+  "n_in_frontal_gate": 0,
+  "gated_flag_rate": 0.0,
+  "note": "Real MotionNet + CMCS box-check on OUR known decoy. flagged=inconsistent (detected)."
+}

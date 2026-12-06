@@ -1,0 +1,21 @@
+{
+  "timestamp": "20261130_203727",
+  "n_victims": 28,
+  "voxel_size": [
+    0.075,
+    0.075,
+    0.2
+  ],
+  "original": {
+    "per_sweep": 66.45,
+    "stacked": 664.46,
+    "unique_voxels": 194.39
+  },
+  "coherent": {
+    "per_sweep": 59.89,
+    "stacked": 598.86,
+    "unique_voxels": 59.71
+  },
+  "mean_voxel_ratio_coh_over_orig": 0.28,
+  "note": "Per-sweep points are comparable between decoys; the coherent decoy reuses world-fixed points, so after ego-compensation into the attack-key frame it occupies far fewer UNIQUE voxels than the resampled original. If coherent unique_voxels << original, the coherent decoy's reduced potency conflates temporal coherence with a smaller effective distinct-return budget delivered to the voxelizer."
+}

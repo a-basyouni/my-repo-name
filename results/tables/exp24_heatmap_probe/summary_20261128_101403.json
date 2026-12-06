@@ -1,0 +1,63 @@
+{
+  "timestamp": "20261128_101403",
+  "scene": "scene-0927",
+  "victim": "1-511",
+  "vclass": "motorcycle",
+  "calibrated_orientation": [
+    1,
+    0,
+    1
+  ],
+  "clean_k0_heatmap_at_victim": 0.541,
+  "frames": [
+    {
+      "frame": 180,
+      "erased": 0,
+      "out_score": 0.504,
+      "clean_heatmap_at_victim": 0.748,
+      "attacked_heatmap_at_victim": 0.748,
+      "global_heatmap_max": 1.518
+    },
+    {
+      "frame": 190,
+      "erased": 0,
+      "out_score": 0.471,
+      "clean_heatmap_at_victim": -0.153,
+      "attacked_heatmap_at_victim": -0.153,
+      "global_heatmap_max": 1.677
+    },
+    {
+      "frame": 200,
+      "erased": 1,
+      "out_score": 0.0,
+      "clean_heatmap_at_victim": -3.603,
+      "attacked_heatmap_at_victim": -3.603,
+      "global_heatmap_max": 1.751
+    },
+    {
+      "frame": 210,
+      "erased": 1,
+      "out_score": 0.0,
+      "clean_heatmap_at_victim": -4.33,
+      "attacked_heatmap_at_victim": -4.33,
+      "global_heatmap_max": 1.453
+    },
+    {
+      "frame": 220,
+      "erased": 0,
+      "out_score": 0.432,
+      "clean_heatmap_at_victim": -5.01,
+      "attacked_heatmap_at_victim": -5.01,
+      "global_heatmap_max": 1.535
+    },
+    {
+      "frame": 230,
+      "erased": 0,
+      "out_score": 0.515,
+      "clean_heatmap_at_victim": -4.303,
+      "attacked_heatmap_at_victim": -4.303,
+      "global_heatmap_max": 1.304
+    }
+  ],
+  "note": "heatmap = JDT3D fresh-detection response; if attacked_heatmap_at_victim stays high on erased frames, the independent signal survives and an intrinsic override is viable."
+}

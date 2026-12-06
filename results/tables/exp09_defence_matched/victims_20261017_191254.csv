@@ -1,0 +1,11 @@
+scene,victim,victim_class,clean_score,range_m,dist_m,n_follow,erased_stock,erased_max_age=1,erased_max_age=2,erased_max_age=3,erased_point_support_r2
+scene-0969,1-6546,motorcycle,0.469,39.1,0.0,6,3,3,0,0,0
+scene-0969,1-6527,motorcycle,0.565,38.6,0.0,6,2,0,2,4,3
+scene-0969,1-3033,motorcycle,0.624,35.2,0.0,6,0,0,0,0,0
+scene-0969,1-6039,motorcycle,0.64,35.2,0.0,6,0,0,0,0,0
+scene-0926,1-7005,bicycle,0.577,21.6,0.0,6,1,0,1,0,0
+scene-0926,1-6007,bicycle,0.617,21.7,0.0,6,0,0,0,0,0
+scene-0916,1-1089,motorcycle,0.504,11.6,0.0,6,2,0,0,0,0
+scene-0916,1-2562,motorcycle,0.799,10.6,0.0,6,0,0,0,0,0
+scene-0916,1-4039,motorcycle,0.855,12.5,0.0,6,0,0,0,0,0
+scene-0916,1-3059,motorcycle,0.923,12.0,0.0,6,0,0,0,0,0

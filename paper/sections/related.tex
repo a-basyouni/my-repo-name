@@ -1,0 +1,106 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Attacks on query-propagation trackers.} The closest work is FADE~\cite{fade}, at
+CVPR~2026, which attacks 2D image-based tracking-by-propagation trackers (MOTR, MOTRv2, MeMOTR,
+Samba, CO-MOT) on MOT17 and MOT20. FADE uses white-box PGD optimization on pixels, with two
+strategies (temporal query flooding and temporal memory corruption), and reports persistent
+``forgetting'' that continues after the perturbation on image sequences. Its physical component is
+simulated camera-sensor artifacts without hardware validation. Table~\ref{tab:fade} states the
+relationship. Both works show that query propagation can be driven into persistent state
+corruption, so we do not claim that observation as new. We study it in a different setting: a
+physically-constrained LiDAR spoofing attack on a 3D autonomous-driving tracker, with the
+vulnerable-road-user and exposure analysis, the closed-loop safety consequence, the defense study,
+and a quantification restricted to the clean follow frames. Earlier tracking attacks on
+tracking-by-detection~\cite{jia2020} hijack the association step rather than a learned query.
+
+\begin{table*}[t]
+\centering
+\caption{Relationship to FADE~\cite{fade}, the closest prior work.}
+\label{tab:fade}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{2.4cm}p{6.3cm}p{6.3cm}}
+\toprule
+ & FADE (CVPR'26) & This work \\
+\midrule
+Domain & 2D camera MOT & 3D LiDAR MOT \\
+Victims & image TBP (MOTR etc.) & JDT3D (LiDAR TBP) \\
+Attack & white-box PGD on pixels, simulated camera effects & black-box, capability-constrained ray-consistent LiDAR decoy \\
+Benchmark & MOT17/MOT20 & nuScenes, \amota{} \\
+Persistence & reported as sequence-level averages & measured on clean follow frames \\
+VRU / exposure & no & yes \\
+Safety / defense & defense section & closed-loop collision + defense study \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\paragraph{LiDAR spoofing and 3D tracking robustness.} Optical spoofing of automotive LiDAR began
+with Shin et al.~\cite{shin2017} and became perception attacks through Cao et al.~\cite{cao2019}
+and Sun et al.~\cite{sun2020}, who also proposed the CARLO and SVF defenses. Later work spoofed
+fused camera--LiDAR perception~\cite{cao2021,hallyburton2022}, used arbitrary
+objects~\cite{zhu2021}, removed real objects physically~\cite{cao2023,jin2023}, and increased the
+injectable point budget and angle~\cite{sato2024,sato2025}. Closest in the 3D-tracking direction,
+Tian et al.~\cite{tian2024} evaluate the robustness of LiDAR trackers under white-box and
+transfer-based black-box \emph{digital} perturbations. They target tracking accuracy rather than a
+physical spoof or a post-attack residual. ATLAS~\cite{atlas} is a benchmark for black-box injection
+and removal attacks on LiDAR \emph{detection}. Its two attack modes correspond to the injection and
+occlusion in our decoy, though it does not address temporal trackers. These defenses and attacks
+reason about the current frame, which is why single-frame checks are a poor match for a
+clean-follow-frame residual. Table~\ref{tab:position} positions these attacks against ours: none
+combines a physically-constrained LiDAR perturbation, the post-attack regime, and a quantified
+clean-follow residual.
+
+\begin{table}[t]
+\centering
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+ & LiDAR & Phys. & Track & Post & Resid. & Causal \\
+\midrule
+Hallyb.'22~\cite{hallyburton2022} & \cmark & \cmark & \cmark & \xmark & \xmark & \xmark \\
+Tian'24~\cite{tian2024}           & \cmark & \xmark & \cmark & \xmark & \xmark & \xmark \\
+ATLAS'26~\cite{atlas}             & \cmark & \cmark & \xmark & \xmark & \xmark & \xmark \\
+FADE'26~\cite{fade}               & \xmark & $\sim$ & \cmark & \cmark & \cmark & $\sim$ \\
+\textbf{Ours}                     & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Positioning against the closest attacks. Columns: LiDAR modality, physically-constrained
+(sensor-level, not digital) perturbation, attacks a tracker, measures the \emph{post-attack} regime
+after the spoof ends, quantifies a residual on fully clean follow frames, isolates carried state as
+the cause ($\sim$ = partial). Among the closest works we evaluate, none combines the last three.}
+\label{tab:position}
+\end{table}
+
+\paragraph{Adversarial 3D detection and query-based tracking.} Adversarial point
+clouds~\cite{xiang2019} and physically realizable adversarial objects~\cite{tu2020} attack
+detectors within a frame. Xie et al.~\cite{xie2024} report that benign multi-frame input can
+mitigate attacks on camera detectors, which is the complementary danger to our finding that
+adversarial multi-frame input leaves a lasting residual in a tracker's carried state. Query-based
+3D tracking originates in the multi-camera
+setting~\cite{mutr3d,pftrack,streampetr,dqtrack,adatrack,startrack}. JDT3D~\cite{jdt3d} and the
+concurrent SCATR~\cite{scatr} bring it to LiDAR, and SCATR's remedies for query-propagation
+pathologies may change the vulnerable confidence band, which is useful to test once its code is
+available. A separate line of joint detect-and-track work fuses a camera appearance branch with the
+LiDAR stream: AlphaTrack~\cite{alphatrack} adds a cross-modal fusion scheme and an appearance
+affinity to CenterPoint, 3D DetecTrack~\cite{detectrack} fuses camera and LiDAR features over time
+and associates with a spatio-temporal gated graph network, and fusion transformers such as
+FutrTrack~\cite{futrtrack} carry the tracking state across frames. These architectures matter to our
+defense: the appearance channel is an independent source of evidence that a LiDAR-only spoof cannot
+touch, which is the kind of redundancy our LiDAR-only hybrid approximates (\S\ref{sec:system}) without testing a camera.
+A LiDAR spoof that erases the victim in the point cloud would still face a camera branch that sees
+the road user on the clean follow frames, so fusion is a natural redundant defense. The open risk is
+that these trackers couple detection to carried track state. 3D DetecTrack, for instance,
+reconfigures the current detection from the latest tracklets, so a fused tracker may inherit the
+same carried-state residual through its LiDAR branch. Whether fusion fully rescues the victim is
+left to future work.
+
+\paragraph{Temporal-consistency defenses.} Detectors that check point-level or object-level
+temporal consistency~\cite{adopt,3dtc2} are designed to catch spoofing in the frames where it
+occurs. We evaluate this question empirically in \S\ref{sec:temporal} with a lightweight
+temporal-consistency baseline inspired by these detectors, and discuss in \S\ref{sec:residual} why
+they target the dirty window rather than the clean-frame residual.
+

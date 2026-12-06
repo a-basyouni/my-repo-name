@@ -1,0 +1,51 @@
+{
+  "timestamp": "20261013_161508",
+  "scenes": [
+    "scene-0103",
+    "scene-0916"
+  ],
+  "official_results": "/home/abdallah/code/_runs/jdt3d_official_mini/tracking/pred_instances_3d/results_nusc_tracking.json",
+  "official_metrics_from_log": {
+    "amota": 0.727,
+    "amotp": 0.645,
+    "recall": 0.757,
+    "mota": 0.722,
+    "motp": 0.299,
+    "ids": 7,
+    "frag": 4,
+    "tp": 2931,
+    "fp": 134,
+    "fn": 731
+  },
+  "our_metrics": {
+    "amota": 0.7403,
+    "amotp": 0.5932,
+    "recall": 0.7692,
+    "mota": 0.7343,
+    "motp": 0.2903,
+    "ids": 8.0,
+    "frag": 4.0,
+    "tp": 2971.0,
+    "fp": 153.0,
+    "fn": 690.0
+  },
+  "box_comparison": {
+    "frames": 81,
+    "frames_in_ours": 81,
+    "official_boxes": 3281,
+    "our_boxes": 3541,
+    "official_boxes_matched_in_ours": 3087,
+    "share_matched": 0.9409,
+    "centre_distance_m": {
+      "median": 0.0422,
+      "p95": 0.2723,
+      "max": 0.4999
+    },
+    "score_difference": {
+      "median": 0.0064,
+      "p95": 0.082,
+      "max": 0.4499
+    },
+    "track_id_disagreements": 17
+  }
+}

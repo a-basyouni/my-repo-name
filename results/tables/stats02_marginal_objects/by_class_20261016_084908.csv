@@ -1,0 +1,9 @@
+cls,boxes,share_missed,share_below_active,share_marginal,share_near,share_confident,instances,instances_tracked,share_tracked_instances_ever_marginal,median_marginal_frames_per_tracked_instance
+bicycle,1824,0.3207,0.0,0.0329,0.0395,0.6069,156,126,0.3175,0.0
+bus,2062,0.1416,0.0,0.0131,0.015,0.8303,108,105,0.1714,0.0
+car,53043,0.1555,0.0,0.0291,0.0372,0.7781,3697,3272,0.3133,0.0
+motorcycle,1855,0.228,0.0,0.0334,0.0426,0.696,132,119,0.3193,0.0
+pedestrian,23500,0.1849,0.0,0.042,0.0476,0.7256,1702,1493,0.4092,0.0
+trailer,2331,0.3574,0.0,0.0103,0.0262,0.6062,133,94,0.1702,0.0
+truck,9260,0.3228,0.0,0.0309,0.0354,0.6109,542,424,0.3868,0.0
+all,93875,0.1887,0.0,0.0319,0.039,0.7404,6470,5633,0.3394,0.0

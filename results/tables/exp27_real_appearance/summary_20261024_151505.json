@@ -1,0 +1,22 @@
+{
+  "timestamp": "20261024_151505",
+  "thresh_m": 0.3,
+  "n_car_boxes": 4578,
+  "entering": {
+    "n": 6,
+    "inconsistency_mean": 0.249,
+    "inconsistency_median": 0.228,
+    "frac_flagged": 0.167
+  },
+  "persisting": {
+    "n": 4572,
+    "inconsistency_mean": 0.087,
+    "inconsistency_median": 0.019,
+    "frac_flagged": 0.048
+  },
+  "decoy_reference": {
+    "appearance": 0.985,
+    "persistence": 0.2
+  },
+  "note": "Real GT vehicles, same ADoPT-style detector/metric as exp_26. If entering real cars match the decoy appearance (~0.9+) and persisting cars match decoy persistence (~0.2), the decoy is indistinguishable from benign appearances, so detect-and-reset keyed to temporal inconsistency fires on every entering object."
+}

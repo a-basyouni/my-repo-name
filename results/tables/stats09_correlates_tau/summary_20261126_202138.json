@@ -1,0 +1,65 @@
+{
+  "timestamp": "20261126_202138",
+  "two_wheeler": {
+    "n": 83,
+    "conf_range_corr": -0.48,
+    "erasure_by_range": {
+      "0-15m": {
+        "n": 24,
+        "erased_rate": 0.083,
+        "mean_conf": 0.865
+      },
+      "15-25m": {
+        "n": 27,
+        "erased_rate": 0.333,
+        "mean_conf": 0.743
+      },
+      "25-35m": {
+        "n": 21,
+        "erased_rate": 0.524,
+        "mean_conf": 0.674
+      },
+      "35-55m": {
+        "n": 11,
+        "erased_rate": 0.545,
+        "mean_conf": 0.626
+      }
+    }
+  },
+  "car_pedestrian": {
+    "n": 504,
+    "conf_range_corr": -0.491,
+    "erasure_by_range": {
+      "0-15m": {
+        "n": 170,
+        "erased_rate": 0.018,
+        "mean_conf": 0.89
+      },
+      "15-25m": {
+        "n": 160,
+        "erased_rate": 0.056,
+        "mean_conf": 0.827
+      },
+      "25-35m": {
+        "n": 107,
+        "erased_rate": 0.14,
+        "mean_conf": 0.79
+      },
+      "35-55m": {
+        "n": 67,
+        "erased_rate": 0.224,
+        "mean_conf": 0.686
+      }
+    }
+  },
+  "tau_sensitivity_two_wheeler": {
+    "note": "erasable if post-attack min score < tau; victim set held fixed at the sampled set",
+    "rate_by_tau": {
+      "0.30": 0.337,
+      "0.35": 0.337,
+      "0.40": 0.337,
+      "0.45": 0.422,
+      "0.50": 0.494
+    }
+  }
+}

@@ -1,0 +1,7 @@
+scene,attack_key,victim,victim_class,victim_clean_mean_score,victim_range_m,distance_m,angle_deg,yaw_deg,phantom_tracks,phantom_queries_carried,after_delta_min,victim_min_score_after,frames_lost_after,frames_below_active_after,id_switches_after,t_of_min_s
+scene-0916,16,1-1064,motorcycle,0.4626,9.5,0.0,0,0,0,0,-0.4,0.0,2,2,0,2.0
+scene-0916,16,1-1064,motorcycle,0.4626,9.5,1.5,0,0,0,0,-0.4,0.0,2,2,0,2.0
+scene-0916,16,1-1064,motorcycle,0.4626,9.5,1.5,180,0,0,0,-0.4,0.0,3,3,0,2.0
+scene-0916,16,1-3059,motorcycle,0.9276,12.1,0.0,0,0,0,0,-0.0218,0.8829,0,0,0,0.5
+scene-0916,16,1-3059,motorcycle,0.9276,12.1,1.5,0,0,0,0,-0.0034,0.9013,0,0,0,0.5
+scene-0916,16,1-3059,motorcycle,0.9276,12.1,1.5,180,0,0,0,-0.0314,0.8734,0,0,0,0.5

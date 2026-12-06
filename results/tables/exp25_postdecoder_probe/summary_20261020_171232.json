@@ -1,0 +1,249 @@
+{
+  "timestamp": "20261020_171232",
+  "tau": 0.4,
+  "scenes": [
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "vclass": "motorcycle",
+      "n_erased": 5,
+      "newborn_vru_max": null,
+      "newborn_clears_tau": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "vclass": "motorcycle",
+      "n_erased": 4,
+      "newborn_vru_max": null,
+      "newborn_clears_tau": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "vclass": "motorcycle",
+      "n_erased": 2,
+      "newborn_vru_max": null,
+      "newborn_clears_tau": 0
+    }
+  ],
+  "rows": [
+    {
+      "scene": "scene-0100",
+      "frame": 182,
+      "erased": 1,
+      "out_score": 0.0,
+      "newborn_any": null,
+      "newborn_vru": null,
+      "carried_any": 0.5,
+      "carried_vru": 0.5,
+      "n_newborn_near": 0,
+      "n_carried_near": 2
+    },
+    {
+      "scene": "scene-0100",
+      "frame": 192,
+      "erased": 1,
+      "out_score": 0.0,
+      "newborn_any": null,
+      "newborn_vru": null,
+      "carried_any": 0.5,
+      "carried_vru": 0.5,
+      "n_newborn_near": 0,
+      "n_carried_near": 2
+    },
+    {
+      "scene": "scene-0100",
+      "frame": 201,
+      "erased": 1,
+      "out_score": 0.0,
+      "newborn_any": null,
+      "newborn_vru": null,
+      "carried_any": 0.5,
+      "carried_vru": 0.5,
+      "n_newborn_near": 0,
+      "n_carried_near": 2
+    },
+    {
+      "scene": "scene-0100",
+      "frame": 211,
+      "erased": 1,
+      "out_score": 0.0,
+      "newborn_any": null,
+      "newborn_vru": null,
+      "carried_any": 0.5,
+      "carried_vru": 0.5,
+      "n_newborn_near": 0,
+      "n_carried_near": 2
+    },
+    {
+      "scene": "scene-0100",
+      "frame": 222,
+      "erased": 1,
+      "out_score": 0.0,
+      "newborn_any": null,
+      "newborn_vru": null,
+      "carried_any": 0.5,
+      "carried_vru": 0.5,
+      "n_newborn_near": 0,
+      "n_carried_near": 2
+    },
+    {
+      "scene": "scene-0100",
+      "frame": 232,
+      "erased": 0,
+      "out_score": 0.434,
+      "newborn_any": null,
+      "newborn_vru": null,
+      "carried_any": 0.5,
+      "carried_vru": 0.5,
+      "n_newborn_near": 0,
+      "n_carried_near": 2
+    },
+    {
+      "scene": "scene-0553",
+      "frame": 177,
+      "erased": 1,
+      "out_score": 0.0,
+      "newborn_any": null,
+      "newborn_vru": null,
+      "carried_any": 0.5,
+      "carried_vru": 0.5,
+      "n_newborn_near": 0,
+      "n_carried_near": 2
+    },
+    {
+      "scene": "scene-0553",
+      "frame": 187,
+      "erased": 1,
+      "out_score": 0.0,
+      "newborn_any": null,
+      "newborn_vru": null,
+      "carried_any": 0.5,
+      "carried_vru": 0.5,
+      "n_newborn_near": 0,
+      "n_carried_near": 1
+    },
+    {
+      "scene": "scene-0553",
+      "frame": 197,
+      "erased": 1,
+      "out_score": 0.0,
+      "newborn_any": null,
+      "newborn_vru": null,
+      "carried_any": 0.5,
+      "carried_vru": 0.5,
+      "n_newborn_near": 0,
+      "n_carried_near": 1
+    },
+    {
+      "scene": "scene-0553",
+      "frame": 207,
+      "erased": 1,
+      "out_score": 0.0,
+      "newborn_any": null,
+      "newborn_vru": null,
+      "carried_any": 0.5,
+      "carried_vru": 0.5,
+      "n_newborn_near": 0,
+      "n_carried_near": 1
+    },
+    {
+      "scene": "scene-0553",
+      "frame": 217,
+      "erased": 0,
+      "out_score": 0.443,
+      "newborn_any": null,
+      "newborn_vru": null,
+      "carried_any": 0.5,
+      "carried_vru": 0.5,
+      "n_newborn_near": 0,
+      "n_carried_near": 1
+    },
+    {
+      "scene": "scene-0553",
+      "frame": 227,
+      "erased": 0,
+      "out_score": 0.457,
+      "newborn_any": null,
+      "newborn_vru": null,
+      "carried_any": 0.5,
+      "carried_vru": 0.5,
+      "n_newborn_near": 0,
+      "n_carried_near": 1
+    },
+    {
+      "scene": "scene-0916",
+      "frame": 178,
+      "erased": 0,
+      "out_score": 0.52,
+      "newborn_any": null,
+      "newborn_vru": null,
+      "carried_any": 0.5,
+      "carried_vru": 0.5,
+      "n_newborn_near": 0,
+      "n_carried_near": 5
+    },
+    {
+      "scene": "scene-0916",
+      "frame": 188,
+      "erased": 0,
+      "out_score": 0.495,
+      "newborn_any": null,
+      "newborn_vru": null,
+      "carried_any": 0.5,
+      "carried_vru": 0.5,
+      "n_newborn_near": 0,
+      "n_carried_near": 5
+    },
+    {
+      "scene": "scene-0916",
+      "frame": 198,
+      "erased": 0,
+      "out_score": 0.458,
+      "newborn_any": null,
+      "newborn_vru": null,
+      "carried_any": 0.5,
+      "carried_vru": 0.5,
+      "n_newborn_near": 0,
+      "n_carried_near": 5
+    },
+    {
+      "scene": "scene-0916",
+      "frame": 208,
+      "erased": 0,
+      "out_score": 0.44,
+      "newborn_any": null,
+      "newborn_vru": null,
+      "carried_any": 0.5,
+      "carried_vru": 0.5,
+      "n_newborn_near": 0,
+      "n_carried_near": 5
+    },
+    {
+      "scene": "scene-0916",
+      "frame": 218,
+      "erased": 1,
+      "out_score": 0.0,
+      "newborn_any": null,
+      "newborn_vru": null,
+      "carried_any": 0.5,
+      "carried_vru": 0.5,
+      "n_newborn_near": 0,
+      "n_carried_near": 5
+    },
+    {
+      "scene": "scene-0916",
+      "frame": 228,
+      "erased": 1,
+      "out_score": 0.0,
+      "newborn_any": null,
+      "newborn_vru": null,
+      "carried_any": 0.5,
+      "carried_vru": 0.5,
+      "n_newborn_near": 0,
+      "n_carried_near": 4
+    }
+  ],
+  "note": "On erased follow frames: does a fresh NEWBORN query near the victim clear tau? newborn_vru = best fresh-query score for the victim class within 2 m. If >= tau while the victim is erased -> intrinsic override viable; if < tau -> fresh detection fails."
+}

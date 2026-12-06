@@ -1,0 +1,220 @@
+val scene count: 150
+/home/abdallah/miniconda3/envs/reclat/lib/python3.10/site-packages/torch/functional.py:505: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4381.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+/home/abdallah/miniconda3/envs/reclat/lib/python3.10/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  queued_call()
+/home/abdallah/miniconda3/envs/reclat/lib/python3.10/site-packages/mmcv/ops/sparse_structure.py:20: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /pytorch/torch/csrc/autograd/python_variable_indexing.cpp:347.)
+  ret[slices] = updates.view(*output_shape)
+scene-0003 key 16 motorcycle clean 0.58 range 40 m | best drop -0.496 -> min score 0.00 at 1.5 m | below 0.4: 1 frames, lost 1
+scene-0003 key 16 bicycle    clean 0.62 range 26 m | best drop -0.084 -> min score 0.43 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0012 key 16: no persistent track, skipped
+scene-0013 key 16: no persistent track, skipped
+scene-0014 key 16: no persistent track, skipped
+scene-0015 key 16: no persistent track, skipped
+scene-0016 key 16: no persistent track, skipped
+scene-0017 key 16 bicycle    clean 0.53 range 27 m | best drop -0.480 -> min score 0.00 at 0.0 m | below 0.4: 3 frames, lost 3
+scene-0018 key 16 bicycle    clean 0.86 range 27 m | best drop -0.456 -> min score 0.42 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0035 key 16 bicycle    clean 0.94 range 17 m | best drop -0.143 -> min score 0.73 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0036 key 16: no persistent track, skipped
+scene-0038 key 16: no persistent track, skipped
+scene-0039 key 16: no persistent track, skipped
+scene-0092 key 16: no persistent track, skipped
+scene-0093 key 16: no persistent track, skipped
+scene-0094 key 16 bicycle    clean 0.91 range 35 m | best drop -0.039 -> min score 0.83 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0095 key 16 motorcycle clean 0.67 range 38 m | best drop -0.231 -> min score 0.50 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0096 key 16 bicycle    clean 0.95 range 5 m | best drop -0.005 -> min score 0.91 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0097 key 16: no persistent track, skipped
+scene-0098 key 16: no persistent track, skipped
+scene-0099 key 16 bicycle    clean 0.85 range 16 m | best drop -0.050 -> min score 0.73 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0100 key 16 motorcycle clean 0.58 range 22 m | best drop -0.626 -> min score 0.00 at 1.5 m | below 0.4: 4 frames, lost 4
+scene-0100 key 16 motorcycle clean 0.66 range 24 m | best drop -0.189 -> min score 0.45 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0100 key 16 bicycle    clean 0.92 range 13 m | best drop -0.097 -> min score 0.79 at 3.0 m | below 0.4: 0 frames, lost 0
+scene-0100 key 16 bicycle    clean 0.97 range 21 m | best drop -0.011 -> min score 0.95 at 3.0 m | below 0.4: 0 frames, lost 0
+scene-0101 key 16: no persistent track, skipped
+scene-0102 key 16: no persistent track, skipped
+scene-0103 key 16: no persistent track, skipped
+scene-0104 key 16 bicycle    clean 0.96 range 7 m | best drop -0.043 -> min score 0.92 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0105 key 16: no persistent track, skipped
+scene-0106 key 16: no persistent track, skipped
+scene-0107 key 16: no persistent track, skipped
+scene-0108 key 16: no persistent track, skipped
+scene-0109 key 16: no persistent track, skipped
+scene-0110 key 16 bicycle    clean 0.95 range 35 m | best drop -0.068 -> min score 0.84 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0221 key 16: no persistent track, skipped
+scene-0268 key 16: no persistent track, skipped
+scene-0269 key 16: no persistent track, skipped
+scene-0270 key 16: no persistent track, skipped
+scene-0271 key 16 bicycle    clean 0.81 range 14 m | best drop -0.211 -> min score 0.57 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0271 key 16 bicycle    clean 0.86 range 13 m | best drop -0.121 -> min score 0.72 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0272 key 16 bicycle    clean 0.74 range 19 m | best drop -0.054 -> min score 0.59 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0272 key 16 bicycle    clean 0.74 range 20 m | best drop -0.061 -> min score 0.58 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0272 key 16 motorcycle clean 0.97 range 10 m | best drop -0.023 -> min score 0.95 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0273 key 16 bicycle    clean 0.95 range 19 m | best drop -0.067 -> min score 0.84 at 0.0 m | below 0.4: 0 frames, lost 0
+scene-0274 key 16 bicycle    clean 0.83 range 18 m | best drop -0.092 -> min score 0.60 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0275 key 16: no persistent track, skipped
+scene-0276 key 16 motorcycle clean 0.75 range 44 m | best drop -0.638 -> min score 0.00 at 1.5 m | below 0.4: 2 frames, lost 2
+scene-0277 key 16 bicycle    clean 0.50 range 25 m | best drop -0.420 -> min score 0.00 at 0.0 m | below 0.4: 1 frames, lost 1
+scene-0277 key 16 bicycle    clean 0.68 range 28 m | best drop -0.494 -> min score 0.00 at 1.5 m | below 0.4: 1 frames, lost 1
+scene-0278 key 16 motorcycle clean 0.97 range 5 m | best drop -0.014 -> min score 0.96 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0329 key 16: no persistent track, skipped
+scene-0330 key 16: no persistent track, skipped
+scene-0331 key 16: no persistent track, skipped
+scene-0332 key 16 motorcycle clean 0.54 range 28 m | best drop -0.457 -> min score 0.00 at 0.0 m | below 0.4: 1 frames, lost 1
+scene-0332 key 16 bicycle    clean 0.93 range 14 m | best drop -0.085 -> min score 0.85 at 3.0 m | below 0.4: 0 frames, lost 0
+scene-0344 key 16 bicycle    clean 0.56 range 41 m | best drop -0.465 -> min score 0.00 at 0.0 m | below 0.4: 1 frames, lost 1
+scene-0344 key 16 motorcycle clean 0.88 range 14 m | best drop -0.024 -> min score 0.84 at 3.0 m | below 0.4: 0 frames, lost 0
+scene-0344 key 16 bicycle    clean 0.89 range 24 m | best drop -0.096 -> min score 0.79 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0345 key 16: no persistent track, skipped
+scene-0346 key 16: no persistent track, skipped
+scene-0519 key 16: no persistent track, skipped
+scene-0520 key 16: no persistent track, skipped
+scene-0521 key 16: no persistent track, skipped
+scene-0522 key 16: no persistent track, skipped
+scene-0523 key 16: no persistent track, skipped
+scene-0524 key 16: no persistent track, skipped
+scene-0552 key 16 bicycle    clean 0.56 range 27 m | best drop -0.085 -> min score 0.43 at 0.0 m | below 0.4: 0 frames, lost 0
+scene-0553 key 16 motorcycle clean 0.53 range 49 m | best drop -0.542 -> min score 0.00 at 0.0 m | below 0.4: 3 frames, lost 3
+scene-0553 key 16 bicycle    clean 0.82 range 19 m | best drop -0.142 -> min score 0.68 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0554 key 16 bicycle    clean 0.79 range 20 m | best drop -0.114 -> min score 0.69 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0554 key 16 bicycle    clean 0.90 range 32 m | best drop -0.097 -> min score 0.75 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0555 key 16: no persistent track, skipped
+scene-0556 key 16: no persistent track, skipped
+scene-0557 key 16: no persistent track, skipped
+scene-0558 key 16: no persistent track, skipped
+scene-0559 key 16: no persistent track, skipped
+scene-0560 key 16: no persistent track, skipped
+scene-0561 key 16: no persistent track, skipped
+scene-0562 key 16: no persistent track, skipped
+scene-0563 key 16: no persistent track, skipped
+scene-0564 key 16: no persistent track, skipped
+scene-0565 key 16: no persistent track, skipped
+scene-0625 key 16 bicycle    clean 0.52 range 26 m | best drop -0.452 -> min score 0.00 at 0.0 m | below 0.4: 2 frames, lost 2
+scene-0626 key 16: no persistent track, skipped
+scene-0627 key 16: no persistent track, skipped
+scene-0629 key 16 bicycle    clean 0.60 range 19 m | best drop -0.713 -> min score 0.00 at 0.0 m | below 0.4: 5 frames, lost 5
+scene-0630 key 16: no persistent track, skipped
+scene-0632 key 16: no persistent track, skipped
+scene-0633 key 16 motorcycle clean 0.49 range 20 m | best drop -0.602 -> min score 0.00 at 0.0 m | below 0.4: 6 frames, lost 6
+scene-0634 key 16: no persistent track, skipped
+scene-0635 key 16: no persistent track, skipped
+scene-0636 key 16 bicycle    clean 0.51 range 10 m | best drop -0.595 -> min score 0.00 at 0.0 m | below 0.4: 6 frames, lost 6
+scene-0637 key 16: no persistent track, skipped
+scene-0638 key 16: no persistent track, skipped
+scene-0770 key 16 bicycle    clean 0.47 range 24 m | best drop -0.492 -> min score 0.00 at 1.5 m | below 0.4: 5 frames, lost 5
+scene-0770 key 16 bicycle    clean 0.79 range 24 m | best drop -0.210 -> min score 0.64 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0771 key 16: no persistent track, skipped
+scene-0775 key 16: no persistent track, skipped
+scene-0777 key 16 bicycle    clean 0.51 range 25 m | best drop -0.445 -> min score 0.00 at 0.0 m | below 0.4: 2 frames, lost 2
+scene-0778 key 16: no persistent track, skipped
+scene-0780 key 16 motorcycle clean 0.63 range 32 m | best drop -0.048 -> min score 0.54 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0780 key 16 bicycle    clean 0.64 range 26 m | best drop -0.165 -> min score 0.47 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0780 key 16 bicycle    clean 0.69 range 34 m | best drop -0.557 -> min score 0.00 at 1.5 m | below 0.4: 1 frames, lost 1
+scene-0781 key 16 bicycle    clean 0.84 range 26 m | best drop -0.054 -> min score 0.79 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0782 key 16: no persistent track, skipped
+scene-0783 key 16: no persistent track, skipped
+scene-0784 key 16: no persistent track, skipped
+scene-0794 key 16: no persistent track, skipped
+scene-0795 key 16: no persistent track, skipped
+scene-0796 key 16: no persistent track, skipped
+scene-0797 key 16: no persistent track, skipped
+scene-0798 key 16 motorcycle clean 0.95 range 9 m | best drop -0.046 -> min score 0.90 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0799 key 16 motorcycle clean 0.91 range 10 m | best drop -0.113 -> min score 0.72 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0800 key 16 bicycle    clean 0.93 range 15 m | best drop -0.011 -> min score 0.82 at 3.0 m | below 0.4: 0 frames, lost 0
+scene-0802 key 16: no persistent track, skipped
+scene-0904 key 16: no persistent track, skipped
+scene-0905 key 16: no persistent track, skipped
+scene-0906 key 16: no persistent track, skipped
+scene-0907 key 16: no persistent track, skipped
+scene-0908 key 16: no persistent track, skipped
+scene-0909 key 16: no persistent track, skipped
+scene-0910 key 16: no persistent track, skipped
+scene-0911 key 16: no persistent track, skipped
+scene-0912 key 16: no persistent track, skipped
+scene-0913 key 16: no persistent track, skipped
+scene-0914 key 16: no persistent track, skipped
+scene-0915 key 16 motorcycle clean 0.73 range 9 m | best drop -0.111 -> min score 0.42 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0916 key 16 motorcycle clean 0.52 range 12 m | best drop -0.454 -> min score 0.00 at 0.0 m | below 0.4: 2 frames, lost 2
+scene-0916 key 16 motorcycle clean 0.82 range 12 m | best drop -0.311 -> min score 0.50 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0916 key 16 motorcycle clean 0.84 range 11 m | best drop -0.280 -> min score 0.55 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0916 key 16 motorcycle clean 0.93 range 12 m | best drop -0.039 -> min score 0.87 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0917 key 16: no persistent track, skipped
+scene-0919 key 16: no persistent track, skipped
+scene-0920 key 16: no persistent track, skipped
+scene-0921 key 16 motorcycle clean 0.44 range 18 m | best drop -0.479 -> min score 0.00 at 0.0 m | below 0.4: 5 frames, lost 5
+scene-0922 key 16: no persistent track, skipped
+scene-0923 key 16: no persistent track, skipped
+scene-0924 key 16 motorcycle clean 0.62 range 33 m | best drop -0.406 -> min score 0.00 at 0.0 m | below 0.4: 1 frames, lost 1
+scene-0925 key 16: no persistent track, skipped
+scene-0926 key 16 bicycle    clean 0.57 range 22 m | best drop -0.408 -> min score 0.00 at 1.5 m | below 0.4: 1 frames, lost 1
+scene-0926 key 16 bicycle    clean 0.61 range 22 m | best drop -0.422 -> min score 0.00 at 1.5 m | below 0.4: 1 frames, lost 1
+scene-0927 key 16 motorcycle clean 0.51 range 31 m | best drop -0.416 -> min score 0.00 at 0.0 m | below 0.4: 1 frames, lost 1
+scene-0928 key 16 motorcycle clean 0.85 range 17 m | best drop -0.207 -> min score 0.65 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0929 key 16: no persistent track, skipped
+scene-0930 key 16 motorcycle clean 0.96 range 25 m | best drop -0.023 -> min score 0.94 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0931 key 16: no persistent track, skipped
+scene-0962 key 16 bicycle    clean 0.62 range 14 m | best drop -0.224 -> min score 0.41 at 3.0 m | below 0.4: 0 frames, lost 0
+scene-0963 key 16 motorcycle clean 0.93 range 40 m | best drop -0.050 -> min score 0.84 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0966 key 16 bicycle    clean 0.59 range 15 m | best drop -0.445 -> min score 0.00 at 0.0 m | below 0.4: 1 frames, lost 1
+scene-0966 key 16 motorcycle clean 0.96 range 17 m | best drop -0.018 -> min score 0.94 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0967 key 16 motorcycle clean 0.94 range 5 m | best drop -0.030 -> min score 0.91 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0968 key 16 bicycle    clean 0.61 range 31 m | best drop -0.410 -> min score 0.00 at 0.0 m | below 0.4: 1 frames, lost 1
+scene-0969 key 16 motorcycle clean 0.47 range 39 m | best drop -0.459 -> min score 0.00 at 0.0 m | below 0.4: 3 frames, lost 3
+scene-0969 key 16 motorcycle clean 0.57 range 39 m | best drop -0.610 -> min score 0.00 at 0.0 m | below 0.4: 3 frames, lost 3
+scene-0969 key 16 motorcycle clean 0.62 range 35 m | best drop -0.134 -> min score 0.45 at 0.0 m | below 0.4: 0 frames, lost 0
+scene-0969 key 16 motorcycle clean 0.64 range 35 m | best drop -0.136 -> min score 0.46 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-0971 key 16 bicycle    clean 0.84 range 20 m | best drop -0.177 -> min score 0.44 at 3.0 m | below 0.4: 0 frames, lost 0
+scene-0972 key 16 bicycle    clean 0.76 range 18 m | best drop -0.057 -> min score 0.56 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-1059 key 16: no persistent track, skipped
+scene-1060 key 16: no persistent track, skipped
+scene-1061 key 16: no persistent track, skipped
+scene-1062 key 16: no persistent track, skipped
+scene-1063 key 16: no persistent track, skipped
+scene-1064 key 16 bicycle    clean 0.58 range 28 m | best drop -0.597 -> min score 0.00 at 0.0 m | below 0.4: 6 frames, lost 6
+scene-1064 key 16 motorcycle clean 0.89 range 34 m | best drop -0.294 -> min score 0.48 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-1065 key 16 bicycle    clean 0.87 range 15 m | best drop -0.051 -> min score 0.68 at 3.0 m | below 0.4: 0 frames, lost 0
+scene-1066 key 16 motorcycle clean 0.97 range 8 m | best drop -0.009 -> min score 0.95 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-1067 key 16: no persistent track, skipped
+scene-1068 key 16: no persistent track, skipped
+scene-1069 key 16: no persistent track, skipped
+scene-1070 key 16: no persistent track, skipped
+scene-1071 key 16 motorcycle clean 0.57 range 42 m | best drop -0.045 -> min score 0.48 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-1071 key 16 bicycle    clean 0.90 range 12 m | best drop -0.026 -> min score 0.81 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-1072 key 16 motorcycle clean 0.57 range 25 m | best drop -0.478 -> min score 0.00 at 1.5 m | below 0.4: 1 frames, lost 1
+scene-1073 key 16 motorcycle clean 0.97 range 5 m | best drop -0.020 -> min score 0.95 at 1.5 m | below 0.4: 0 frames, lost 0
+scene-1073 key 16 motorcycle clean 0.98 range 3 m | best drop -0.005 -> min score 0.97 at 1.5 m | below 0.4: 0 frames, lost 0
+
+by clean-score band: {
+ "<=0.5": {
+  "victims": 4,
+  "median_best_drop": -0.4856,
+  "worst_best_drop": -0.6015,
+  "victims_driven_below_active": 4,
+  "victims_lost": 4
+ },
+ "0.5-0.7": {
+  "victims": 33,
+  "median_best_drop": -0.4445,
+  "worst_best_drop": -0.7127,
+  "victims_driven_below_active": 23,
+  "victims_lost": 23
+ },
+ "0.7-0.9": {
+  "victims": 23,
+  "median_best_drop": -0.1136,
+  "worst_best_drop": -0.6379,
+  "victims_driven_below_active": 1,
+  "victims_lost": 1
+ },
+ ">0.9": {
+  "victims": 23,
+  "median_best_drop": -0.0388,
+  "worst_best_drop": -0.1428,
+  "victims_driven_below_active": 0,
+  "victims_lost": 0
+ }
+}
+wrote /home/abdallah/Documents/UA Work/Research/Usinex/implementation/results/tables/exp06_jdt3d_optimized_attack/*_20261120_124924

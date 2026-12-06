@@ -1,0 +1,457 @@
+{
+  "timestamp": "20261030_180016",
+  "support_radius": 2.0,
+  "support_min_pts": 3,
+  "over_attack_erased": {
+    "none": {
+      "n": 11,
+      "still_erased_frac": 1.0,
+      "victim_dropped_frac": 0.0
+    },
+    "support_stock": {
+      "n": 11,
+      "still_erased_frac": 0.909,
+      "victim_dropped_frac": 0.0
+    },
+    "support_corrected": {
+      "n": 11,
+      "still_erased_frac": 0.909,
+      "victim_dropped_frac": 0.0
+    }
+  },
+  "rows": [
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 182,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 192,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 201,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 211,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 222,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 232,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 182,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 192,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 201,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 211,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 222,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 232,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 182,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 192,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 201,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 211,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 222,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0100",
+      "victim": "1-3010",
+      "frame": 232,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 177,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 187,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 197,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 207,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 217,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 227,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 177,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 187,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 197,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 207,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 217,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 227,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 177,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 187,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 197,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 207,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 217,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0553",
+      "victim": "1-5039",
+      "frame": 227,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 178,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 188,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 198,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 208,
+      "cfg": "none",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 218,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 228,
+      "cfg": "none",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 178,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 188,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 198,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 208,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 218,
+      "cfg": "support_stock",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 228,
+      "cfg": "support_stock",
+      "erased": 1,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 178,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 188,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 198,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 208,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 218,
+      "cfg": "support_corrected",
+      "erased": 0,
+      "victim_dropped": 0
+    },
+    {
+      "scene": "scene-0916",
+      "victim": "1-1089",
+      "frame": 228,
+      "cfg": "support_corrected",
+      "erased": 1,
+      "victim_dropped": 0
+    }
+  ],
+  "note": "still_erased_frac over frames erased with no defense; victim_dropped_frac = did support-pruning drop the victim query. If support_corrected still ~1.0 erased, the paper's \"support-pruning ineffective\" result is robust to the stale-fields bug."
+}

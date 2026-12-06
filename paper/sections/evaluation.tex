@@ -1,0 +1,347 @@
+\section{Evaluation}
+\label{sec:eval}
+
+\subsection{The attack erases vulnerable road users}
+We sample two-wheeler victims across the full clean-confidence range in the 150 validation scenes used for the attack (persistently-tracked two-wheelers occur in 56 of them).
+All numbers use a deterministic 39-placement search with process-stable (hashed) seeding, so every
+result is reproducible. Because the injected decoy is randomly realized, we separate two rates: the
+\emph{oracle} rate (the best per-victim placement, measured on its selection seed, an upper bound)
+and the \emph{held-out} rate (the same placements re-measured on eight independent decoy
+realizations, mean~$\pm$~s.d.). The held-out rate is the operationally relevant one, since a real
+attacker fixes the placement but not the exact injected points. All realizations are simulated. Of 83 victims, the oracle erases 28 (33.7\%, Clopper-Pearson 95\% CI 23.7 to 44.9) on clean
+frames after the attack. The held-out rate is 23.2\%~$\pm$~1.6 (Table~\ref{tab:band}), and Figure~\ref{fig:filmstrip}
+shows the real victim that stays erased longest. The effect depends
+strongly on confidence: 66.7\% of two-wheelers tracked at 0.5--0.7 confidence are erased at the oracle
+placement (95\% CI 48.2 to 82.0, and 45.1\%~$\pm$~4.7 held-out), and essentially none above 0.9. The erasures come mostly from a
+decoy placed 1.5--3\,m beside the victim, not on top of it, so this is suppression at a distance. The
+oracle is an upper bound on a single attacker policy. The held-out fixed-placement variant below is
+lower still and closer to a deployable attack.
+
+\begin{table}[t]
+\centering
+\caption{Erasure after the attack ends, by the victim's clean tracking confidence (two-wheelers,
+full validation), under a deterministic 39-placement search. \emph{Oracle} = best per-victim
+placement on its selection seed (upper bound). \emph{Held-out} = the same placements re-measured on
+8 independent decoy realizations (mean~$\pm$~s.d.), the operationally relevant rate. The oracle 95\% CI is a
+Clopper-Pearson binomial interval. The effect concentrates on
+moderately-confident victims.}
+\label{tab:band}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Confidence band & $n$ & Oracle erased (rate) & Oracle 95\% CI & Held-out rate \\
+\midrule
+$\le 0.5$ & 4 & 4 (\textbf{100\%}) & 40 to 100 & 93.8\% $\pm$ 10.8 \\
+0.5--0.7 & 33 & 22 (\textbf{66.7\%}) & 48 to 82 & \textbf{45.1\% $\pm$ 4.7} \\
+0.7--0.9 & 22 & 2 (9.1\%) & 1 to 29 & 2.8\% $\pm$ 2.2 \\
+$>0.9$ & 24 & 0 (0\%) & 0 to 14 & 0\% \\
+\midrule
+All & 83 & 28 (\textbf{33.7\%}) & 24 to 45 & \textbf{23.2\% $\pm$ 1.6} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Persistence.} Over the 28 erased tracks, the median erasure is two clean key frames, about 1\,s at
+the 2\,Hz key-frame rate, and a tail reaches six key frames,
+about 3\,s, one short of the \texttt{max\_age} at which the identity is discarded for good
+(Figure~\ref{fig:persistence}). The ``up to three seconds'' figure is the tail over tracks. The
+nine erased tracks that match a real two-wheeler (\S\ref{sec:gteligible}) are lost for a median of one key
+frame (about 0.5\,s) and at most three (about 1.5\,s), and every longer erasure falls on an unmatched track.
+\S\ref{sec:safety} maps these durations to driving outcomes.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\dfigw]{fig_persistence}
+\caption{How long an erased two-wheeler stays gone, over the 28 erased two-wheeler tracks.
+The median is two key frames and a tail reaches six ($\sim$3\,s). The nine tracks that match a real
+two-wheeler are lost for at most three ($\sim$1.5\,s).}
+\label{fig:persistence}
+\end{figure}
+
+\subsection{Ground-truth eligibility and real-object erasure}
+\label{sec:gteligible}
+The 33.7\% is a track-erasure rate: it counts any sampled two-wheeler track that the tracker reports
+on clean frames and then drops after the attack, whether or not that track corresponds to a real
+road user. Because a query-based tracker also carries lower-confidence hypotheses that need not
+match ground truth, we separate real-object erasure from the disappearance of unmatched hypotheses.
+For every sampled victim we take its clean box at the attack key frame, transform it to global
+coordinates, and match it to a ground-truth two-wheeler (\texttt{vehicle.motorcycle} or
+\texttt{vehicle.bicycle}) by actual 2D position within 2\,m, the standard tracking-evaluation
+criterion. Support is established at the attack key frame and not re-verified across the full follow
+window, so we report this as a ground-truth--supported sampled-track rate. Of the 83 sampled victims, 53 (64\%) are ground-truth--supported. The remaining 30 are
+tracker hypotheses with no nearby ground-truth two-wheeler. Of the 28 erased victims, 9 are
+ground-truth--matched and 19 are unmatched, so the real-object erasure rate, erased
+ground-truth--supported victims as a fraction of all ground-truth--supported victims, is
+$9/53 = 17.0\%$ (Clopper-Pearson 95\% CI 8.1 to 29.8). We keep this distinct from the 23.2\% held-out track rate reported above, which uses a different
+denominator (held-out decoy realizations over all 83 sampled tracks, versus erased
+ground-truth--supported victims over the 53 supported ones). The three rates tell the full story: the attack
+erases \textbf{33.7\%} of all sampled tracks, which splits into \textbf{17.0\%} of confirmed real
+(ground-truth) two-wheelers erased ($9/53$) and \textbf{63.3\%} of tracks that match no nearby
+ground-truth two-wheeler ($19/30$). The split follows the confidence story of \S\ref{sec:eval}: a
+low-confidence, often spurious track is the easiest thing to push below threshold. We therefore
+report \textbf{33.7\%} as the track-level attack result, the quantity the attack directly acts on, and
+\textbf{17.0\%} ($9/53$) as the safety-relevant real-object rate, which averages 11.6\% over the eight
+held-out decoy realizations.
+
+The matching is not a knife-edge. Re-measuring at 2, 3, 4, 5, and 8\,m moves the
+ground-truth--supported count by at most one (53 to 54) and the erased-matched count by at most one
+(9 to 10), because the two groups are cleanly separated: every matched victim sits within 1\,m of a
+ground-truth box, while all but one unmatched victim (3.4\,m) is at least 8.8\,m from any ground-truth two-wheeler or
+has none in the frame. We use 2\,m, the tracking-evaluation distance, throughout.
+
+\subsection{From sampled rate to population rate}
+\label{sec:pop}
+The 33.7\% oracle is a within-sample figure. Victims are sampled evenly across the confidence range,
+which over-weights the vulnerable bands relative to real traffic, so we reweight the per-band
+erasure rates by the real distribution of clean confidence. The weights come from all
+ground-truth two-wheeler observations on full validation (3{,}679 object--key-frame boxes matched
+to the clean tracker output). Of these, 2{,}671 (73\%) are tracked (reported at score $\ge\tau$), and of
+those 10\%, 23\%, 35\%, and 32\% fall in the 0.4--0.5, 0.5--0.7, 0.7--0.9, and $>$0.9 bands.
+Weighting each band's share by its measured oracle erasure rate gives 18.6\% excluding the
+0.4--0.5 band and 28.8\% including it. The 0.4--0.5 band is now measured, at four sampled victims all
+erased, rather than imputed. Using the held-out rates instead gives 11.4\% and 21.0\%. The caveats matter: this is an imputed estimate,
+not a mathematical bound. The per-band confidence intervals are not propagated, the weighting
+unit (per-frame observations) differs from the attack sampling unit (tracks persistent across the
+evaluation window), and ``erasable'' means attack success under our placement search. The figure
+is therefore an exploratory, conditional, nuScenes-based exposure estimate, not a natural-traffic
+prevalence, and we report it only as such: a track-hypothesis exposure reweighting of the oracle
+track-erasure rates, not a real-object prevalence.
+
+\subsection{Confidence governs the attack, and two-wheelers are the acute case}
+Running the identical attack on 504 car and pedestrian victims shows the effect is governed
+mainly by the victim's tracking confidence rather than its class (Figure~\ref{fig:classspec}).
+Even cars at $\le$0.5 confidence are erasable. Cars and pedestrians look robust overall (8.6\%
+and 7.5\%) because most are tracked above 0.7, where the attack fails. Two-wheelers are the
+acute case for two reasons. Within the 0.5--0.7 band they are erased at 66.7\% against 38.3\% for
+cars and 13.2\% for pedestrians, since a smaller and sparser object is more easily dominated by
+the decoy in the query's re-scoring. They are also tracked in that weak band far more often.
+The practical consequence is a broad threat to any moderately-confident vulnerable road user
+or vehicle, with two-wheelers the most reliably erasable target.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\dfigw]{fig_class_specificity}
+\caption{Erasure rate by class and clean tracking confidence (JDT3D). A weakly-tracked object
+of any class can be erased. Two-wheelers are the most vulnerable class, both at matched
+confidence and in the population.}
+\label{fig:classspec}
+\end{figure}
+
+\subsection{Targets are selectable from geometry alone}
+\label{sec:blackbox}
+The tracking confidence that governs erasability (\S\ref{sec:eval}) is a property of the model's
+output. The placement search in our main attack reads that output, but an attacker operating without
+any access to the tracker cannot. It is, however, strongly predicted by a quantity such an attacker
+\emph{can} observe without ever querying the tracker: the victim's range.
+Erasure rises monotonically with range, 9\% below 10\,m, 15\% at 10--20\,m, 48\% at 20--30\,m, and
+55\% beyond 30\,m, because a more distant two-wheeler returns fewer points and leans harder on the
+carried query the attack corrupts. A univariate logistic fit crosses 50\% erasure at 31\,m, and
+range alone ranks victims by erasability with AUC 0.74, against 0.95 for the tracker's own
+confidence. The two are collinear ($r=-0.48$), so range is best read as an observable proxy for the
+same weak-cue vulnerability rather than an independent factor. The consequence for the threat model
+is concrete (Figure~\ref{fig:blackbox}): targeting the two-wheelers beyond 25\,m erases 53\% of them
+and captures 61\% of all erasable two-wheelers in our 83-victim sample, and choosing \emph{which}
+object to attack this way needs only the LiDAR geometry, not any tracker output. Two caveats keep
+this a targeting heuristic observed in our sample rather than a validated black-box policy: the
+25\,m cutoff is chosen after the fact to summarize the trend, not fixed in advance, and while target
+\emph{selection} uses no model access, the per-victim decoy \emph{placement} still comes from our
+search, of which the fixed-placement variant (\S\ref{sec:eval}) bounds the transferable part.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\dfigw]{fig_blackbox_select}
+\caption{Black-box target selection. Choosing victims by range alone, with no model access: the
+erasure rate of the selected set (red) and the fraction of all erasable victims it captures (blue),
+as the range cutoff varies. Targeting two-wheelers beyond 25\,m erases 53\% of them while capturing
+61\% of all erasable victims.}
+\label{fig:blackbox}
+\end{figure}
+
+\subsection{The decoy is within demonstrated spoofer capability}
+\label{sec:phys}
+The first question of any LiDAR attack is whether a real spoofer can produce the injected
+points. Demonstrated spoofers have progressed from tens of points~\cite{cao2019} to
+hundreds~\cite{sun2020} to thousands over a wide angle. A new-generation spoofer~\cite{sato2024}
+injects 6{,}500 points over an 83$^\circ$ horizontal range at 99\% success, and a
+moving-vehicle rig~\cite{sato2025} removes at least 96\% of real points within a
+$20^\circ\times16^\circ$ window while injecting at least 1{,}000 points against a vehicle at
+60\,km/h. Our decoys demand a median of 62 injected points (max 752), because the vulnerable
+two-wheelers sit at moderate range where a car-sized box returns few points. All 83 sampled
+victims fall within the injection envelope. Of the 28 erasures, all are within the injection
+envelope, 26 are within the demonstrated $20^\circ\times16^\circ$ removal window needed
+for the occlusion, and 26 fall within even the 2019--2020-era 200-point
+envelope~\cite{cao2019,sun2020}. These are capability numbers from controlled demonstrations by
+others. We also measured how precisely the attacker must aim: we offset the decoy from its
+chosen placement by a growing radius, in six ground-plane directions, and re-ran the attack.
+Erasure degrades gracefully with aiming error rather than requiring a precise strike. Among the
+victims the attack erases at the chosen placement, the erasure rate holds at 82\% at perfect aim,
+66\% at 0.5\,m, 54\% at 1.0\,m, and 49\% even at 1.5\,m (Figure~\ref{fig:aiming}). A spoofer that places
+the decoy within roughly half a metre of the intended spot keeps most of the effect. We have not
+fired these specific decoys on hardware, and a hardware study is left for future work.
+
+Table~\ref{tab:spoofers} places our requirement against the demonstrated capability of published
+spoofers: our decoy's median of 62 injected points is about an order of magnitude below the injection
+counts already shown in controlled demonstrations, and even its 752-point maximum stays within
+them, and the occlusion we need fits inside the
+removal window of the moving-vehicle rig of~\cite{sato2025}.
+
+\begin{table}[t]
+\centering
+\caption{Our decoy against the demonstrated capability of published LiDAR spoofers. Injection
+counts and windows are as reported by each work. Our row is the requirement measured in this paper.
+Our demand sits well inside the demonstrated envelope.}
+\label{tab:spoofers}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+Spoofer & Injected points & Angular window & Point removal \\
+\midrule
+Cao et al.~\cite{cao2019}       & tens              & narrow                       & --- \\
+Sun et al.~\cite{sun2020}       & $\sim$200         & wide                         & --- \\
+Sato et al.~\cite{sato2024}     & 6{,}500 (99\%)    & $83^\circ$ horizontal        & --- \\
+Sato et al.~\cite{sato2025}     & $\ge$1{,}000      & $20^\circ\times16^\circ$     & $\ge$96\% (at 60\,km/h) \\
+\midrule
+\textbf{Ours}                   & \textbf{62 median (752 max)} & $\sim$4$^\circ\times$3$^\circ$ ($\subset 20^\circ\times16^\circ$) & $\subset 20^\circ\times16^\circ$~\cite{sato2025} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\dfigw]{fig_aiming}
+\caption{The attack tolerates coarse aim. Erasure rate as the decoy is displaced from its intended
+placement (mean over six directions). Among victims erased at perfect aim it stays above half out to
+1.5\,m, falling from 82\% at perfect aim to 49\% at 1.5\,m. The attacker does not need a precise
+strike.}
+\label{fig:aiming}
+\end{figure}
+
+\paragraph{Sensor-level realism.} Matching the point budget is necessary but not sufficient: a decoy
+could have the right count yet the wrong structure. We compare the injected decoys against real
+ground-truth vehicle returns on full validation (2{,}579 car boxes) across several sensor-level
+statistics at matched range, the number of returned points, the number of beams (rings) hit, and the
+azimuth and elevation span. The decoy medians fall inside the real-car interquartile range for every
+statistic in both the 10--20\,m and 20--35\,m bands the victims occupy (Figure~\ref{fig:realism}): at
+20--35\,m, for instance, the decoy returns a median 30.5 points across 3 beams spanning $4.1^\circ$ of
+azimuth, against real medians of 18 points, 2--3 beams, and $5.3^\circ$. The ray-constrained decoy
+thus reproduces the vertical and angular structure of a real car's returns, not only its density. Its
+point count sits at the dense end of the real distribution by design (capped at the p90 return
+count), and its azimuth span is slightly narrower than a real car's, which carries clutter the box
+does not.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\dfigw]{fig_decoy_realism}
+\caption{Injected decoys (red) against real ground-truth vehicle returns (grey) by range: returned
+points (log scale) and beams hit. The decoys lie within the real-car distribution, confirming
+sensor-level realism beyond the point budget.}
+\label{fig:realism}
+\end{figure}
+
+\subsection{A reduced-knowledge, fixed-placement variant}
+The per-victim 39-placement search is an oracle over placements and reports an upper bound. A
+deployable attacker instead commits to one placement for all victims. To avoid selecting the
+placement on the evaluation set, we use a scene-disjoint protocol: over random 50/50 splits of
+the scenes, we select the placement that erases the most victims on the development scenes,
+freeze it, and measure its erasure rate on the held-out scenes. This \emph{scene}-held-out rate is
+distinct from the decoy-realization held-out of Table~\ref{tab:band}: there the placement is fixed
+and only the random decoy points vary (23.2\%), whereas here the placement \emph{policy} is chosen on
+disjoint development scenes. Over 200 random 50/50 scene splits (the 56 two-wheeler scenes divided
+evenly), the selected placement is stable (a fixed 1.5\,m decoy offset along the sensor's forward
+axis relative to the victim, chosen in every split), and the scene-held-out erasure rate averages
+17\%, with a 2.5--97.5 percentile range over splits of [10\%, 26\%], against an in-sample best of
+16\% and the oracle 33.7\%. The attack therefore does not depend on per-victim tuning: a
+single frozen placement still erases roughly one in six sampled two-wheelers on scenes it was
+not tuned on, and the oracle rate bounds the same effect from above. All rates in this subsection
+are \emph{track-level}, measured over the sampled two-wheeler tracks (the same denominator as the
+33.7\% oracle and 23.2\% held-out of Table~\ref{tab:band}), not the ground-truth-supported subset of
+\S\ref{sec:gteligible}. The corresponding confirmed-real-object rate would be lower in the same
+proportion (roughly the $17.0/33.7$ ratio). We therefore read 17\% as a reduced-knowledge estimate of the
+\emph{track-level} rate, not of the real-object rate.
+
+\subsection{Effort saturates at the realistic setting}
+\label{sec:effort}
+A natural objection is that the attack is simply under-powered against confident objects, and that
+a stronger spoofer would erase more. We tested this directly, and asked in addition whether any gain
+would stay within what a real spoofer can emit. We replayed the attack on all 83 two-wheeler victims
+at their chosen placements while sweeping three knobs one at a time around the realistic baseline
+($K{=}10$ sweeps, the p90 real-car point budget, a car-sized box). The baseline reproduces the
+headline erasure (28.9\% in this replay). Every configuration over the whole sweep stayed within the
+modern injection envelope, well under the 6{,}500-point
+ceiling~\cite{sato2024}.
+
+The tested one-factor sweeps show only limited, non-monotonic gains past the realistic baseline
+(Figure~\ref{fig:effort}). \emph{Duration} has a knee at about
+half a second: $K{=}4$--$6$ sweeps erase roughly 7 to 10\%, erasure rises to 28.9\% at $K{=}10$, and longer
+spoofs do not reliably improve on it (21.7\% at $K{=}14$, 28.9\% at $K{=}20$, with no consistent gain past the knee). \emph{Injected
+points} saturate at the real-car count: halving the budget drops erasure to 20.5\%, but doubling or
+octupling it does not lift erasure above the baseline (25 to 27\% at $\ge\!2\times$), because a car-sized
+target at this range subtends only so many sensor rays. \emph{Decoy size} is best at a real car:
+enlarging it to $1.3\times$ and $1.6\times$ \emph{lowers} erasure to 16.9\% and 14.5\%. The attack is thus
+effort-saturated at a physically realistic setting. The effective decoy is the realistic decoy, not
+a maximal one. We do not claim a globally near-optimal attacker (these are one-factor sweeps at
+frozen placements, not a joint optimization), only that more effort along any single knob does not
+beat the realistic baseline. Consistent
+with the confidence structure of the vulnerability, confident objects stay robust even under the
+strongest effort: across the full effort sweep applied to victims tracked above 0.9, erasures were
+essentially absent.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\dfigw]{fig_effort}
+\caption{Erasure is effort-saturated at a physically realistic setting. Erasure rate as attacker
+effort is scaled, one knob at a time, relative to the realistic baseline (vertical line): attack
+duration $K$, injected point count, and decoy size. The tested one-factor sweeps show limited,
+non-monotonic gains beyond the baseline. Larger decoys lower erasure, and injecting more points
+than a real car returns does not help. Every point shown stays within the demonstrated spoofing
+envelope.}
+\label{fig:effort}
+\end{figure}
+
+\subsection{What governs the vulnerable band}
+Erasability tracks tracking confidence, and confidence tracks range. Clean confidence falls
+with range (correlation $-0.48$, $n{=}83$, for two-wheelers and $-0.49$, $n{=}504$, for cars and pedestrians), and
+erasure rises with range to match: for cars and pedestrians it goes from 1.8\% within 15\,m to
+22.4\% beyond 35\,m, as mean confidence falls from 0.89 to 0.69. Distant vulnerable road users
+are the practical risk hotspot. Other correlates (point sparsity, occlusion, ego motion) are
+left to future work.
+
+\paragraph{Injection produces more frequent residual erasure than brief removal.} To separate the
+decoy from simpler disturbances, we replay four perturbations on the same 83 victims at their fixed
+recorded placements, measured identically with deterministic seeding (Table~\ref{tab:baselines}),
+averaged over all 83 victims. Briefly removing
+the victim's own returns, a disappearance attack with no decoy, erases only 9.6\% of victims and for
+a mean of 0.19 follow frames: once the returns come back, the tracker re-scores the real object and
+recovers, echoing the tracking-by-detection behavior of \S\ref{sec:arch}. The decoy erases
+substantially more, 27.7\% with occlusion and 24.1\% injection-only, and for
+longer, because it leaves behind a corrupted carried query that keeps re-scoring the victim low on
+clean input. Injection alone accounts for most of the effect, and occluding the victim's returns behind
+the decoy adds a few points and extends the attack to borderline victims. The contrast between
+removal (9.6\%) and the decoy ($\sim$28\%) is the point: the persistent residual is far more frequent
+under the carried-query hijack than under the victim briefly disappearing.
+
+\begin{table}[t]
+\centering
+\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcc}
+\toprule
+Perturbation (same victims \& placement) & Erased & Mean frames (all 83) \\
+\midrule
+None (no attack)                      & 0\%                      & 0.00 \\
+Removal only (victim returns dropped) & 9.6\%                    & 0.19 \\
+Injection only (decoy, no occlusion)  & 24.1\%                   & 0.61 \\
+Full decoy (inject $+$ occlude)       & \textbf{27.7\%}          & \textbf{0.67} \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Clean-follow erasure by perturbation mode on the 83 two-wheeler victims at their fixed
+recorded placements, measured identically with deterministic seeding, with mean frames averaged over
+all 83 victims. Brief removal of the victim alone rarely persists. The decoy, which leaves a corrupted
+carried query, erases about three times as often. This is the fixed-placement (held-out) regime, and
+the per-victim placement search (\S\ref{sec:eval}) reaches a 33.7\% oracle.}
+\label{tab:baselines}
+\end{table}
+

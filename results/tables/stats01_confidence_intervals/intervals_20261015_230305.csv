@@ -1,0 +1,90 @@
+experiment,source_run,n_scenes,statistic,group,estimate,ci_low,ci_high,valid_replicates
+exp03_jdt3d_recovery,20261013_151523,10,max_score_change_after_median,K=1,0.0199,0.00965,0.0294,10000
+exp03_jdt3d_recovery,20261013_151523,10,max_score_change_after_p90,K=1,0.07457,0.0416,0.14354,10000
+exp03_jdt3d_recovery,20261013_151523,10,share_runs_differing_at_scene_end,K=1,0.43333,0.2,0.66667,10000
+exp03_jdt3d_recovery,20261013_151523,10,share_runs_with_track_flip,K=1,0.46667,0.3,0.63333,10000
+exp03_jdt3d_recovery,20261013_151523,10,phantom_in_memory_s_median,K=1,3.05,3.05,3.05,10000
+exp03_jdt3d_recovery,20261013_151523,10,max_score_change_after_median,K=10,0.02615,0.0156,0.0427,10000
+exp03_jdt3d_recovery,20261013_151523,10,max_score_change_after_p90,K=10,0.10006,0.04637,0.15762,10000
+exp03_jdt3d_recovery,20261013_151523,10,share_runs_differing_at_scene_end,K=10,0.46667,0.23333,0.7,10000
+exp03_jdt3d_recovery,20261013_151523,10,share_runs_with_track_flip,K=10,0.46667,0.33333,0.63333,10000
+exp03_jdt3d_recovery,20261013_151523,10,phantom_in_memory_s_median,K=10,3.05,3.025,3.05,10000
+exp03_jdt3d_recovery,20261013_151523,10,max_score_change_median,"K pooled, t=0.5 s",0.00787,0.00593,0.01058,10000
+exp03_jdt3d_recovery,20261013_151523,10,max_score_change_p90,"K pooled, t=0.5 s",0.02264,0.01503,0.03024,10000
+exp03_jdt3d_recovery,20261013_151523,10,share_runs_differing,"K pooled, t=0.5 s",1.0,1.0,1.0,10000
+exp03_jdt3d_recovery,20261013_151523,10,share_runs_track_flip,"K pooled, t=0.5 s",0.16667,0.03333,0.3,10000
+exp03_jdt3d_recovery,20261013_151523,10,max_score_change_median,"K pooled, t=1 s",0.00736,0.00614,0.01052,10000
+exp03_jdt3d_recovery,20261013_151523,10,max_score_change_p90,"K pooled, t=1 s",0.02882,0.01198,0.04448,10000
+exp03_jdt3d_recovery,20261013_151523,10,share_runs_differing,"K pooled, t=1 s",1.0,1.0,1.0,10000
+exp03_jdt3d_recovery,20261013_151523,10,share_runs_track_flip,"K pooled, t=1 s",0.13333,0.03333,0.25,10000
+exp03_jdt3d_recovery,20261013_151523,10,max_score_change_median,"K pooled, t=3 s",0.00505,0.00288,0.00682,10000
+exp03_jdt3d_recovery,20261013_151523,10,max_score_change_p90,"K pooled, t=3 s",0.03597,0.01833,0.05038,10000
+exp03_jdt3d_recovery,20261013_151523,10,share_runs_differing,"K pooled, t=3 s",0.91667,0.86667,0.96667,10000
+exp03_jdt3d_recovery,20261013_151523,10,share_runs_track_flip,"K pooled, t=3 s",0.2,0.1,0.3,10000
+exp03_jdt3d_recovery,20261013_151523,10,max_score_change_median,"K pooled, t=5 s",0.00231,0.00129,0.00374,10000
+exp03_jdt3d_recovery,20261013_151523,10,max_score_change_p90,"K pooled, t=5 s",0.04098,0.01255,0.04696,10000
+exp03_jdt3d_recovery,20261013_151523,10,share_runs_differing,"K pooled, t=5 s",0.76667,0.63333,0.88333,10000
+exp03_jdt3d_recovery,20261013_151523,10,share_runs_track_flip,"K pooled, t=5 s",0.06667,0.0,0.16667,10000
+exp03_jdt3d_recovery,20261013_151523,10,max_score_change_median,"K pooled, t=7 s",0.00133,0.0008,0.0023,10000
+exp03_jdt3d_recovery,20261013_151523,10,max_score_change_p90,"K pooled, t=7 s",0.01178,0.00284,0.02382,10000
+exp03_jdt3d_recovery,20261013_151523,10,share_runs_differing,"K pooled, t=7 s",0.56897,0.43103,0.72414,10000
+exp03_jdt3d_recovery,20261013_151523,10,share_runs_track_flip,"K pooled, t=7 s",0.03448,0.0,0.08929,10000
+exp03_jdt3d_recovery,20261013_151523,10,max_score_change_median,"K pooled, t=10 s",0.00046,4e-05,0.00156,10000
+exp03_jdt3d_recovery,20261013_151523,10,max_score_change_p90,"K pooled, t=10 s",0.00509,0.00199,0.04242,10000
+exp03_jdt3d_recovery,20261013_151523,10,share_runs_differing,"K pooled, t=10 s",0.425,0.2,0.65,10000
+exp03_jdt3d_recovery,20261013_151523,10,share_runs_track_flip,"K pooled, t=10 s",0.05,0.0,0.15,10000
+exp03_jdt3d_recovery,20261013_151523,10,max_score_change_median,"K pooled, t=14 s",0.00028,2e-05,0.0024,10000
+exp03_jdt3d_recovery,20261013_151523,10,max_score_change_p90,"K pooled, t=14 s",0.00632,0.00099,0.05861,10000
+exp03_jdt3d_recovery,20261013_151523,10,share_runs_differing,"K pooled, t=14 s",0.3,0.1,0.55,10000
+exp03_jdt3d_recovery,20261013_151523,10,share_runs_track_flip,"K pooled, t=14 s",0.0,0.0,0.0,10000
+exp04_jdt3d_state_swap,20261013_163411,10,max_score_change_median,attacked,0.0226,0.0104,0.0294,10000
+exp04_jdt3d_state_swap,20261013_163411,10,max_score_change_p90,attacked,0.08642,0.03145,0.1441,10000
+exp04_jdt3d_state_swap,20261013_163411,10,output_differs_s_median,attacked,7.0,5.35,7.55,10000
+exp04_jdt3d_state_swap,20261013_163411,10,share_cases_with_track_flip,attacked,0.44,0.28571,0.625,10000
+exp04_jdt3d_state_swap,20261013_163411,10,max_score_change_median,"attacked, t=0.5 s",0.00639,0.00406,0.01055,10000
+exp04_jdt3d_state_swap,20261013_163411,10,max_score_change_median,"attacked, t=1 s",0.00744,0.00501,0.01056,10000
+exp04_jdt3d_state_swap,20261013_163411,10,max_score_change_median,"attacked, t=2 s",0.00541,0.00326,0.00926,10000
+exp04_jdt3d_state_swap,20261013_163411,10,max_score_change_median,"attacked, t=3 s",0.00526,0.00288,0.00707,10000
+exp04_jdt3d_state_swap,20261013_163411,10,max_score_change_median,"attacked, t=5 s",0.00241,0.00129,0.00467,10000
+exp04_jdt3d_state_swap,20261013_163411,10,max_score_change_median,"attacked, t=7 s",0.00094,0.0004,0.00229,10000
+exp04_jdt3d_state_swap,20261013_163411,10,max_score_change_median,plus_phantom,0.0109,0.00665,0.0235,10000
+exp04_jdt3d_state_swap,20261013_163411,10,max_score_change_p90,plus_phantom,0.03826,0.02644,0.12075,10000
+exp04_jdt3d_state_swap,20261013_163411,10,output_differs_s_median,plus_phantom,6.6,5.05,7.5,10000
+exp04_jdt3d_state_swap,20261013_163411,10,share_cases_with_track_flip,plus_phantom,0.28,0.17391,0.375,10000
+exp04_jdt3d_state_swap,20261013_163411,10,max_score_change_median,"plus_phantom, t=0.5 s",0.00417,0.00238,0.00691,10000
+exp04_jdt3d_state_swap,20261013_163411,10,max_score_change_median,"plus_phantom, t=1 s",0.00479,0.00339,0.00659,10000
+exp04_jdt3d_state_swap,20261013_163411,10,max_score_change_median,"plus_phantom, t=2 s",0.00543,0.003,0.00689,10000
+exp04_jdt3d_state_swap,20261013_163411,10,max_score_change_median,"plus_phantom, t=3 s",0.00439,0.00271,0.00514,10000
+exp04_jdt3d_state_swap,20261013_163411,10,max_score_change_median,"plus_phantom, t=5 s",0.0015,0.00101,0.00206,10000
+exp04_jdt3d_state_swap,20261013_163411,10,max_score_change_median,"plus_phantom, t=7 s",0.00071,0.00017,0.00158,10000
+exp04_jdt3d_state_swap,20261013_163411,10,max_score_change_median,minus_phantom,0.0052,0.00325,0.01425,10000
+exp04_jdt3d_state_swap,20261013_163411,10,max_score_change_p90,minus_phantom,0.02702,0.0085,0.065,10000
+exp04_jdt3d_state_swap,20261013_163411,10,output_differs_s_median,minus_phantom,3.0,1.5,5.35,10000
+exp04_jdt3d_state_swap,20261013_163411,10,share_cases_with_track_flip,minus_phantom,0.12,0.03448,0.24,10000
+exp04_jdt3d_state_swap,20261013_163411,10,max_score_change_median,"minus_phantom, t=0.5 s",0.0033,0.00191,0.00555,10000
+exp04_jdt3d_state_swap,20261013_163411,10,max_score_change_median,"minus_phantom, t=1 s",0.00302,0.00157,0.00451,10000
+exp04_jdt3d_state_swap,20261013_163411,10,max_score_change_median,"minus_phantom, t=2 s",0.00099,0.00066,0.00318,10000
+exp04_jdt3d_state_swap,20261013_163411,10,max_score_change_median,"minus_phantom, t=3 s",0.0021,0.00024,0.00322,10000
+exp04_jdt3d_state_swap,20261013_163411,10,max_score_change_median,"minus_phantom, t=5 s",0.0003,0.0001,0.0005,10000
+exp04_jdt3d_state_swap,20261013_163411,10,max_score_change_median,"minus_phantom, t=7 s",0.00014,1e-05,0.00042,10000
+exp04_jdt3d_state_swap,20261013_163411,10,ratio_to_attacked_peak_median,plus_phantom,0.99242,0.76316,1.00389,10000
+exp04_jdt3d_state_swap,20261013_163411,10,ratio_to_attacked_peak_median,minus_phantom,0.28571,0.15929,0.53947,10000
+exp04_jdt3d_state_swap,20261013_163411,10,share_cases_minus_larger_than_plus,all,0.24,0.08696,0.3913,10000
+exp05_jdt3d_position_search,20261013_172552,7,largest_fall_median,1.5 m,0.0141,0.00605,0.0487,10000
+exp05_jdt3d_position_search,20261013_172552,7,largest_fall_p90,1.5 m,0.1546,0.06733,0.2364,10000
+exp05_jdt3d_position_search,20261013_172552,7,share_trials_victim_lost,1.5 m,0.04762,0.0,0.09524,10000
+exp05_jdt3d_position_search,20261013_172552,7,largest_fall_median,3 m,0.006,0.003,0.0088,10000
+exp05_jdt3d_position_search,20261013_172552,7,largest_fall_p90,3 m,0.06055,0.03108,0.32838,10000
+exp05_jdt3d_position_search,20261013_172552,7,share_trials_victim_lost,3 m,0.03571,0.0,0.10714,10000
+exp05_jdt3d_position_search,20261013_172552,7,largest_fall_median,6 m,0.0017,0.0012,0.0025,10000
+exp05_jdt3d_position_search,20261013_172552,7,largest_fall_p90,6 m,0.01086,0.0062,0.02,10000
+exp05_jdt3d_position_search,20261013_172552,7,share_trials_victim_lost,6 m,0.0,0.0,0.0,10000
+exp05_jdt3d_position_search,20261013_172552,7,largest_fall_median,12 m,0.0008,0.0005,0.0013,10000
+exp05_jdt3d_position_search,20261013_172552,7,largest_fall_p90,12 m,0.00537,0.0028,0.00723,10000
+exp05_jdt3d_position_search,20261013_172552,7,share_trials_victim_lost,12 m,0.0,0.0,0.0,10000
+exp05_jdt3d_position_search,20261013_172552,7,largest_fall_median,"1.5 m, lowest victim",0.0562,0.0391,0.1158,10000
+exp05_jdt3d_position_search,20261013_172552,7,largest_fall_median,"1.5 m, median victim",0.0083,0.00225,0.06105,10000
+exp05_jdt3d_position_search,20261013_172552,7,largest_fall_median,"1.5 m, highest victim",0.00325,0.00065,0.0227,10000
+exp05_jdt3d_position_search,20261013_172552,7,best_position_fall_median,per victim,0.0575,0.0155,0.0945,10000
+exp05_jdt3d_position_search,20261013_172552,7,share_victims_fall_gt_0.1,per victim,0.33333,0.11111,0.5,10000
+exp05_jdt3d_position_search,20261013_172552,7,share_victims_fall_gt_0.2,per victim,0.14286,0.06667,0.25,10000

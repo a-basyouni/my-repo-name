@@ -1,0 +1,290 @@
+{
+  "timestamp": "20261029_232924",
+  "source_run": "20261020_015306",
+  "n_victims": 75,
+  "overall_erasure": {
+    "erased": 21,
+    "n": 75,
+    "rate": 0.28
+  },
+  "tau_context": 0.4,
+  "range_bins": [
+    {
+      "lo": -Infinity,
+      "hi": 10.0,
+      "n": 10,
+      "erased": 0,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.2775401687666166
+      ],
+      "mean_val": 6.38,
+      "persist_median": null
+    },
+    {
+      "lo": 10.0,
+      "hi": 20.0,
+      "n": 26,
+      "erased": 2,
+      "rate": 0.07692307692307693,
+      "ci": [
+        0.02135463918337556,
+        0.24141947480515052
+      ],
+      "mean_val": 14.988461538461538,
+      "persist_median": 1.5
+    },
+    {
+      "lo": 20.0,
+      "hi": 30.0,
+      "n": 20,
+      "erased": 9,
+      "rate": 0.45,
+      "ci": [
+        0.25819502085709295,
+        0.6579179916924003
+      ],
+      "mean_val": 24.575000000000003,
+      "persist_median": 2.0
+    },
+    {
+      "lo": 30.0,
+      "hi": Infinity,
+      "n": 19,
+      "erased": 10,
+      "rate": 0.5263157894736842,
+      "ci": [
+        0.31707482511825114,
+        0.7267049451255145
+      ],
+      "mean_val": 37.25263157894737,
+      "persist_median": 1.5
+    }
+  ],
+  "score_bins": [
+    {
+      "lo": -Infinity,
+      "hi": 0.5,
+      "n": 1,
+      "erased": 1,
+      "rate": 1.0,
+      "ci": [
+        0.20654329147389294,
+        1.0
+      ],
+      "mean_val": 0.469,
+      "persist_median": 3.0
+    },
+    {
+      "lo": 0.5,
+      "hi": 0.7,
+      "n": 28,
+      "erased": 18,
+      "rate": 0.6428571428571429,
+      "ci": [
+        0.4582997758222723,
+        0.7929438802754113
+      ],
+      "mean_val": 0.5900714285714285,
+      "persist_median": 1.5
+    },
+    {
+      "lo": 0.7,
+      "hi": 0.9,
+      "n": 23,
+      "erased": 2,
+      "rate": 0.08695652173913043,
+      "ci": [
+        0.02417949540723341,
+        0.2679640429809402
+      ],
+      "mean_val": 0.8249565217391305,
+      "persist_median": 1.5
+    },
+    {
+      "lo": 0.9,
+      "hi": Infinity,
+      "n": 23,
+      "erased": 0,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.14312112541726274
+      ],
+      "mean_val": 0.9449565217391304,
+      "persist_median": null
+    }
+  ],
+  "correlations": {
+    "erased_range": 0.4658068319121035,
+    "erased_score": -0.7195535977429961,
+    "range_score": -0.5560735591310612
+  },
+  "models": {
+    "univ_range": {
+      "intercept": -3.592946906412632,
+      "coef_range": 0.10843671175060701,
+      "auc": 0.794973544973545,
+      "range_at_p50": 33.134045180898056
+    },
+    "multi_standardized": {
+      "intercept": -2.4231248042139883,
+      "coef_range_z": 0.601658903913375,
+      "coef_score_z": -2.5949633364439153
+    },
+    "auc_score_only": 0.9462081128747796
+  },
+  "blackbox_selection": {
+    "curve": [
+      {
+        "r0": 0.0,
+        "n_selected": 75,
+        "erasure_rate": 0.28,
+        "recall": 1.0,
+        "captured": 21
+      },
+      {
+        "r0": 2.5,
+        "n_selected": 75,
+        "erasure_rate": 0.28,
+        "recall": 1.0,
+        "captured": 21
+      },
+      {
+        "r0": 5.0,
+        "n_selected": 71,
+        "erasure_rate": 0.29577464788732394,
+        "recall": 1.0,
+        "captured": 21
+      },
+      {
+        "r0": 7.5,
+        "n_selected": 69,
+        "erasure_rate": 0.30434782608695654,
+        "recall": 1.0,
+        "captured": 21
+      },
+      {
+        "r0": 10.0,
+        "n_selected": 65,
+        "erasure_rate": 0.3230769230769231,
+        "recall": 1.0,
+        "captured": 21
+      },
+      {
+        "r0": 12.5,
+        "n_selected": 59,
+        "erasure_rate": 0.3389830508474576,
+        "recall": 0.9523809523809523,
+        "captured": 20
+      },
+      {
+        "r0": 15.0,
+        "n_selected": 51,
+        "erasure_rate": 0.39215686274509803,
+        "recall": 0.9523809523809523,
+        "captured": 20
+      },
+      {
+        "r0": 17.5,
+        "n_selected": 45,
+        "erasure_rate": 0.4222222222222222,
+        "recall": 0.9047619047619048,
+        "captured": 19
+      },
+      {
+        "r0": 20.0,
+        "n_selected": 39,
+        "erasure_rate": 0.48717948717948717,
+        "recall": 0.9047619047619048,
+        "captured": 19
+      },
+      {
+        "r0": 22.5,
+        "n_selected": 33,
+        "erasure_rate": 0.48484848484848486,
+        "recall": 0.7619047619047619,
+        "captured": 16
+      },
+      {
+        "r0": 25.0,
+        "n_selected": 30,
+        "erasure_rate": 0.5333333333333333,
+        "recall": 0.7619047619047619,
+        "captured": 16
+      },
+      {
+        "r0": 27.5,
+        "n_selected": 22,
+        "erasure_rate": 0.5454545454545454,
+        "recall": 0.5714285714285714,
+        "captured": 12
+      },
+      {
+        "r0": 30.0,
+        "n_selected": 19,
+        "erasure_rate": 0.5263157894736842,
+        "recall": 0.47619047619047616,
+        "captured": 10
+      },
+      {
+        "r0": 32.5,
+        "n_selected": 16,
+        "erasure_rate": 0.5625,
+        "recall": 0.42857142857142855,
+        "captured": 9
+      },
+      {
+        "r0": 35.0,
+        "n_selected": 11,
+        "erasure_rate": 0.5454545454545454,
+        "recall": 0.2857142857142857,
+        "captured": 6
+      },
+      {
+        "r0": 37.5,
+        "n_selected": 9,
+        "erasure_rate": 0.6666666666666666,
+        "recall": 0.2857142857142857,
+        "captured": 6
+      },
+      {
+        "r0": 40.0,
+        "n_selected": 6,
+        "erasure_rate": 0.6666666666666666,
+        "recall": 0.19047619047619047,
+        "captured": 4
+      },
+      {
+        "r0": 42.5,
+        "n_selected": 2,
+        "erasure_rate": 1.0,
+        "recall": 0.09523809523809523,
+        "captured": 2
+      },
+      {
+        "r0": 45.0,
+        "n_selected": 1,
+        "erasure_rate": 1.0,
+        "recall": 0.047619047619047616,
+        "captured": 1
+      },
+      {
+        "r0": 47.5,
+        "n_selected": 1,
+        "erasure_rate": 1.0,
+        "recall": 0.047619047619047616,
+        "captured": 1
+      }
+    ],
+    "op_point_50pct": {
+      "r0": 25.0,
+      "n_selected": 30,
+      "erasure_rate": 0.5333333333333333,
+      "recall": 0.7619047619047619,
+      "captured": 16
+    }
+  },
+  "note": "Cue-strength dose-response. range_m is ego-relative and attacker-observable (no model query needed). range/score are collinear (see correlations.range_score); treat as one weak-cue construct, not independent predictors. n small -> CIs are Wilson 95%. Erasure/persistence from the audited deterministic selection (exp23), matching the 28% headline."
+}

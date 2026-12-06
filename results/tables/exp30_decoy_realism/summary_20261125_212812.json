@@ -1,0 +1,97 @@
+{
+  "timestamp": "20261125_212812",
+  "n_real": 2579,
+  "n_decoy": 27,
+  "car_box": [
+    4.5,
+    1.9,
+    1.6
+  ],
+  "by_range_band": {
+    "10-20m": {
+      "n": {
+        "real_median": 56.0,
+        "real_iqr": [
+          29.0,
+          110.0
+        ],
+        "decoy_median": 93.0,
+        "n_real": 790,
+        "n_decoy": 4
+      },
+      "n_rings": {
+        "real_median": 4.0,
+        "real_iqr": [
+          4.0,
+          5.75
+        ],
+        "decoy_median": 5.0,
+        "n_real": 790,
+        "n_decoy": 4
+      },
+      "az_span": {
+        "real_median": 10.02,
+        "real_iqr": [
+          6.94,
+          13.7
+        ],
+        "decoy_median": 6.32,
+        "n_real": 790,
+        "n_decoy": 4
+      },
+      "elev_span": {
+        "real_median": 4.06,
+        "real_iqr": [
+          3.98,
+          6.62
+        ],
+        "decoy_median": 5.34,
+        "n_real": 790,
+        "n_decoy": 4
+      }
+    },
+    "20-35m": {
+      "n": {
+        "real_median": 18.0,
+        "real_iqr": [
+          11.0,
+          30.0
+        ],
+        "decoy_median": 30.5,
+        "n_real": 892,
+        "n_decoy": 16
+      },
+      "n_rings": {
+        "real_median": 2.0,
+        "real_iqr": [
+          2.0,
+          3.0
+        ],
+        "decoy_median": 3.0,
+        "n_real": 892,
+        "n_decoy": 16
+      },
+      "az_span": {
+        "real_median": 5.31,
+        "real_iqr": [
+          3.65,
+          7.32
+        ],
+        "decoy_median": 4.12,
+        "n_real": 892,
+        "n_decoy": 16
+      },
+      "elev_span": {
+        "real_median": 1.35,
+        "real_iqr": [
+          1.33,
+          2.67
+        ],
+        "decoy_median": 2.66,
+        "n_real": 892,
+        "n_decoy": 16
+      }
+    }
+  },
+  "note": "Sensor-level statistics of injected decoys vs real GT vehicle returns, by range band. If the decoy medians lie inside the real-car IQR, the decoy is sensor-level realistic. Decoy point counts are capped at the p90 real-car budget, so they sit at the dense end of the real distribution by design."
+}

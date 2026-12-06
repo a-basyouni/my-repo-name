@@ -1,0 +1,27 @@
+\section{Discussion, Limitations, and Future Work}
+\label{sec:disc}
+
+Our results are on a single LiDAR-only tracker. Whether camera--LiDAR fusion rescues the victim,
+since the camera still sees the cyclist on the clean follow frames, is open and is the natural next
+victim. The fusion security literature~\cite{cao2021,hallyburton2022} suggests fusion is not
+automatically safe. Physical realizability is argued from published
+capability~\cite{sato2024,sato2025}, not demonstrated on our own hardware. The reported rates use a
+per-victim placement search and are an upper bound. The fixed-placement variant
+(\S\ref{sec:eval}) estimates the rate for a deployable attacker. The closed-loop result rests on one
+real-anchored crossing geometry with a longitudinal planner, with the blackout set to the attack's
+persistence tail rather than this object's own measured erasure. Sustained in-path-and-close erasure
+of a confirmed real two-wheeler was not observed in our confidence-sampled set (9 of the 28 erased
+victims match ground truth, and their closest approaches fall outside the erasure window). The
+matched defense comparison uses a modest sample of erased victims. Results are on nuScenes (Velodyne HDL-32E geometry). We characterize the persistence mechanism in two steps. The clean-state substitution in
+\S\ref{sec:causal} already establishes causally that the carried query mediates the residual:
+replacing the attacked carried state with the clean state, on identical clean input, removes the
+erasure in all 23 cases. Our finer explanation, that these victims persist because their fresh
+proposal route is too weak to recover them (\S\ref{sec:residual}), which also makes targets
+selectable from range alone (\S\ref{sec:blackbox}), is supported by decoder measurements and by a
+targeted intervention that forces the fresh proposal route to report, which recovers the victims only
+at a prohibitive false-positive cost (\S\ref{sec:defence}). The planned remaining experiments for
+future work are correlates beyond range (point sparsity,
+occlusion, ego motion), a combined attack on both branches of the redundancy defense, and
+calibrating a temporal detector to a full operating point (our \S\ref{sec:temporal} evaluation
+reports inconsistency scores rather than a tuned detection threshold).
+

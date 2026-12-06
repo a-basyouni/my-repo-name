@@ -1,0 +1,87 @@
+{
+  "timestamp": "20261203_225857",
+  "tau_f_sweep": [
+    0.4,
+    0.35,
+    0.3,
+    0.25,
+    0.2,
+    0.16,
+    0.12
+  ],
+  "active": 0.4,
+  "recovery": [
+    {
+      "tau_f": 0.4,
+      "frames_recovered": 0,
+      "frames_total": 71,
+      "frame_recovery": 0.0,
+      "victims_any": 0,
+      "victims_all": 0,
+      "victims_total": 25
+    },
+    {
+      "tau_f": 0.35,
+      "frames_recovered": 2,
+      "frames_total": 71,
+      "frame_recovery": 0.028,
+      "victims_any": 1,
+      "victims_all": 1,
+      "victims_total": 25
+    },
+    {
+      "tau_f": 0.3,
+      "frames_recovered": 4,
+      "frames_total": 71,
+      "frame_recovery": 0.056,
+      "victims_any": 3,
+      "victims_all": 1,
+      "victims_total": 25
+    },
+    {
+      "tau_f": 0.25,
+      "frames_recovered": 8,
+      "frames_total": 71,
+      "frame_recovery": 0.113,
+      "victims_any": 6,
+      "victims_all": 1,
+      "victims_total": 25
+    },
+    {
+      "tau_f": 0.2,
+      "frames_recovered": 15,
+      "frames_total": 71,
+      "frame_recovery": 0.211,
+      "victims_any": 9,
+      "victims_all": 3,
+      "victims_total": 25
+    },
+    {
+      "tau_f": 0.16,
+      "frames_recovered": 25,
+      "frames_total": 71,
+      "frame_recovery": 0.352,
+      "victims_any": 13,
+      "victims_all": 5,
+      "victims_total": 25
+    },
+    {
+      "tau_f": 0.12,
+      "frames_recovered": 48,
+      "frames_total": 71,
+      "frame_recovery": 0.676,
+      "victims_any": 18,
+      "victims_all": 13,
+      "victims_total": 25
+    }
+  ],
+  "recovery_stats": {
+    "probe": "summary_20261203_225834.json",
+    "n_erased_frames": 71,
+    "n_victims": 25,
+    "newborn_median": 0.138,
+    "newborn_p90": 0.254,
+    "newborn_max": 0.396,
+    "carried_median": 0.373
+  }
+}

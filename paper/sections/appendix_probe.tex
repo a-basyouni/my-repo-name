@@ -1,0 +1,66 @@
+\section{Per-victim decoder probe}
+\label{sec:appendix_probe}
+
+Table~\ref{tab:probe} gives the full per-victim breakdown behind \S\ref{sec:residual} and
+\S\ref{sec:defence}: for each of the 25 erased victims we probe, the carried- and fresh-query scores
+at the victim (read before the reporting threshold), how often a carried query is present within
+2\,m of the victim, and whether restoring only the victim's clean carried query recovers it. The
+aggregates in the body (carried $0.52\!\to\!0.39$, fresh $0.16$, carried present on 56 of 71 and
+within 2\,m on 46, 41 of 56 restored) are the column medians and sums here. The restore is an oracle
+diagnostic rather than a defense, since it uses the clean-run carried query, which is unavailable online. The pattern is
+dominant but not uniform: most victims are suppressed in place, a few have no carried query within
+2\,m of the victim, and scene 1064 is a phantom track with no clean-tracked baseline, so of the 41 recovered
+frames the six from scene 1064 fall on a phantom and the other 35 on victims that have a clean-tracked
+baseline, and 14 of the 25 victims recover fully. These 25 probed victims are a within-model
+diagnostic subset of the 28 erased tracks, not the nine ground-truth-matched objects of
+\S\ref{sec:gteligible}, so their counts use a different eligibility criterion than the 17.0\%
+real-object rate.
+
+\begin{table*}[t]
+\centering
+\caption{Per-victim decoder probe (25 erased victims, one per scene, a subset of the 28 erased tracks
+of \S\ref{sec:eval}). \emph{Cls}: MC motorcycle, BC bicycle. \emph{Rng}: victim range (m).
+\emph{Er.}: erased follow frames. \emph{Carried}: the victim's carried-query victim-class score
+(median), while tracked and while erased. \emph{Fresh}: the fresh proposal query's victim-class
+score while erased. \emph{Carr.\,$<$2m}: erased frames on which a carried query lies within 2\,m of
+the victim. \emph{Restored}: erased frames recovered by restoring only the victim's clean carried
+query, over the frames where it survives to be restored. All scores are read from the decoder before
+the $\tau=0.4$ threshold. The symbol `--' marks no measurement (no carried query near the victim, or no
+clean-tracked baseline).}
+\label{tab:probe}
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrr rr r cc}
+\toprule
+Scene & Cls & Rng & Er. & \multicolumn{2}{c}{Carried} & Fresh & Carr.\,$<$2m & Restored \\
+ & & (m) & frm & track & erase & erase & /erase & /erase \\
+\midrule
+0003 & MC & 40 & 1 & 0.53 & 0.40 & 0.24 & 1/1 & 1/1 \\
+0017 & BC & 27 & 3 & 0.52 & 0.39 & 0.10 & 3/3 & 3/3 \\
+0100 & MC & 22 & 5 & 0.43 & 0.37 & 0.16 & 5/5 & 5/5 \\
+0276 & MC & 44 & 2 & -- & -- & 0.40 & 0/2 & -- \\
+0277 & BC & 25 & 2 & 0.48 & 0.39 & 0.17 & 2/2 & 2/2 \\
+0332 & MC & 28 & 1 & 0.69 & 0.62 & 0.23 & 0/1 & 0/1 \\
+0344 & BC & 41 & 1 & 0.50 & 0.39 & 0.10 & 1/1 & 1/1 \\
+0553 & MC & 49 & 4 & 0.45 & 0.35 & 0.14 & 4/4 & 2/4 \\
+0625 & BC & 26 & 2 & 0.54 & 0.38 & 0.15 & 2/2 & 1/2 \\
+0629 & BC & 19 & 5 & 0.41 & 0.43 & 0.26 & 2/5 & 5/5 \\
+0633 & MC & 20 & 6 & -- & -- & 0.33 & 0/6 & -- \\
+0636 & BC & 10 & 6 & -- & -- & 0.27 & 0/6 & -- \\
+0770 & BC & 24 & 6 & -- & 0.33 & 0.29 & 5/6 & 0/5 \\
+0777 & BC & 24 & 2 & 0.52 & 0.34 & 0.12 & 2/2 & 0/2 \\
+0780 & BC & 34 & 1 & 0.56 & 0.36 & 0.05 & 1/1 & 0/1 \\
+0916 & MC & 12 & 2 & 0.48 & 0.38 & 0.13 & 2/2 & 1/2 \\
+0921 & MC & 18 & 6 & -- & 0.37 & 0.16 & 6/6 & 4/6 \\
+0924 & MC & 32 & 1 & 0.59 & 0.40 & 0.03 & 1/1 & 1/1 \\
+0926 & BC & 22 & 1 & 0.49 & 0.29 & 0.06 & 1/1 & 1/1 \\
+0927 & MC & 31 & 2 & 0.49 & 0.38 & 0.16 & 2/2 & 2/2 \\
+0966 & BC & 15 & 1 & 0.57 & 0.38 & 0.18 & 1/1 & 1/1 \\
+0968 & BC & 31 & 1 & 0.62 & 0.40 & 0.08 & 1/1 & 1/1 \\
+0969 & MC & 39 & 3 & 0.46 & 0.40 & 0.20 & 3/3 & 3/3 \\
+1064 & BC & 28 & 6 & -- & 0.51 & 0.31 & 0/6 & 6/6 \\
+1072 & MC & 25 & 1 & 0.50 & 0.38 & 0.14 & 1/1 & 1/1 \\
+\midrule
+\textbf{All} & & & 71 & \textbf{0.52} & \textbf{0.39} & \textbf{0.16} & \textbf{46/71} & \textbf{41/56} \\
+\bottomrule
+\end{tabular*}
+\end{table*}

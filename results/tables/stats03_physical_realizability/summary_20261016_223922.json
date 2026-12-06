@@ -1,0 +1,66 @@
+{
+  "run": "20261016_173651",
+  "n_victims": 75,
+  "n_vanished": 20,
+  "decoy_box": [
+    4.5,
+    1.9,
+    1.6
+  ],
+  "envelope": {
+    "inject_max_points": 6500,
+    "inject_hfov_deg": 83.0,
+    "remove_hfov_deg": 20.0,
+    "remove_vfov_deg": 16.0,
+    "prior_2019_2020_max_points": 200
+  },
+  "decoy_points": {
+    "min": 8,
+    "max": 752,
+    "median": 75
+  },
+  "all_victims": {
+    "within_inject_envelope": [
+      75,
+      75,
+      100.0
+    ],
+    "within_remove_window": [
+      55,
+      75,
+      73.3
+    ],
+    "fully_realizable": [
+      55,
+      75,
+      73.3
+    ],
+    "within_old_2019_envelope": [
+      52,
+      75,
+      69.3
+    ]
+  },
+  "vanished_only": {
+    "within_inject_envelope": [
+      20,
+      20,
+      100.0
+    ],
+    "within_remove_window": [
+      19,
+      20,
+      95.0
+    ],
+    "fully_realizable": [
+      19,
+      20,
+      95.0
+    ],
+    "within_old_2019_envelope": [
+      19,
+      20,
+      95.0
+    ]
+  }
+}

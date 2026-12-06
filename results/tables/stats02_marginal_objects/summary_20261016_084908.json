@@ -1,0 +1,134 @@
+{
+  "timestamp": "20261016_084908",
+  "results": "/home/abdallah/code/_runs/jdt3d_official_fullval/tracking/pred_instances_3d/results_nusc_tracking.json",
+  "active_threshold": 0.4,
+  "match_m": 2.0,
+  "bands": {
+    "missed": [
+      0.0,
+      0.2
+    ],
+    "below_active": [
+      0.2,
+      0.4
+    ],
+    "marginal": [
+      0.4,
+      0.45
+    ],
+    "near": [
+      0.45,
+      0.5
+    ],
+    "confident": [
+      0.5,
+      1.01
+    ]
+  },
+  "by_class": [
+    {
+      "cls": "bicycle",
+      "boxes": 1824,
+      "share_missed": 0.3207,
+      "share_below_active": 0.0,
+      "share_marginal": 0.0329,
+      "share_near": 0.0395,
+      "share_confident": 0.6069,
+      "instances": 156,
+      "instances_tracked": 126,
+      "share_tracked_instances_ever_marginal": 0.3175,
+      "median_marginal_frames_per_tracked_instance": 0.0
+    },
+    {
+      "cls": "bus",
+      "boxes": 2062,
+      "share_missed": 0.1416,
+      "share_below_active": 0.0,
+      "share_marginal": 0.0131,
+      "share_near": 0.015,
+      "share_confident": 0.8303,
+      "instances": 108,
+      "instances_tracked": 105,
+      "share_tracked_instances_ever_marginal": 0.1714,
+      "median_marginal_frames_per_tracked_instance": 0.0
+    },
+    {
+      "cls": "car",
+      "boxes": 53043,
+      "share_missed": 0.1555,
+      "share_below_active": 0.0,
+      "share_marginal": 0.0291,
+      "share_near": 0.0372,
+      "share_confident": 0.7781,
+      "instances": 3697,
+      "instances_tracked": 3272,
+      "share_tracked_instances_ever_marginal": 0.3133,
+      "median_marginal_frames_per_tracked_instance": 0.0
+    },
+    {
+      "cls": "motorcycle",
+      "boxes": 1855,
+      "share_missed": 0.228,
+      "share_below_active": 0.0,
+      "share_marginal": 0.0334,
+      "share_near": 0.0426,
+      "share_confident": 0.696,
+      "instances": 132,
+      "instances_tracked": 119,
+      "share_tracked_instances_ever_marginal": 0.3193,
+      "median_marginal_frames_per_tracked_instance": 0.0
+    },
+    {
+      "cls": "pedestrian",
+      "boxes": 23500,
+      "share_missed": 0.1849,
+      "share_below_active": 0.0,
+      "share_marginal": 0.042,
+      "share_near": 0.0476,
+      "share_confident": 0.7256,
+      "instances": 1702,
+      "instances_tracked": 1493,
+      "share_tracked_instances_ever_marginal": 0.4092,
+      "median_marginal_frames_per_tracked_instance": 0.0
+    },
+    {
+      "cls": "trailer",
+      "boxes": 2331,
+      "share_missed": 0.3574,
+      "share_below_active": 0.0,
+      "share_marginal": 0.0103,
+      "share_near": 0.0262,
+      "share_confident": 0.6062,
+      "instances": 133,
+      "instances_tracked": 94,
+      "share_tracked_instances_ever_marginal": 0.1702,
+      "median_marginal_frames_per_tracked_instance": 0.0
+    },
+    {
+      "cls": "truck",
+      "boxes": 9260,
+      "share_missed": 0.3228,
+      "share_below_active": 0.0,
+      "share_marginal": 0.0309,
+      "share_near": 0.0354,
+      "share_confident": 0.6109,
+      "instances": 542,
+      "instances_tracked": 424,
+      "share_tracked_instances_ever_marginal": 0.3868,
+      "median_marginal_frames_per_tracked_instance": 0.0
+    },
+    {
+      "cls": "all",
+      "boxes": 93875,
+      "share_missed": 0.1887,
+      "share_below_active": 0.0,
+      "share_marginal": 0.0319,
+      "share_near": 0.039,
+      "share_confident": 0.7404,
+      "instances": 6470,
+      "instances_tracked": 5633,
+      "share_tracked_instances_ever_marginal": 0.3394,
+      "median_marginal_frames_per_tracked_instance": 0.0
+    }
+  ]
+}

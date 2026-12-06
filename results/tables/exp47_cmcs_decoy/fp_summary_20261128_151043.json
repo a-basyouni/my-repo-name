@@ -1,0 +1,7 @@
+{
+  "timestamp": "20261128_151043",
+  "n_cars": 38,
+  "n_scenes": 3,
+  "fp_rate": 0.553,
+  "note": "CMCS on clean real GT car boxes, same occupancy-masked pipeline. flagged=false positive."
+}

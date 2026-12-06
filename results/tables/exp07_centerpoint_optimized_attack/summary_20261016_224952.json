@@ -1,0 +1,50 @@
+{
+  "timestamp": "20261016_224952",
+  "model": "centerpoint_detector+greedy_tracker",
+  "max_age": 3,
+  "scenes": [
+    "scene-0061",
+    "scene-0103",
+    "scene-0553",
+    "scene-0655",
+    "scene-0757",
+    "scene-0796",
+    "scene-0916",
+    "scene-1077",
+    "scene-1094",
+    "scene-1100"
+  ],
+  "K": 10,
+  "attack_keys": [
+    16
+  ],
+  "after": 6,
+  "n_placements": 3,
+  "phantom_box": [
+    4.5,
+    1.9,
+    1.6
+  ],
+  "n_victims": 7,
+  "n_trials": 21,
+  "by_score_band": {
+    "<=0.5": {
+      "victims": 4,
+      "victims_lost_after": 0,
+      "victims_lost_dirty_only": 3,
+      "median_min_score": 0.1115
+    },
+    "0.5-0.7": {
+      "victims": 1,
+      "victims_lost_after": 0,
+      "victims_lost_dirty_only": 0,
+      "median_min_score": 0.2617
+    },
+    "0.7-0.9": {
+      "victims": 2,
+      "victims_lost_after": 0,
+      "victims_lost_dirty_only": 2,
+      "median_min_score": 0.7517
+    }
+  }
+}

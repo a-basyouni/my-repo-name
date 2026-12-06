@@ -1,0 +1,62 @@
+\section{Why Residual Error Is the Security-Relevant Quantity}
+\label{sec:residual}
+Two properties make the residual, rather than the during-attack error, the right target. First,
+geometry. A fixed roadside spoofer has line of sight to a passing vehicle for a bounded time,
+and the residual extends the harm past that window, so an attacker who cannot sustain the spoof
+still causes a lasting effect. Second, stealth and forensics. Raw-sensor and temporal-consistency
+anomaly detectors~\cite{sun2020,adopt,3dtc2} inspect the current frame or its recent history.
+They are well matched to the dirty window, where the decoy is present and anomalous, but the
+hazard, a missing road user, lands on the clean follow frames, whose input is self-consistent.
+A current-frame detector therefore sees the attack but not the harm, and the harm but not the
+attack, and the logged sensor data at the moment of the incident is clean, which also complicates
+forensics.
+
+A model-level mechanism explains why the residual persists on clean input rather than clearing the
+moment the decoy stops. JDT3D can report an object two ways each frame: through a \emph{fresh}
+proposal query seeded from a peak in the current BEV heatmap, or through a \emph{carried} track
+query propagated from the previous frame and re-scored. For a strongly detected object both routes
+are available, so corrupting the carried query is harmless, because the fresh route re-detects the object
+on the next clean frame. The erased victims are not strongly detected. Probing the decoder's
+per-query outputs on these victims (25 victims, one per scene, a subset of the 28 erased tracks of
+\S\ref{sec:eval}, across their erased follow frames), we find that the object is
+reported through its carried query, at a median victim-class confidence $0.52$ while tracked, whereas
+the only independent evidence, a fresh proposal query at the same location, never clears the
+$\tau=0.4$ reporting threshold on any erased frame (median $0.16$) and so cannot report the object on
+its own. Section~\ref{sec:defence} turns this reading into an intervention: forcing the fresh route to
+report at a lowered threshold recovers these victims only at a false-positive rate far above the clean
+baseline, which rules the fresh route out as an internal fix. These victims are effectively \emph{temporal-dependent}: the carried query supplies the
+confidence margin that lifts a weakly-detected object above threshold. The attack removes exactly
+that margin. On the erased follow frames a carried query lies within 2\,m of the victim on 46 of the 71,
+re-scored just under threshold (median $0.39$) while the
+fresh query stays near $0.16$, so
+the clean follow frames hold no detection strong enough to recover the object, and the residual
+persists until the track is eventually re-initialized. This is the structural
+counterpart of the architecture result in \S\ref{sec:arch}: a stateless re-detector has no carried
+query to corrupt and re-detects the victim as soon as the input is clean, whereas a carried-state
+tracker can keep a real road user suppressed after the sensor data is clean again. It also explains
+the concentration on vulnerable road users (\S\ref{sec:eval}): a small, sparse object is the most
+likely to be temporal-dependent, and so both the easiest to erase and the slowest to recover.
+
+Two further measurements support this mechanism, the second a targeted causal intervention. First,
+the corruption is a \emph{suppression in place} rather than a displacement: on the erased frames a
+carried query lies within 2\,m of the victim on 46 of the 71,
+re-scored just below threshold (median $0.39$) but still decoding at the victim with the correct
+class, present but unreported. Second, restoring \emph{only} that one query to its clean-pass feature,
+embedding, and reference point, with the rest of the corrupted state and the clean input left
+unchanged, brings the victim back on 41 of the 56 erased frames where the query survives to be
+restored. This is a victim-specific version of the clean-state substitution of \S\ref{sec:causal},
+isolating the victim's own carried query as the locus. That the restored detection is correctly
+placed and classified, yet a gate trusting the same signal floods false positives, is taken up in
+\S\ref{sec:defence}. Table~\ref{tab:probe} reports the probe per victim.
+
+We address the sharper version of this argument directly. A detector that flags the dirty window
+need not merely raise a late alarm: it could trigger a tracker reset and prevent the residual
+before it appears, which would make detection-during-spoof a real defense rather than a missed
+alarm. We evaluate this directly in \S\ref{sec:temporal}: a representative temporal-consistency
+detector does flag our decoy during the dirty window, and an adaptive attacker can suppress that
+signal by making the decoy temporally coherent, which reduces its potency in our tests, though, as
+we show, partly through a reduced distinct-return budget rather than coherence alone
+(\S\ref{sec:temporal}). Detection is thus a useful complementary lever rather than a standalone
+guarantee, which we fold into the defense study rather than leaving to future work. We stress only that inspecting the clean follow frames \emph{alone} does not surface
+the residual: the detectable evidence is confined to the dirty window.
+

@@ -1,0 +1,50 @@
+\section{Background and Threat Model}
+\label{sec:bg}
+
+\subsection{Query-based LiDAR tracking}
+Tracking-by-detection runs a detector independently on each frame and associates detections
+across frames with a separate matcher. CenterPoint~\cite{centerpoint} with a greedy velocity
+tracker, and Kalman-filter trackers such as AB3DMOT~\cite{ab3dmot} and
+SimpleTrack~\cite{simpletrack}, are examples. Tracking-by-attention, which extends the learned object queries of DETR~\cite{detr} into track queries,
+introduced for 2D MOT by MOTR~\cite{motr2022} and TrackFormer~\cite{trackformer} and extended to 3D, instead carries a learned track query per object
+from one frame to the next. The detection head attends to the current features and re-scores
+and re-localizes each carried query, and spawns new queries for new objects. The paradigm
+began in the multi-camera setting~\cite{mutr3d,pftrack,streampetr,dqtrack,adatrack,startrack}.
+JDT3D~\cite{jdt3d} is a LiDAR instance, derived from MUTR3D and sharing its
+propagate-and-rescore mechanism. We reproduce the released JDT3D checkpoint at 0.6226
+\amota{} on the full nuScenes~\cite{nuscenes} validation set (150 scenes, 6{,}019 key
+frames), close to the reported 0.621, so the attack is evaluated on a faithful instance of
+the model.
+
+nuScenes LiDAR sweeps arrive at 20\,Hz and key frames, the frames the tracker reports and
+on which it is evaluated, at 2\,Hz. We verified both from the sweep timestamps (median sweep
+interval 49.8\,ms, i.e.\ 20.1\,Hz, key-frame cadence 0.500\,s), and all durations use these rates.
+Figure~\ref{fig:overview} summarizes the victim and the attack surface.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_overview}
+\caption{System overview. A roadside or vehicle-mounted LiDAR spoofer perturbs the sweep for
+$K$ sweeps. The victim is JDT3D, a LiDAR-only query-based tracker that carries track queries
+across frames and re-scores them. The four contributions are summarized at the bottom.}
+\label{fig:overview}
+\end{figure}
+
+\subsection{Threat model}
+The attacker controls a roadside or vehicle-mounted LiDAR spoofer that can inject and remove
+points within the capability envelope measured for real
+spoofers~\cite{cao2019,sun2020,sato2024,sato2025}. \S\ref{sec:phys} quantifies what our
+decoys require of it. The attacker acts for $K$ consecutive sweeps and then stops. It cannot
+touch cameras, software, timestamps, the in-vehicle network, or model state. The attack itself needs
+only this sensor access. The per-victim placement search uses \emph{query access}, reading only the
+tracker's reported output over its candidate placements in simulation, with no gradients or internal
+scores. This is black-box in the standard no-gradient sense, but it queries the tracker repeatedly, so
+the deployable variant is the single fixed placement (\S\ref{sec:eval}), which needs no per-victim querying. Separately, and not available to the
+attacker, we use white-box introspection of the model only to \emph{analyze} the mechanism
+(\S\ref{sec:causal}, \S\ref{sec:defence}). The oracle per-victim placement is an upper bound, the
+fixed policy a reduced-knowledge estimate.
+We assume the attacker can aim the spoofer at the victim for the brief attack window,
+consistent with the moving-vehicle spoofing rig of~\cite{sato2025}. This is a weaker
+requirement than a sustained attack, because the residual extends the harm past the window in
+which the attacker has line of sight (\S\ref{sec:residual}).
+

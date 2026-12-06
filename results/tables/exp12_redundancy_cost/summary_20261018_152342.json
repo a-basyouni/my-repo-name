@@ -1,0 +1,34 @@
+{
+  "timestamp": "20261018_152342",
+  "model": "centerpoint",
+  "n_scenes": 15,
+  "n_key_frames": 584,
+  "ms_per_frame": 202.2,
+  "vru_detection_by_threshold": {
+    "0.2": {
+      "precision": 0.263,
+      "recall": 0.737,
+      "fp_per_frame": 5.683,
+      "tp": 1187,
+      "fp": 3319,
+      "fn": 423
+    },
+    "0.3": {
+      "precision": 0.489,
+      "recall": 0.673,
+      "fp_per_frame": 1.942,
+      "tp": 1084,
+      "fp": 1134,
+      "fn": 526
+    },
+    "0.4": {
+      "precision": 0.692,
+      "recall": 0.609,
+      "fp_per_frame": 0.748,
+      "tp": 980,
+      "fp": 437,
+      "fn": 630
+    }
+  },
+  "note": "CenterPoint VRU (motorcycle+bicycle) detection vs GT on clean subset; this is the safety-net cost (precision) and benefit (recall) of the redundancy defense"
+}

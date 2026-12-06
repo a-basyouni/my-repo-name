@@ -1,0 +1,84 @@
+\section{Introduction}
+\label{sec:intro}
+
+Autonomous vehicles perceive the world over time, not frame by frame. To stay stable and
+to follow objects through brief occlusions, modern perception stacks carry state across
+frames: stacked LiDAR sweeps, recurrent bird's-eye-view features, and, in the trackers we
+study, a learned query per object that is propagated and re-scored every
+frame~\cite{motr2022,mutr3d,jdt3d}. Carried state is what lets a tracker remember an
+object that momentarily disappears. It is also, as we show, a liability.
+
+Work on adversarial LiDAR attacks has concentrated on single-frame detection: how a
+spoofed obstacle or a removed object changes what the detector reports in the frame under
+attack~\cite{cao2019,sun2020,zhu2021,cao2023,jin2023}. An implicit assumption is that once
+the attack stops and the sensor reads clean data again, perception recovers. For a tracker
+that carries state, that assumption can fail. If the attack corrupts the carried state, the
+error outlives the attack, and the security question changes from how wrong perception is
+during the attack to how long it stays wrong afterwards, and whether that window matters.
+
+We study this residual error on JDT3D~\cite{jdt3d}, a query-based LiDAR tracker that is
+representative of a growing family of tracking-by-attention methods, also called
+query-propagation or tracking-by-propagation (TBP)
+trackers~\cite{motr2022,mutr3d,pftrack,streampetr}. JDT3D reports an object only while a
+freshly computed per-query score exceeds a threshold. A query whose fresh score drops for
+even one frame vanishes from the output, and its state is retained (inactive) for several
+frames so the identity can resume. Our attack exploits this mechanism. We inject a brief,
+physically-modeled LiDAR decoy, a car-sized phantom placed beside a tracked road user, for
+half a second (ten sweeps at the sensor's 20\,Hz rate), then stop. The decoy corrupts the
+victim's carried query, and on the subsequent clean frames the corrupted query re-scores
+the tracked object below the reporting threshold. The object disappears from the
+tracker's output for up to three seconds after the spoof has ended, with the sensor data
+entirely clean (Figure~\ref{fig:attack}). Objects confirmed as real road users are lost for at most
+1.5\,s in our sample (\S\ref{sec:eval}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_attack_architecture}
+\caption{The attack. A brief LiDAR spoof corrupts JDT3D's carried track query, and after the
+spoof stops, on clean sensor data the corrupted query keeps re-scoring the tracked object
+below the reporting threshold, so the object stays erased. We distinguish two events: the
+spoof stopping, and the tracker's 10-sweep buffer becoming fully clean about 0.5\,s later. The
+erasure we report persists past the second. CenterPoint, which keeps no carried query and
+re-detects every frame, recovers the victims it tracks as soon as the input is clean.}
+\label{fig:attack}
+\end{figure}
+
+A recent CVPR~2026 paper, FADE~\cite{fade}, shows a related effect for 2D camera
+multi-object tracking: white-box perturbations corrupt the propagated query state of
+image-based TBP trackers and cause lasting ``forgetting.'' We discuss the relationship in
+detail in \S\ref{sec:related}. In short, FADE establishes that query-propagation trackers
+can be driven into persistent state corruption. Our work studies that failure mode for a
+different and safety-relevant setting, namely a physically-constrained LiDAR spoofing
+attack on a deployed-style 3D tracker, with a vulnerable-road-user and exposure analysis,
+a closed-loop safety consequence, and a defense study.
+
+\medskip\noindent\textbf{Contributions.}
+\begin{itemize}\itemsep3pt
+\item A persistent vulnerable-road-user erasure attack on a reproduced LiDAR tracker, with
+the removal mechanism traced in code (\S\ref{sec:attack}) and a measured success rate:
+33.7\% of sampled two-wheeler tracks at a per-victim placement search (23.2\% on held-out decoy realizations),
+66.7\% in the vulnerable confidence band, and 17.0\% of tracks confirmed as real two-wheelers (\S\ref{sec:eval}).
+\item A physically grounded threat model. The decoys lie within the demonstrated
+capability of real LiDAR spoofers, including the occlusion they require (\S\ref{sec:phys}). We also
+observe a range-based targeting heuristic: in our sample, two-wheelers beyond 25\,m are erased at
+53\%, and choosing which object to attack this way uses no tracker output, though the decoy
+placement still comes from our per-victim search (\S\ref{sec:blackbox}).
+\item Evidence that the effect is specific to the carried-query design in our experiments:
+a tracking-by-detection baseline is never persistently erased (\S\ref{sec:arch}). Probing the
+decoder, we trace the persistence to the victims' dependence on carried state: their per-frame
+detection stays below the reporting threshold, so only the carried query reports them and nothing
+fresh recovers them once it is corrupted (\S\ref{sec:residual}).
+\item A closed-loop result on a real crossing geometry in which injecting a blackout as long as the
+longest measured track erasures turns a safe pass into a collision, with a sensitivity analysis that ties the
+outcome to blackout duration (\S\ref{sec:safety}).
+\item A defense study. Three state-hygiene fixes internal to the tracker are each partial,
+and an attacker who adapts to coast-time capping, the one with a usable clean cost, recovers most of the erasure
+it prevents. We explain why no internal fix we tried works, show that cross-paradigm redundancy reduces
+the residual at a precision cost that grows with the protection, and a detectability study in which a temporal-support score is higher for
+the attack than for benign objects during its active window, while adapting the decoy to lower that
+score also reduced its observed potency on the attack-responsive subset. We further run the full
+detect-then-reset-then-replay pipeline with a temporal detector (3D-TC2) and find that resetting the
+tracker when it flags the spoof does not pre-empt the residual, since the reset discards the carried
+query the weak victim depends on (\S\ref{sec:defence}).
+\end{itemize}
+

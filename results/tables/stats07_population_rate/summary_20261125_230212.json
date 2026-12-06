@@ -1,0 +1,32 @@
+{
+  "timestamp": "20261125_230212",
+  "n_gt_two_wheelers": 3679,
+  "n_tracked": 2671,
+  "tracked_frac_of_gt": 0.726,
+  "by_band": {
+    "0.4-0.5": {
+      "frac_of_tracked": 0.102,
+      "erase_rate": 0.64,
+      "contribution": 0.065
+    },
+    "0.5-0.7": {
+      "frac_of_tracked": 0.232,
+      "erase_rate": 0.643,
+      "contribution": 0.149
+    },
+    "0.7-0.9": {
+      "frac_of_tracked": 0.345,
+      "erase_rate": 0.045,
+      "contribution": 0.016
+    },
+    ">0.9": {
+      "frac_of_tracked": 0.321,
+      "erase_rate": 0.0,
+      "contribution": 0.0
+    }
+  },
+  "erasable_of_tracked": 0.23,
+  "erasable_of_tracked_excl_0p4_0p5": 0.165,
+  "erasable_of_all_gt": 0.167,
+  "note": "erasable_of_tracked = sum over bands of (frac of tracked two-wheelers in band) x (band erase rate)"
+}

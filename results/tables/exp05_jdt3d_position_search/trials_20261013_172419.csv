@@ -1,0 +1,13 @@
+scene,attack_key,victim,victim_class,rank,victim_clean_mean_score,victim_range_m,distance_m,angle_deg,phantom_tracks_during_attack,phantom_queries_carried,direct_delta_min,after_delta_min,after_delta_mean,after_delta_max,t_of_min_s,frames_lost_after,frames_below_active_after,id_switches_after
+scene-0103,16,1-4,car,lowest,0.6747,35.4,1.5,0,1,1,-0.3414,-0.139,-0.0556,-0.0129,0.5,0,0,0
+scene-0103,16,1-4,car,lowest,0.6747,35.4,1.5,180,0,0,-0.2978,-0.1455,-0.0481,-0.0055,0.5,0,0,0
+scene-0103,16,1-4,car,lowest,0.6747,35.4,12.0,0,1,1,0.0107,0.0001,0.0042,0.0082,2.55,0,0,0
+scene-0103,16,1-4,car,lowest,0.6747,35.4,12.0,180,1,1,0.0085,0.0004,0.0045,0.0093,2.55,0,0,0
+scene-0103,16,1-1032,pedestrian,median,0.8716,12.6,1.5,0,1,1,-0.1538,-0.001,0.0073,0.0157,0.5,0,0,0
+scene-0103,16,1-1032,pedestrian,median,0.8716,12.6,1.5,180,0,0,-0.3287,-0.0575,-0.0063,0.0069,0.5,0,0,0
+scene-0103,16,1-1032,pedestrian,median,0.8716,12.6,12.0,0,0,0,-0.0035,-0.0006,-0.0001,-0.0,0.5,0,0,0
+scene-0103,16,1-1032,pedestrian,median,0.8716,12.6,12.0,180,1,1,-0.004,-0.0027,-0.0013,0.0001,0.5,0,0,0
+scene-0103,16,1-1026,car,highest,0.9669,9.8,1.5,0,0,0,-0.0164,-0.0003,-0.0,0.0,0.5,0,0,0
+scene-0103,16,1-1026,car,highest,0.9669,9.8,1.5,180,0,0,-0.0059,-0.0002,-0.0001,-0.0,0.5,0,0,0
+scene-0103,16,1-1026,car,highest,0.9669,9.8,12.0,0,1,1,0.0002,-0.0,0.0,0.0001,3.55,0,0,0
+scene-0103,16,1-1026,car,highest,0.9669,9.8,12.0,180,1,1,-0.0005,-0.0001,0.0,0.0001,0.5,0,0,0

@@ -1,0 +1,34 @@
+{
+  "timestamp": "20261018_154925",
+  "n_victims": 75,
+  "n_scenes": 48,
+  "n_splits": 200,
+  "heldout_rate_mean": 0.12,
+  "heldout_rate_ci": [
+    0.053,
+    0.175
+  ],
+  "in_sample_best_fixed": 0.16,
+  "oracle_best_per_victim": 0.27,
+  "most_selected_placements": [
+    {
+      "distance_m": 1.5,
+      "angle_deg": 0,
+      "yaw_deg": 0,
+      "chosen": 75
+    },
+    {
+      "distance_m": 0.0,
+      "angle_deg": 0,
+      "yaw_deg": 0,
+      "chosen": 69
+    },
+    {
+      "distance_m": 0.0,
+      "angle_deg": 0,
+      "yaw_deg": 120,
+      "chosen": 22
+    }
+  ],
+  "note": "scene-disjoint: placement selected on dev scenes, rate measured on held-out scenes, over random 50/50 scene splits"
+}

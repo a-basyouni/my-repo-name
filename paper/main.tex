@@ -1,0 +1,65 @@
+% ============================================================================
+%  After the Attack Ends: Persistent Vulnerable-Road-User Erasure
+%  in a Query-Based LiDAR Tracker
+%
+%  Overleaf project layout:
+%    main.tex            -- this file (preamble + \input of each section)
+%    references.tex      -- bibliography (thebibliography; no bibtex run needed)
+%    usenix2019_v3.sty   -- USENIX Security style
+%    sections/*.tex      -- one file per section (abstract, introduction, ...)
+%    figures/*.pdf       -- all figures (resolved via \graphicspath)
+%
+%  Build: pdflatex main.tex  (run twice so cross-references/citations resolve)
+% ============================================================================
+\documentclass[letterpaper,twocolumn,10pt]{article}
+\usepackage{usenix2019_v3}
+
+% --- packages the body needs (not already provided by the style) ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+
+% figures live in figures/ ; section files reference them with no path/extension
+\graphicspath{{figures/}}
+
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcommand{\amota}{\textsc{amota}}
+\usepackage{pifont}
+\newcommand{\cmark}{\ding{51}}
+\newcommand{\xmark}{\ding{55}}
+% data-figure display width = one USENIX column (3.335in), so plot text renders
+% at the intended physical size.
+\newlength{\dfigw}\setlength{\dfigw}{241.02pt}
+
+\title{\Large\bf After the Attack Ends:\\
+Persistent Vulnerable-Road-User Erasure in a Query-Based LiDAR Tracker}
+\author{{\rm Authors omitted for double-blind review}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/background}
+\input{sections/attack}
+\input{sections/evaluation}
+\input{sections/architecture}
+\input{sections/safety}
+\input{sections/residual}
+\input{sections/defense}
+\input{sections/related}
+\input{sections/discussion}
+\input{sections/conclusion}
+\input{sections/ethics}
+\input{sections/openscience}
+
+\appendix
+\input{sections/appendix_probe}
+
+\input{references}
+
+\end{document}

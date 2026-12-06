@@ -1,0 +1,45 @@
+{
+  "run": "20261120_124924",
+  "n_victims": 83,
+  "oracle_best_per_victim": {
+    "erased": 28,
+    "rate": 0.337
+  },
+  "fixed_best_placement": {
+    "distance_m": 1.5,
+    "angle_deg": 0,
+    "yaw_deg": 0,
+    "erased": 18,
+    "rate": 0.217,
+    "by_band": {
+      "<=0.5": {
+        "erased": 3,
+        "n": 4,
+        "rate": 0.75
+      },
+      "0.5-0.7": {
+        "erased": 15,
+        "n": 33,
+        "rate": 0.455
+      },
+      "0.7-0.9": {
+        "erased": 0,
+        "n": 23,
+        "rate": 0.0
+      },
+      ">0.9": {
+        "erased": 0,
+        "n": 23,
+        "rate": 0.0
+      }
+    }
+  },
+  "fixed_beside_1p5m": {
+    "distance_m": 1.5,
+    "angle_deg": 0,
+    "yaw_deg": 0,
+    "erased": 18,
+    "rate": 0.217
+  },
+  "note": "fixed = one placement for all victims (reduced-knowledge); oracle = best placement per victim"
+}
