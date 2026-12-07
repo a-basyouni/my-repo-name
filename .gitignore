@@ -24,3 +24,6 @@ data/
 *.pth
 *.pkl
 *.ckpt
+
+# Results and logs
+results/
